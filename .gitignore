@@ -1,0 +1,3 @@
+*.blend[0-9]*
+/previews/*/draft_*.png
+__pycache__/
