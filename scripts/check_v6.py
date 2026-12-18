@@ -10,8 +10,8 @@ from math import radians
 MODELS = Path(__file__).resolve().parents[1]/'models/blender'
 
 
-def verify(stem):
-    bpy.ops.wm.open_mainfile(filepath=str(MODELS/(stem+'_V6.blend')),use_scripts=False)
+def verify(stem, version='V6'):
+    bpy.ops.wm.open_mainfile(filepath=str(MODELS/(stem+'_'+version+'.blend')),use_scripts=False)
     s = bpy.context.scene
     assert s.unit_settings.scale_length == 1 and len(s.view_layers)==5
     bpy.context.window.view_layer = s.view_layers['整楼']
@@ -64,5 +64,6 @@ def verify(stem):
     return result
 
 
-assert verify('STREAM')==verify('Zhonghua_Yuhua')
-print('PASS: matching world geometry, material assignments, UVs and packed textures')
+if __name__=='__main__':
+    assert verify('STREAM')==verify('Zhonghua_Yuhua')
+    print('PASS: matching world geometry, material assignments, UVs and packed textures')
