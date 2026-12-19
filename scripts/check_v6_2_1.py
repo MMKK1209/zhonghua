@@ -47,4 +47,5 @@ def heads(frames,ray):
     print('PASS:',count,'door head rays, landing floor and south-facing hinge direction')
 
 
-compare(version='V6_2_1',south=list(south_doors()),test_heads=heads)
+if __name__=='__main__':
+    compare(version='V6_2_1',south=list(south_doors()),test_heads=heads)
