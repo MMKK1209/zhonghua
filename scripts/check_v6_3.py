@@ -17,11 +17,11 @@ from check_v6_2_1 import heads
 signatures = []
 
 
-def geometry(scene,meshes):
+def geometry(scene,meshes,grouped=True):
     dep = bpy.context.evaluated_depsgraph_get()
     result = {}
-    assert sum('座椅' in o.name for o in meshes)==36
-    assert sum('共用实验桌' in o.name for o in meshes)==6
+    assert sum('座椅' in o.name for o in meshes)==(36 if grouped else 0)
+    assert sum('共用实验桌' in o.name for o in meshes)==(6 if grouped else 0)
     for o in meshes:
         assert o.name in scene.view_layers['2F | 白模'].objects
         assert o.name in scene.view_layers['整楼'].objects
@@ -52,14 +52,14 @@ def geometry(scene,meshes):
                 h.update(arr.tobytes())
         result[o.name] = h.hexdigest()
     signatures.append(result)
-    print('V6.3',len(result),'meshes including 6 tables and 36 chairs')
+    print('V6.3',len(result),'meshes', 'including 6 tables and 36 chairs' if grouped else 'excluding replaced furniture')
 
 
-def test(frames,ray):
+def test(frames,ray,grouped=True):
     heads(frames,ray)
     scene = bpy.context.scene
     meshes = list(bpy.data.collections[GROUP].all_objects)
-    geometry(scene,meshes)
+    geometry(scene,meshes,grouped)
     dep = bpy.context.evaluated_depsgraph_get()
     leaves = [o for o in meshes if o.name.endswith('门扇')]
     assert len(leaves)==2
@@ -75,8 +75,9 @@ def test(frames,ray):
     for x,y in [(47.2,50.51),(42.67,39.55)]:
         hit,p,_,_,obj,_ = scene.ray_cast(dep,world(Vector((x,y,FFL+.1))),Vector((0,0,-1)),distance=.14)
         assert hit and abs(p.z-FFL+.003)<.0001,(x,y,p,obj)
-    for x,y in TABLES:
-        assert '共用实验桌' in ray(world(Vector((x,y+.11,FFL+.89))),Vector((0,0,-1)),.15)
+    if grouped:
+        for x,y in TABLES:
+            assert '共用实验桌' in ray(world(Vector((x,y+.11,FFL+.89))),Vector((0,0,-1)),.15)
     assert '北窗' in ray(world(Vector((42.25,58.81,10.81))),TURN@Vector((0,1,0)),.7)
     for x,y in [(36,33),(34,41),(44,26),(X(750),Y(700))]:
         assert not ray(world(Vector((x,y,FFL+.1))),Vector((0,0,-1)),.4)

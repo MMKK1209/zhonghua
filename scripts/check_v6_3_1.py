@@ -54,8 +54,8 @@ def digest(o, dep):
     return h.hexdigest()
 
 
-def test(frames, ray):
-    check_v6_3.test(frames, ray)
+def test(frames, ray, grouped=True):
+    check_v6_3.test(frames, ray, grouped)
     scene = bpy.context.scene
     dep = bpy.context.evaluated_depsgraph_get()
     col = bpy.data.collections[GROUP]

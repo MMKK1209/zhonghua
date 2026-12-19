@@ -2,13 +2,46 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.3.2 · 首层中庭与二层排座教室
+
+[单体模型](models/blender/STREAM_V6_3_2.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_3_2.blend) · [22 秒第一人称漫游](previews/V6_3_2/Walk.mp4)
+
+![二层教室望向东侧教学墙](previews/V6_3_2/Classroom.png)
+
+[首层中庭](previews/V6_3_2/Atrium.png) · [回廊底面](previews/V6_3_2/Soffit.png) · [梯侧箱体](previews/V6_3_2/Cabinet.png) · [D22 东侧](previews/V6_3_2/D22.png) · [教学墙](previews/V6_3_2/Teaching.png) · [讲台操作面](previews/V6_3_2/Console.png)
+
+从 V6.3.1 两份模型及独立教室资产包派生，保留基线。单体默认机位为 `V6.3.2 | Classroom`，全校版保留总览，在「整楼」视图层切换同名机位。两份文件均可独立打开。
+
+| 区域 | 已完成 | 依据与待核项 |
+| --- | --- | --- |
+| 中庭回廊底 | 三段板底共 17 盏明装筒灯、14 个条形风口。灯具沿用二层网格，百叶风口共用一个网格 | [灵感LAB 项目照片](https://lingganlb.com/index/index/detail.html?code=A7727274874615664247) 30、31、33 可见相似构件。排位、尺寸和间距为估算 |
+| 首级座阶旁 | 白框红芯箱体置于木格栅空段，避开座阶 | 照片 29、31 中可见箱体。可能为消防箱，具体类型和位置待核，仅制作外观 |
+| 梯下 | 在旧洞中心线 Y=32.50 m，从东侧分别在 Z=4.60、5.80、6.30 m 向西检查，均命中实心梯体 | 一层平面门位在斜墙。剖透视 `stream_41.jpg` 未标明该处净高，保留原结构，暂不可通行 |
+| D22 | 向东延伸涂层、踢脚和金属收边至相邻洞口，消除 X=48.22 m 处竖向错台 | 沿用原面层厚度及 V4 洞口边线 |
+| 北侧教室 | 改为面向东墙的 4 排座位，每排 3 组，每组 4 席。48 张课桌和 48 把课椅使用共享 LOD1 网格。保留窗下柜和木饰面，装入 LOD0 讲台和组合白板 | 二层平面 `stream_68.jpg` 的 3-8 至 3-9 轴间可数出 48 个座位。按校区款式用单人课桌拼组，实际桌型、排距、设备配置及房间用途待核 |
+
+在 Blender 中选中「横移书写板」，局部 X 从 0 移至 −2.13 m 可遮住屏幕。门控仍为第 1 帧关闭、第 46 帧全开。漫游另用脚本临时创建相机，保持第 46 帧开门状态，从首层中庭上大阶梯，经二层北廊和 D21 进入教室。视高约 1.62 m，960 × 540，20 fps。该预览使用 Blender 展示补光，未测试游戏引擎。
+
+### 构建与验收
+
+在仓库根目录执行。第一条命令会重写 V6.3.2 双模型及七张正式预览。用 `-- draft gpu` 只生成草图，用 `-- saveonly` 只保存模型。无 OptiX 时可去掉 `gpu` 参数。漫游的中间帧位于工作区 `build/walk632`。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_3_2.py -- gpu
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_3_2.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/walk_v6_3_2.py -- gpu
+ffmpeg -y -framerate 20 -i ../build/walk632/%04d.png -frames:v 440 -c:v libx264 -preset medium -pix_fmt yuv420p -crf 16 -movflags +faststart previews/V6_3_2/Walk.mp4
+```
+
+Blender 5.3.1 已回读两份模型。通过 40 处踏步与座阶、6480 条门头射线、120 帧门控、13 个门扇扫掠角、楼面与留空、二层顶部及成对几何、变换、UV、材质分配和打包贴图检查。旧脚本默认仍验证六组实验桌和 36 把座椅。V6.3.2 调用时切换到新布局，逐席核对桌椅朝向、间距及高度。另通过 31 个板底构件、箱体与阶梯、24 处 D22 饰面、13 个白板位置和 440 个漫游机位检查。
+
 ## 教室资产包
 
 [打开 Classroom_Assets.blend](models/blender/Classroom_Assets.blend) · [教师操作面](previews/Classroom_Assets/Console.png) · [斜玻璃近景](previews/Classroom_Assets/Glass.png) · [学生侧](previews/Classroom_Assets/Lectern.png) · [白板展开](previews/Classroom_Assets/Whiteboard.png) · [白板遮屏](previews/Classroom_Assets/Closed.png)
 
 ![讲台、组合白板与课桌椅](previews/Classroom_Assets/Classroom.png)
 
-在 Blender 5.3 资产浏览器的「当前文件」中可拖用 9 项资产。讲台、组合白板、课桌和课椅各有 LOD0 与 LOD1，另有双人组。打开文件时展示高模。切换精度时，在大纲视图切换同名集合的勾选状态。预览中的墙面、地面和灯光仅供展示。资产包独立于 STREAM 和全校模型。
+在 Blender 5.3 资产浏览器的「当前文件」中可拖用 9 项资产。讲台、组合白板、课桌和课椅各有 LOD0 与 LOD1，另有双人组。打开文件时展示高模。切换精度时，在大纲视图切换同名集合的勾选状态。预览中的墙面、地面和灯光仅供展示。资产包独立维护，V6.3.2 已将选用的资产内嵌至单体和全校模型。
 
 | 资产 | 尺寸（宽 × 深 × 高，毫米） | LOD0 / LOD1 三角面 | 导出 |
 | --- | --- | --- | --- |
@@ -34,7 +67,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 ![单人课桌与课椅](previews/Classroom_Set/Set.png)
 
-按雨花校区教室照片制作的单人课桌椅，是独立资产，尚未放进 STREAM 和全校模型。桌、椅各有高模和低模，另附双人组摆放，GLB 在 `models/export`。桌面和座面高度取 GB/T 3976-2014 的 2 号，其余尺寸按照片估算，没有实测。座面通风孔的位置和椅壳曲线为推定。
+按雨花校区教室照片制作的单人课桌椅，V6.3.2 北侧教室使用低模。桌、椅各有高模和低模，另附双人组摆放，GLB 在 `models/export`。桌面和座面高度取 GB/T 3976-2014 的 2 号，其余尺寸按照片估算，没有实测。座面通风孔的位置和椅壳曲线为推定。
 
 ```powershell
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/classroom_set.py
@@ -187,8 +220,8 @@ V6 保留 V5 梯体，替换踏面和座面，增加平台拼缝、防滑条、�
 
 ## 后续迭代
 
-1. 结合剖面复核首层大阶梯下的斜墙、净高与双扇门，核实北侧样板教室用途。继续细化二层其余门窗和回廊，检查各段交界。
-2. 统一可复用构件、UV 密度、材质命名和楼层组织。同步整校版本，核对各楼层动线与可进入范围。
+1. 统一样板区木饰面、墙面、金属、玻璃与水磨石的 PBR 参数及 UV 密度，整理门窗、灯具和家具模块。补充可靠剖面或实景后再核对梯下门位和北侧教室用途。
+2. 继续细化二层其余门窗和回廊，检查各段交界。同步整校版本，核对各楼层动线与可进入范围。
 3. 在主要空间、开口和楼梯稳定，材质依赖完整，近景和几何复核通过后，选定一个模型提交作为分支起点。
 
 模型成熟后，再从 `main` 上选定的提交创建 `cs2` 分支，在其中维护 Hammer、Source 2 材质、碰撞、导航和编译配置。独立游戏需要引擎工程时可以从相同模型版本另建分支。通用模型的修正在 `main` 上进行，引擎专用调整留在对应分支。
