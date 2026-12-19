@@ -2,6 +2,33 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.2.1 · 南侧外梯平台门与门顶修正
+
+[单体模型](models/blender/STREAM_V6_2_1.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_2_1.blend) · [平台关门](previews/V6_2_1/Landing1.png) · [平台开门](previews/V6_2_1/Landing36.png) · [门头近景](previews/V6_2_1/Header1.png)
+
+![沿南侧外梯上行望向三层双扇门](previews/V6_2_1/Ascent1.png)
+
+打开单体时，默认相机对准三层平台 S31。第 1 帧关闭，第 46 帧全开。可在物体属性中调整门扇或门套的「开度」，控制方式同 V6.2。两份模型共有 16 组可开合门，包含 25 扇平开门和 2 扇电梯门。
+
+| 位置 | 核对依据与改动 |
+| --- | --- |
+| 三层 S31 | [二层平面](https://s.lingganlb.com/fa/475c1cb7b9fe417bf7ec98d17554c0.jpg)与[三层平面](https://s.lingganlb.com/aa/8fef37698f8782b450d5c48add14af.jpg)可见红色折返梯及上下平台。三层图下方中部、标高 9.485 的平台右上角有双扇门开启弧线。沿 V4 既有洞口安门，面向楼内时在右手边，向南侧平台开启。楼面模型 Z 为 13.65 米，沿用约 1.55 米的描图洞宽。 |
+| [首层 S11–13](previews/V6_2_1/South1.png) 与[二层 S21–22](previews/V6_2_1/Platform26.png) | 参照[南立面](https://s.lingganlb.com/96/3d0dd899831774cf23ae0a8af5408d.jpg)和[入口实景](https://s.lingganlb.com/f0/e161c1041d864ac28e1e42564191b1.jpg)的深色框、透光玻璃。沿用旧门位和固定窗，将静态扇替换为独立平开扇。三层门被挑窗和外墙遮挡，暂按同楼入口做法推定。 |
+| [中庭楼梯间](previews/V6_2_1/Stair1.png)与[西廊](previews/V6_2_1/West1.png) | [侯博文实景图集](https://www.archiposition.com/items/20230106084609)中，从中庭可辨认深色平整门扇，无法确认木纹和门芯。移除明显的橡木纹，按灰褐色哑光面处理。电梯金属饰面仍为估算。 |
+
+平开门顶活动间隙由 17 毫米改为 3 毫米，增加 16 毫米搭接的门挡和密封条，抬高闭门器连杆和导轨。电梯门原有 34 毫米搭接。以上均为建模尺寸，未经实测。
+
+### V6.2.1 构建与复核
+
+使用 Blender 5.3 在仓库根目录运行。构建从 V6.2 读取并覆盖两份 V6.2.1 文件和八张预览。追加 `-- saveonly` 跳过渲染，`-- draft` 只生成草图，`-- gpu` 使用 OptiX。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_2_1.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_2_1.py
+```
+
+检查每份模型的 6,480 条门头射线、外梯平台地面与开向、120 帧开合、13 个角度的相交情况及几何与 UV 一致性。检查范围限 Blender 场景。
+
 ## STREAM V6.2 · 首层可开合门与北入口窗墙
 
 [单体模型](models/blender/STREAM_V6_2.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_2.blend) · [12 秒演示](previews/V6_2/Doors.mp4) · [关闭](previews/V6_2/Closed.png) · [全开](previews/V6_2/Open.png) · [西廊](previews/V6_2/West.png) · [执手](previews/V6_2/Handle.png) · [闭门器](previews/V6_2/Closer.png) · [电梯](previews/V6_2/Lift.png)

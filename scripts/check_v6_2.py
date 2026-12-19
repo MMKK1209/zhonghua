@@ -19,8 +19,8 @@ def tree(o):
                                 [p.vertices[:] for p in o.data.polygons])
 
 
-def check(stem):
-    result = verify(stem,'V6_2')
+def check(stem,version='V6_2',south=(),test_heads=None):
+    result = verify(stem,version)
     scene = bpy.context.scene
     dep = bpy.context.evaluated_depsgraph_get()
     assert not bpy.data.libraries
@@ -28,17 +28,23 @@ def check(stem):
     result[im.name] = sha256(im.packed_file.data).hexdigest()
     root = bpy.data.collections[GROUP]
     meshes = [o for o in root.all_objects if o.type=='MESH']
+    floors = {o.name:1 for o in meshes}
+    if south:
+        for floor in range(1,4):
+            group = bpy.data.collections[f'V6.2.1 | {floor}F 南入口']
+            meshes.extend(group.all_objects)
+            floors.update({o.name:floor for o in group.all_objects})
     leaves = [o for o in meshes if o.name.endswith('门扇')]
-    assert len(leaves)==15
+    assert len(leaves)==15+len(south)*2
     frames = {key:next(o for o in meshes if key in o.name and '门套' in o.name)
-              for key,*_ in schedule()}
-    assert len(frames)==10
+              for key,*_ in [*schedule(),*south]}
+    assert len(frames)==10+len(south)
     assert scene.frame_current==1 and scene.render.fps==30 and scene.frame_end==120
     tris = 0
     evaluated_uvs = {}
     for o in meshes:
         for layer in scene.view_layers:
-            assert (o.name in layer.objects)==(layer.name in ('整楼','1F | 白模'))
+            assert (o.name in layer.objects)==(layer.name in ('整楼',f'{floors[o.name]}F | 白模'))
         digest = sha256()
         for mesh in [o.data,o.evaluated_get(dep).data]:
             bm = bmesh.new()
@@ -66,6 +72,10 @@ def check(stem):
     walls = [o for o in scene.objects if o.type=='MESH' and
              ('V4 1F' in o.name and ('隔墙' in o.name or '柱网' in o.name or '梯体量' in o.name)
               or 'W01 北楼梯' in o.name or 'W02 北入口' in o.name or '北面 · 斜向' in o.name)]
+    if south:
+        walls.extend(o for o in scene.objects if o.type=='MESH' and (
+            any(k in o.name for k in ('转梯 · 休息台','南侧隔墙','门厅固定窗','三层外梯平台收口',
+                                       '门头止口','转梯外框','3F | 柱网','2F | 柱网')) and o not in walls))
     obstacles = [(o.name,tree(o)) for o in walls]
     def ray(org,vec,distance):
         hit,_,_,_,obj,_ = scene.ray_cast(dep,org,vec,distance=distance)
@@ -84,6 +94,8 @@ def check(stem):
             name = ray(world(Vector((X(px),Y(550)-.3,BASE+1.5))),TURN@Vector((0,1,0)),.55)
             assert 'W01' in name,name
     passage(False)
+    if test_heads:
+        test_heads(frames,ray)
     for x,y,kind in [(35.1,26.1,'主铺装'),(30.88,24.5,'分带'),(30.926,24.5,'嵌条'),
                      (35,22.3,'分带'),(35,22.346,'嵌条'),(30,23,'回廊铺装'),
                      (33.15,47.3,'回廊铺装'),(27.6,32,'回廊铺装')]:
@@ -134,15 +146,21 @@ def check(stem):
                 assert moving==(o==obj or o.parent==obj),(obj.name,o.name)
             obj['开度'] = 0.
             obj.update_tag()
-    print(stem,'PASS: 120 frames, 15 leaves, 10 groups, 13 sweep samples, 13 rigid links, 8 floor probes')
+    print(stem,'PASS: 120 frames,',len(leaves),'leaves,',len(frames),'groups, 13 sweep samples,',
+          len(leaves)-2,'rigid links, 8 floor probes')
     return result,evaluated_uvs
 
 
-standalone,uv_a = check('STREAM')
-campus,uv_b = check('Zhonghua_Yuhua')
-assert standalone==campus
-# Parallel bevel evaluation can differ by one float32 ULP near U=±2.7.
-# Only modifier UVs allow roundoff. Source UVs and geometry match exactly.
-for name,coords in uv_a.items():
-    np.testing.assert_allclose(coords,uv_b[name],rtol=0,atol=5e-7,err_msg=name)
-print('PASS: matched geometry, materials, UVs and packed texture data')
+def compare(**options):
+    standalone,uv_a = check('STREAM',**options)
+    campus,uv_b = check('Zhonghua_Yuhua',**options)
+    assert standalone==campus
+    # Parallel bevel evaluation can differ by one float32 ULP near U=±2.7.
+    # Only modifier UVs allow roundoff. Source UVs and geometry match exactly.
+    for name,coords in uv_a.items():
+        np.testing.assert_allclose(coords,uv_b[name],rtol=0,atol=5e-7,err_msg=name)
+    print('PASS: matched geometry, materials, UVs and packed texture data')
+
+
+if __name__=='__main__':
+    compare()

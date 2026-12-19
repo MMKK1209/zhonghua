@@ -400,7 +400,7 @@ def leaf(col,mats,key,frame,width,sign,double,glass):
 
 
 def swing(col,mats,key,x,y,angle,w):
-    g = key.startswith('N')
+    g = key.startswith(('N','S'))  # South glazed pairs are added in V6.2.1.
     double = key=='D05' or g
     h = w/2
     k = Kit()
