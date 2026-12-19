@@ -2,6 +2,39 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.2 · 首层可开合门与北入口窗墙
+
+[单体模型](models/blender/STREAM_V6_2.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_2.blend) · [12 秒演示](previews/V6_2/Doors.mp4) · [关闭](previews/V6_2/Closed.png) · [全开](previews/V6_2/Open.png) · [西廊](previews/V6_2/West.png) · [执手](previews/V6_2/Handle.png) · [闭门器](previews/V6_2/Closer.png) · [电梯](previews/V6_2/Lift.png)
+
+![北入口三组玻璃双门](previews/V6_2/Entrance.png)
+
+打开单体文件，默认相机对准 D05。按空格播放 4 秒循环，或拖动时间线到第 1、28、46、120 帧查看关闭、半开、全开和回位。全校版保留全景相机，可切换至 `V6.2 | Stair`。演示视频用三个机位分段展示，关门部分用开门画面倒放。
+
+在第 1 帧选中门扇，展开 **物体属性 → 自定义属性 → 开度**。0 为关闭，1 为全开，选中门套可联动整组。门扇、门套和演示取最大值。要在任意帧手调，先取消 `CTRL-V6.2 | 开合演示` 的「启用」。恢复默认时将手调值归零。无需加载插件或启用 Python 自动执行。
+
+| 编号 | 位置与动作 | 参考及限制 |
+| --- | --- | --- |
+| D01–D03 | 西廊三扇单门 | 按一层平面布置，窄观察窗参考上层回廊远景 |
+| D04 | 东侧单门 | 暂沿用 V6.1 东侧通道门洞，位置待核。梯后另一处开口保持原状 |
+| D05、D06 | 北楼梯间双门和转角单门 | 正面改为一樘深褐双门、浅墙和深色踢脚。补回两处多余开口的墙面，侧门按平面开在东侧 |
+| N01–N03 | 北入口三组玻璃双门 | 首层中段窗墙断开，设置固定侧窗、上亮、铝框及双面拉手 |
+| E01 | 西侧电梯中分门 | 井道位置按平面，门与轿厢内装为示意，轿厢不升降 |
+
+10 组共 15 扇，位于「V6.2 | 1F 中庭门窗」。13 扇平开门以合页中心为局部 Z 轴，最大转角 90°，闭门器连杆与滑块联动。电梯两扇沿局部 X 轴反向平移。游戏按键、碰撞和导航留待引擎分支。
+
+外观参考[有方项目图集](https://www.archiposition.com/items/20230106084609)中侯博文拍摄的通高中庭、中庭与大阶梯实景。位置依据[东南大学建筑设计研究院一层平面](https://s.lingganlb.com/98/bdac902d967a42a726fbd88c2d6e34.jpg)，原图也内嵌在模型中。近距离木纹、玻璃分格、五金规格、开度和照明均按可见信息估算。首层其他区域和上层门窗尚未批量改造。
+
+### V6.2 构建与复核
+
+在仓库根目录使用 Blender 5.3。构建会从 V6.1 覆盖两份 V6.2 和七张静帧，手工修改后请先另存。追加 `-- saveonly` 可跳过渲染，`-- draft` 只渲染草图，`-- gpu` 使用 OptiX。视频独立制作。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_2.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_2.py
+```
+
+复核脚本重新打开两份文件，检查 120 帧运动、独立调节、连杆长度、开关状态下的通道和 13 个开门角度下门扇与相邻门扇、墙柱及窗框的相交情况。对比新增网格、UV、材质分配及贴图，抽查 8 处铺装和 40 处踏步与座阶。
+
 ## STREAM V6.1 · 首层中庭铺装与墙面
 
 [单体模型](models/blender/STREAM_V6_1.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_1.blend) · [西侧通道](previews/V6_1/West.png) · [墙脚与过门石](previews/V6_1/Plinth.png) · [地坪嵌条](previews/V6_1/Joint.png) · [楼梯交界](previews/V6_1/Paving.png)
