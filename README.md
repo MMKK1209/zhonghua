@@ -2,6 +2,19 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## 通用课桌椅
+
+[Blender 源文件](models/blender/Classroom_Set.blend) · [尺寸与依据](models/blender/Classroom_Set.md) · [课椅座面](previews/Classroom_Set/Chair_Seat.png) · [课椅侧面](previews/Classroom_Set/Chair_Side.png) · [教室摆放](previews/Classroom_Set/Classroom.png)
+
+![单人课桌与课椅](previews/Classroom_Set/Set.png)
+
+按雨花校区教室照片制作的单人课桌椅，是独立资产，尚未放进 STREAM 和全校模型。桌、椅各有高模和低模，另附双人组摆放，GLB 在 `models/export`。桌面和座面高度取 GB/T 3976-2014 的 2 号，其余尺寸按照片估算，没有实测。座面通风孔的位置和椅壳曲线为推定。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/classroom_set.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_classroom_set.py
+```
+
 ## STREAM V6.3.1 · 样板区顶部与可见设备
 
 [单体模型](models/blender/STREAM_V6_3_1.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_3_1.blend) · [梯顶仰视](previews/V6_3_1/Soffit.png) · [教室顶部](previews/V6_3_1/Ceiling.png) · [吊顶与窗头近景](previews/V6_3_1/Junction.png) · [D22 门头](previews/V6_3_1/Doorhead.png) · [关闭展示补光](previews/V6_3_1/Corridor_NoFill.png)
