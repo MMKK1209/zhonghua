@@ -2,6 +2,32 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.6 · 二层回廊、门窗与内侧电梯
+
+[单体模型](models/blender/STREAM_V6_6.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_6.blend) · [大阶梯经北廊进入电梯的连续漫游](previews/V6_6/Walk.mp4)
+
+![二层北廊及内侧电梯](previews/V6_6/Arcade.png)
+
+### 查看电梯
+
+电梯在中庭西北侧，厅门朝北廊。切到「整楼」视图层，选择相机 `V6.6 | Lift` 或 `V6.6 | Cab`。[厅门与呼梯面板](previews/V6_6/Lift.png) · [轿厢内部](previews/V6_6/Cab.png)
+
+1. 在第 1 帧选中 `GEO-V6.6 E02 电梯门套与厅外面板`，打开对象自定义属性。
+2. 调整「二层位置」。0 和 1 分别停靠一层和二层。中间值移动同一个轿厢，两层厅门均关闭。
+3. 停靠后调整对应楼层门套的「开度」，或播放原有 120 帧演示。第 46 帧可看到停靠层开门。恢复默认时把开度和二层位置都调回 0。
+
+井道位置依据内嵌首层和二层平面。厅门、轿厢及按钮沿用一层示意，按钮只做外观，升降和开门由模型属性控制。本次只演示一、二层。
+
+### 本轮范围与依据
+
+| 部位 | 对照与处理 | 仍待核实 |
+| --- | --- | --- |
+| [大阶梯对景](previews/V6_6/Landing.png)、[北楼梯间](previews/V6_6/Stairs.png) | 据侯博文摄[中庭侧望](https://s.lingganlb.com/af/6d9fb69e978ba05c1027287c4da432.jpg)和[大阶梯对景](https://s.lingganlb.com/f9/24071acb80e4c776c9c5d7193f9243.jpg)，移除旧展示橱窗和示意文字，改为深框高窗，补楼梯间双门和门顶指示 | 窗台标高、分格和门型细部，西段高窗按相邻开间推定 |
+| [西廊](previews/V6_6/West.png)、[南廊](previews/V6_6/South.png)、[东廊](previews/V6_6/East.png) | 据二层平面 `stream_68.jpg` 校正门位和墙段。东侧旧门洞与柱子冲突，改至图示侧墙。延伸灰色地面、墙脚、平顶和筒灯 | 各翼材料、开向、五金和灯位属推定。既有教室保持原样，本轮未添加课桌椅或教学设备 |
+| [东南退台](previews/V6_6/Corner.png)、[平台门](previews/V6_6/Platform.png) | 接通窗墙末端与东山墙，按平面在原窗墙中补两组玻璃双门。保留室外平台 | [外梯实景](https://s.lingganlb.com/f0/e161c1041d864ac28e1e42564191b1.jpg)有遮挡，窗框和门型沿用南入口做法 |
+
+以 V6.5 的 `fb008ff` 为基线。[构建脚本](scripts/stream_v6_6.py) 输出两份模型和静帧。[检查脚本](scripts/check_v6_6.py) 从磁盘回读，核对四翼环路、46 组新平开门、井道与门槛、高窗、顶灯和四面外墙，并运行 V6.5 检查。[漫游脚本](scripts/walk_v6_6.py) 生成 20 秒、每秒 20 帧的连续镜头，预览补光和镜头开门动作不写回源文件。通行检查针对 Blender 场景。
+
 ## STREAM V6.5 · 二层北侧空教室与首层西北转角
 
 [单体模型](models/blender/STREAM_V6_5.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_5.blend) · [两扇门与走廊高窗](previews/V6_5/Doors.png) · [吊顶](previews/V6_5/Ceiling.png) · [窗台](previews/V6_5/Sill.png) · [门套](previews/V6_5/Entry.png) · [室内全景](previews/V6_5/Classroom.png)
