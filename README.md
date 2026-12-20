@@ -2,6 +2,28 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.5 · 二层北侧空教室与首层西北转角
+
+[单体模型](models/blender/STREAM_V6_5.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_5.blend) · [两扇门与走廊高窗](previews/V6_5/Doors.png) · [吊顶](previews/V6_5/Ceiling.png) · [窗台](previews/V6_5/Sill.png) · [门套](previews/V6_5/Entry.png) · [室内全景](previews/V6_5/Classroom.png)
+
+![北窗、地面与吊顶](previews/V6_5/Windows.png)
+
+二层只处理北侧楼梯间西邻的一间教室。单体默认相机为 `V6.5 | Classroom`，新增构件在集合 `V6.5 | 2F 北侧教室内装` 中。室内留空，不放桌椅、讲台和教学设备。V6.4 已有的另一间样板教室保持原样。
+
+| 依据 | 模型处理 | 待核实 |
+| --- | --- | --- |
+| 内嵌二层平面 `stream_68.jpg` 横向 658 至 787 像素开间及原有柱网 | 保留东侧柱角和北面窗框分格，补齐两扇门、墙面、踢脚、窗台和窗头。第 1 帧可单独调节 D27、D28 的开度 | 门型、开启方向、五金和窗台高度 |
+| 侯博文摄[北廊远景](https://s.lingganlb.com/af/6d9fb69e978ba05c1027287c4da432.jpg)及[大阶梯对景](https://s.lingganlb.com/f9/24071acb80e4c776c9c5d7193f9243.jpg) | 参考照片可见的深框高窗，在两扇门间的凹位开窗 | 远景不能确认本开间分格、窗宽和标高 |
+| 同层既有样板做法，缺少该室近照 | 米灰地面、浅色墙面、分格吊顶、悬吊线灯及风口均标注推定 | 实际材质、颜色、吊顶高度、灯具与风口位置 |
+
+### 首层西北转角
+
+![首层窗下墙、窗间墙和西山墙转角](previews/V6_5/Northwest.png)
+
+原模型的首层北窗下方和西端转角敞开。按内嵌首层平面 `zhzx_yuhua_stream.jpg` 和[北侧实景 40](https://s.lingganlb.com/41/12e097cb224f7071ac49c06dc53312.jpg)，把窗下墙、窗间墙和西山墙转角连成一体，按三间教室分窗。原有上层百叶和入口保留。照片下沿有遮挡，窗台高度沿用原模型，窗框分格和墙厚为估算。切到「整楼」视图层，选择相机 `V6.5 | Northwest` 可复查。
+
+[构建脚本](scripts/stream_v6_5.py) 读取 V6.4 两份源文件。预览补光只在保存后使用。[检查脚本](scripts/check_v6_5.py) 重新打开单体和全校模型，核对室内 306 个位置的地面和顶部净空、门扇开合、窗洞、灯位、网格和材质，并复查 V6.4 已有内容。首层从北面和西面检查外墙连续性，从室内外双向核对 36 块玻璃。
+
 ## STREAM V6.4 · 中庭材质样板与构件库
 
 [单体模型](models/blender/STREAM_V6_4.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_4.blend) · [独立构件与材质库](models/blender/STREAM_Modules_V6_4.blend)
