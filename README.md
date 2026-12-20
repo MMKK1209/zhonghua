@@ -2,6 +2,52 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.7 · 全楼教室内景、墙面与吊顶
+
+[单体模型](models/blender/STREAM_V6_7.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_7.blend)
+
+![一层实验教室](previews/V6_7/1F_N2.png)
+
+四层平面逐间完成墙面、地面、吊顶、灯具和房门。做法先对照校区实景，照片没有覆盖的部分标为推定。默认相机为 `V6.7 | 1F_N2`，在「整楼」视图层可切换同前缀的其他机位。
+
+### 实景依据与处理
+
+| 照片或文字 | 可辨特征 | 处理 |
+| --- | --- | --- |
+| [启用报道的教室正面](http://lzimg.vojs.cn/images/20228301661855601806_160.jpg)、[空调案例的教室后墙](https://www.vkhvacr.com/detail/45305.html) | 白色片状格栅、黑色龙骨，1.3 米高灰色横贴墙砖，长条平板吊灯，三盏黑板灯 | 全部教室采用。片距按墙砖比例估为 250 毫米 |
+| [同一案例的实验室顶面](https://www.vkhvacr.com/detail/45305.html)，正文写明实验室为格栅吊顶，配四向嵌顶空调 | 嵌顶空调、方管立柱和万向抽气罩 | 全部教室配嵌顶空调。一层六间图上画有水槽的教室加抽气罩与水槽柜 |
+| 侯博文摄[四层天窗下](https://s.lingganlb.com/db/eda15e5776aab0ea502a0d5cc8f524.jpg)、[天桥](https://s.lingganlb.com/80/3b07f0733566d70946a62d7cf38df7.jpg) | 四层教室门凹口为黄色，高窗为黑框五扇，廊下有钟形灯和深色方形风口 | [四层回廊](previews/V6_7/4F_Atrium.png)按此处理 |
+| 侯博文摄[中庭侧望](https://s.lingganlb.com/af/6d9fb69e978ba05c1027287c4da432.jpg)、[大阶梯对景](https://s.lingganlb.com/f9/24071acb80e4c776c9c5d7193f9243.jpg) | 二层北楼梯西侧门凹口为青蓝色，二、三层高窗为两组“窄、宽、窄” | 只在照片可见处刷青蓝色。V6.5、V6.6 的八等分高窗改为六扇 |
+| 四张平面图 | 高窗、桌位、讲台、门位 | 走廊高窗按图上符号开设，桌椅行列逐间按图录入 |
+
+V6.3 和 V6.5 的两间二层样板教室原为平板吊顶和木饰面墙，与上述照片不符，已改为同一做法。外窗由外观占位的深蓝色块换成透明玻璃。
+
+### 教室
+
+- [一层](previews/V6_7/1F_S3.png)十三间教室、两间[阶梯教室](previews/V6_7/1F_Hall_E.png)，[二层](previews/V6_7/2F_W1.png)十一间教室、一间阶梯教室，均按图布置桌椅。
+- 三层画有桌椅的五间（[W2](previews/V6_7/3F_W2.png)、S1、S2、[S3](previews/V6_7/3F_S3.png)、S4）和四层两间（[E1](previews/V6_7/4F_E1.png)、E2）已布置。
+- 其余教室图上没有家具，只做装修、讲台和白板，[保持空室](previews/V6_7/3F_N2.png)。
+
+### 待核实
+
+- 校区教室照片没有标注楼栋和房间号。STREAM 楼内各教室是否统一采用这套墙砖和格栅，需要现场照片确认。
+- 实验台、水槽柜、阶梯教室座椅、卫生间和辅助房间没有实景，样式为推定。卫生间只做墙地面与吊顶，未做隔间和洁具。
+- 三层门凹口的颜色在照片中无法辨认，保持白色。四层东、西、南侧的黄色由北侧类推。
+- 二层平面在 1175–1234 × 785–823 像素处画有小间门，旧模型在该处为实墙，本轮未改。
+- 一层大阶梯下的门洞仍被实心梯体占满。本轮封住 C2 教室一侧，梯侧保持原样。东侧楼梯间的室外门已补，山墙砖面没有开洞。
+
+### 图纸校正
+
+补齐 787、918、1177、1307 轴的短墙和四层西南教室隔墙。改正卫生间门位、三层东北大房间、一层 694 轴多余隔墙等旧白模误读。南立面墙角与山墙之间约 0.29 米的空洞已封闭。
+
+以 V6.6 的 `5a5efde` 为基线。[构建脚本](scripts/stream_v6_7.py)从 V6.6 生成两份模型和预览，[房间识别](scripts/interior_plan.py)由墙体盒体自动划分房间并找出未装修面，[座席表](scripts/classroom_layouts.py)记录逐间行列。各层吊顶与灯具放在独立集合，分层白模视图不显示，便于俯视室内。[检查脚本](scripts/check_v6_7.py)回读两份文件，核对网格、依据、每间教室的墙顶地、家具与墙柱、房门 13 个开启角度、门洞与走廊通行，并复核此前的门、电梯、路线和立面。V6.3.1 与 V6.5 中针对旧吊顶的断言随旧构件一并停用。
+
+```powershell
+$streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+& $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_7.py
+& $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_7.py
+```
+
 ## STREAM V6.6 · 二层回廊、门窗与内侧电梯
 
 [单体模型](models/blender/STREAM_V6_6.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_6.blend) · [大阶梯经北廊进入电梯的连续漫游](previews/V6_6/Walk.mp4)
