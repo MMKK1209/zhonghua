@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · 构件与饰面复核</title>
+<style>
+*{box-sizing:border-box}
+body{background:#181a1c;color:#f7f6f1;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1240px;margin:auto;padding:20px 24px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;font-weight:550;margin:0} small,footer{color:#bbbdbd;font-size:13px}
+nav{justify-content:start;gap:6px;margin:18px 0}
+button{font:inherit;color:inherit;border:1px solid #45494a;background:none;cursor:pointer;padding:6px 15px;border-radius:4px}
+button[aria-pressed=true]{background:#eed5ac;color:#202123;border-color:#eed5ac}
+button:hover{border-color:#eed5ac}
+figure{margin:0;position:relative;aspect-ratio:8/5;overflow:hidden;--cut:50%}
+img{width:100%;height:100%;display:block;position:absolute;inset:0}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+span{position:absolute;top:14px;background:#14171bc9;padding:4px 10px;border-radius:3px;font-variant-numeric:tabular-nums}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:40px;height:40px;text-align:center;font:24px/38px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:12px}
+a{color:#eed5ac}
+@media(max-width:640px){main{padding:12px}button{padding:4px 8px;font-size:13px}}
+section{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;border-top:1px solid #444;margin-top:22px;padding:16px 0}
+h2{font-size:17px;margin:0}p{margin:8px 0;color:#d2d3d2}svg{width:100%;font-size:14px;fill:#eee}
+@media(max-width:760px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<header><h1>STREAM　构件与饰面复核</h1><small>Cycles　1440 × 900　48 采样　同机位对照</small></header>
+<nav aria-label="选择机位"></nav>
+<figure>
+<img id="fresh" alt="V6.8.2 优化后">
+<img id="old" alt="V6.8.1 优化前">
+<span style="left:14px">V6.8.1</span><span style="right:14px">V6.8.2</span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="50" aria-label="调整左侧原图显示比例">
+</figure>
+<footer><div>左右拖动或使用方向键对比　<output></output></div>
+<div><a id="left">优化前原图</a>　<a id="right">优化后原图</a></div></footer>
+<section><div><h2 id="part"></h2><p id="note"></p>
+<a href="audit.json">查看测量记录</a>　<a href="contacts.csv">接触面明细</a>　<a href="Trim_after.png">D22 墙脚近景</a>
+<p><small>色条示意构件范围，红色为移除的重叠段。图示未按比例绘制。</small></p></div>
+<svg viewBox="0 0 520 128" role="img" aria-label="两构件沿主要方向的范围示意，金色为保留部分，珊瑚红为重叠部分，非等比">
+<text x="86" y="18" id="measure"></text>
+<text x="0" y="56">V6.8.1</text><text x="0" y="108">V6.8.2</text>
+<path d="M86 44H510 M86 104H510" stroke="#eed5ac" stroke-width="10"/>
+<rect y="52" height="10" fill="#ea8872" id="removed"/>
+<path id="joint" stroke="#82c3ce" stroke-width="10"/>
+<path id="guide" stroke="#bbb" stroke-dasharray="3 3"/>
+</svg></section>
+</main>
+<script>
+const el = q => document.querySelector(q);
+const views = [
+  ["D22","二层北廊",22,4.6,"相邻门头的涂层","看右侧双扇门的左上角。原有墙面和门头涂层分别来自两次装修建模，现已对齐。","门头涂层向西多伸约 45 mm",258,58],
+  ["South","南侧转梯",27,.3,"休息平台转角","两段扶手在转角共用一根立柱。删除同位置的第二根，栏杆的外轮廓保持一致。","立柱高度 1.17 m，整根重复",86,424],
+  ["North","北面百叶",31,-.45,"两段挑窗的交界","较短的百叶完全位于长百叶内部。保留通长构件，避免顶面和侧面叠合。","约 15.12 m 的百叶内含 10.62 m 短件",212,298]
+];
+for (const [id,name,lens,ev,part,note,measure,x,w] of views) {
+  const button=document.createElement("button");
+  button.textContent=name;
+  button.onclick=()=>{
+    for (const b of el("nav").children) b.setAttribute("aria-pressed",String(b===button));
+    el("#old").src=el("#left").href=id+"_before.png";
+    el("#fresh").src=el("#right").href=id+"_after.png";
+    el("output").textContent=lens+" mm　曝光 "+(ev>0?"+":"")+ev+" EV";
+    el("#part").textContent=part;
+    el("#note").textContent=note;
+    el("#measure").textContent=measure;
+    el("#removed").setAttribute("x",x);
+    el("#removed").setAttribute("width",w);
+    el("#guide").setAttribute("d","M"+x+" 27v88 M"+(x+w)+" 27v88");
+    el("#joint").setAttribute("d",id==="D22"?"M316 44H510 M316 104H510":"");
+  };
+  el("nav").append(button);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>

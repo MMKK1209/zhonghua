@@ -2,6 +2,46 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.8.2 · 饰面交界与重合构件复核
+
+[单体模型](models/blender/STREAM_V6_8_2.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_2.blend) · [沿用的 V6.8.1 构件库](models/blender/STREAM_Modules_V6_8_1.blend) · [离线滑动对照](previews/V6_8_2/compare.html)
+
+二层北廊 D22 东侧原有的竖缝已在 V6.3.2 补齐。这次发现另一处问题。右侧双扇门左上方的涂层向西多伸了约 45 mm，与原墙面叠合。将门头涂层西端收至原墙面端点，同时调整两层 UV。门洞、门套和开向保持原状。
+
+![二层北廊 D22 与相邻双扇门](previews/V6_8_2/D22_after.png)
+
+[墙脚近景](previews/V6_8_2/Trim_after.png) · [修正前同机位](previews/V6_8_2/D22_before.png) · [测量和网格统计](previews/V6_8_2/audit.json) · [逐对接触面索引](previews/V6_8_2/contacts.csv) · [验收记录](previews/V6_8_2/regression.txt)
+
+### 哪些面需要处理
+
+| 位置 | V6.8.1 中的现象 | V6.8.2 处理 |
+| --- | --- | --- |
+| [南侧转梯](previews/V6_8_2/South_after.png) | 两段栏杆在转角各建了一根相同的立柱，六对面同向重合 | 保留一根 37 × 37 mm、高 1.17 m 的立柱 |
+| [北面挑窗](previews/V6_8_2/North_after.png) | 短百叶完全包含在长百叶中，顶面重合，侧面局部相叠 | 只保留通长百叶 |
+| 三、四层白模外缘 | 每层两段长边内各含一个短段，四对端面重合 | 移除四个短段。整楼视图原本就不显示这些核图线 |
+| D22 东邻门头 | 不同网格的两层涂料局部重叠 | 重叠宽度从 44.998 mm 降至 0。两版各扫描六个高度、726 个点，另测接边两侧共六点 |
+
+两个文件各少了 6 个封闭体、36 个四边形。检查覆盖 STREAM 源网格，同网格内相同顶点坐标集合的同向面由 11 对降至 0。剩余 3,595 对分布在 367 个网格中，逐对确认边界绕序相反、分属两个封闭且有正体积的连通分量。其中 459 对的材质槽不同。保留这些接触面以维持各组件封闭。CSV 中的面、连通分量首面与材质槽均按新版网格从 0 编号。此项检查不排除任意局部穿插或跨网格重叠。
+
+核对单体与全校版的 STREAM 数据、保留面的坐标和 UV、材质及内嵌图像。1,345,256 条面边通过米制 UV 检查。独立构件未改，复测 V6.8.1 库的缩略图、驱动、滑动书写板和消火栓追加。两版文件用 Blender 自带压缩保存，未做 V6.8.1 的额外重压。
+
+### 两处仍待实景或详图
+
+- **首层东山墙**。D167 门洞范围的 24 次外侧探测有 20 次命中灰砖、4 次命中窗框。旧窗台也伸入门洞范围。需用东立面近照或门窗详图确定洞口与窄窗如何衔接。
+- **首层大阶梯下方**。C2 墙面封闭旧洞。单独探测后方梯体，三个横向位置、四个高度均命中实心几何。现有剖透视没有给出这里的梯下净高。两处均保留原结构，暂不计为通道。
+
+### 从 V6.8.1 重建与检查
+
+基线 `2282735`，Blender 5.3.1。在仓库根目录执行会覆盖同名 V6.8.2 输出。只做验收时运行 `audit` 和 `check`。预览使用临时相机，单组前后保持相机、太阳方向与曝光一致。CPU 渲染可删去 `-- gpu`。
+
+```powershell
+$streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+foreach ($task in 'stream','audit','check','preview') {
+    & $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "scripts/${task}_v6_8_2.py" -- gpu
+    if ($LASTEXITCODE -ne 0) { throw "$task failed" }
+}
+```
+
 ## STREAM V6.8.1 · 全楼材质与资产优化
 
 [单体模型](models/blender/STREAM_V6_8_1.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_1.blend) · [独立构件库](models/blender/STREAM_Modules_V6_8_1.blend) · [材质、图像与网格检查明细](previews/V6_8_1/audit.json)

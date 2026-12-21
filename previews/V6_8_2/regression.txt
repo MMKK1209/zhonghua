@@ -1,0 +1,83 @@
+STREAM V6.8.2 · 2026-12-21 · Blender 5.3.1 · 基线 2282735
+结论为通过 Blender 验收，保留两处结构待核。构件库沿用 V6.8.1。
+以下脚本均在仓库根目录使用 Blender 后台参数 -b --factory-startup --disable-autoexec --python-exit-code 1 -P 运行。
+
+scripts/stream_v6_8_2.py
+每份移除六个重复或完全包含的封闭体，门头涂层收短约 45 mm。
+系统缩略图缓存写入受限。已重新打开两个文件，验证内嵌图像和网格。
+scripts/audit_v6_8_2.py
+首轮检查发现旧盘点逻辑将两个版本的材质前缀处理得不一致，已统一用 V6.8.1 后的规则。
+加密射线发现相邻门头重叠，已修正后重建。C2 封墙和后方梯体分开检查。带倒角窗框按求值网格读取材质。
+D167 与旧外壳冲突，首层梯下实际净高未知，均不作为已打通的门洞。未作引擎测试。
+PASS STREAM {'strip_rays': 726, 'joint_rays': 6, 'max_strip_error_mm': 0.01571, 'before_overlap_mm': 44.998, 'after_overlap_mm': 0.0} Counter({'学习中心 | 灰砖': 20, '学习中心 | 窗框': 4})
+PASS Zhonghua_Yuhua {'strip_rays': 726, 'joint_rays': 6, 'max_strip_error_mm': 0.01571, 'before_overlap_mm': 44.998, 'after_overlap_mm': 0.0} Counter({'学习中心 | 灰砖': 20, '学习中心 | 窗框': 4})
+PASS both pairs, retained corners, UVs, closed contacts, packed images and probes
+
+scripts/preview_v6_8_2.py -- gpu
+前后对比在相同机位和照明下分批运行。最终新版用 -- gpu after，旧版 D22 用 -- gpu before only D22。
+三组 1440 × 900 对照和一张墙脚特写，Cycles 48 采样。相机、太阳方向和曝光参数见脚本。
+离线对照页已用 Node 检查三组切换、六张原图路径和滑块 0/50/100 三档。
+
+scripts/check_v6_8_2.py
+STREAM PASS: 40 surfaces, 2 embedded textures, 8 meshes, evaluated tris 48644
+STREAM 137 meshes, 187968 triangles
+PASS cabinet, 13 positions
+PASS 7376 objects, 627 shared meshes closed, tagged and sourced
+PASS floor 1 finish probes 5956
+PASS floor 1 furniture 1410
+PASS floor 1 passage rays 780
+PASS floor 2 finish probes 4776
+PASS floor 2 furniture 886
+PASS floor 2 passage rays 48
+PASS floor 3 finish probes 5174
+PASS floor 3 furniture 495
+PASS floor 3 passage rays 720
+PASS floor 4 finish probes 5174
+PASS floor 4 furniture 196
+PASS floor 4 passage rays 708
+PASS doors, leaves at 13 angles against walls, furniture and frames (176, 302)
+PASS: door groups 2 leaves 2 13 angles, links and heads
+PASS: 2664 north and 155 west probes, all 36 panes clear on both sides
+PASS: outer circuit with doors closed/open and clear passages through 46 doorways
+PASS 79 leaves, 13 angles and links
+PASS: one car, 41 shaft positions, door interlocks, 48 threshold probes
+PASS: continuous camera clearance and floor support 400 positions
+PASS: exterior section probes 25960
+PASS: 6480 door head rays, landing floor and south-facing hinge direction
+STREAM PASS: 120 frames, 27 leaves, 16 groups, 13 sweep samples, 25 rigid links, 8 floor probes
+Zhonghua_Yuhua PASS: 40 surfaces, 2 embedded textures, 8 meshes, evaluated tris 48644
+Zhonghua_Yuhua 137 meshes, 187968 triangles
+PASS cabinet, 13 positions
+PASS 7376 objects, 627 shared meshes closed, tagged and sourced
+PASS floor 1 finish probes 5956
+PASS floor 1 furniture 1410
+PASS floor 1 passage rays 780
+PASS floor 2 finish probes 4776
+PASS floor 2 furniture 886
+PASS floor 2 passage rays 48
+PASS floor 3 finish probes 5174
+PASS floor 3 furniture 495
+PASS floor 3 passage rays 720
+PASS floor 4 finish probes 5174
+PASS floor 4 furniture 196
+PASS floor 4 passage rays 708
+PASS doors, leaves at 13 angles against walls, furniture and frames (176, 302)
+PASS: door groups 2 leaves 2 13 angles, links and heads
+PASS: 2664 north and 155 west probes, all 36 panes clear on both sides
+PASS: outer circuit with doors closed/open and clear passages through 46 doorways
+PASS 79 leaves, 13 angles and links
+PASS: one car, 41 shaft positions, door interlocks, 48 threshold probes
+PASS: continuous camera clearance and floor support 400 positions
+PASS: exterior section probes 25960
+PASS: 6480 door head rays, landing floor and south-facing hinge direction
+Zhonghua_Yuhua PASS: 120 frames, 27 leaves, 16 groups, 13 sweep samples, 25 rigid links, 8 floor probes
+PASS: matched geometry, materials, UVs and packed texture data
+PASS V6.8.2 pair
+PASS kit index, D21 link and sliding board at 13 positions
+27 collections 22 materials 70 objects
+PASS cabinet, 13 positions
+PASS kit, local controls and thumbnails
+PASS cabinet, 13 positions
+PASS standalone cabinet append
+PASS V6.8.1 assets
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
