@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · 三层中庭 · 东侧回廊转角</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:12%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM　三层中庭 · 东侧回廊转角</h1><small>V6.8.5　/　Cycles　1440 × 900　48 采样</small></header>
+<nav aria-label="选择机位"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="12" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看　<output></output></div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<hr>
+<footer><div>同一组保持相机、光源和曝光一致。拖动至最左侧查看修复全图。</div>
+<div><a href="columns.csv">柱网采样</a>　<a href="audit.json">转角检查</a>　<a href="regression.txt">回归记录</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const views=[
+ ["Detail","转角近景","栏杆在这里转弯",1.5,"原来的三层方柱穿过栏杆，上方是四层挑空区。按三层平面移除这段柱子，保留一、二层同轴柱和原有玻璃栏杆。","0 → 90","90 条横向射线中未碰到柱芯和饰面的数量","五个高度分别覆盖踢脚、阴缝和白色涂层。"],
+ ["Landing","三层平视","柱脚处的地坪",2,"从回廊内侧观察栏杆转角。旧柱脚周围的踢脚和涂层均已清除，地坪延伸至两段栏杆底座。","59 → 483","483 个测点中落在地坪完成面上的数量","修复前旧柱脚遮住大部分测点。两侧扶手、栏板和栏座的 78 个检查点均通过。"],
+ ["North","原截图机位","四层望向中庭",1.25,"看画面右下方木格栅前。两张图都采用上一版低角度阳光和西侧试窗，便于与原截图比较。","210 → 209","四层柱网内的柱段总数","试窗只用于此组对照。正式模型和另外两组图都保留原屋面。"]
+];
+for(const [key,label,title,ev,note,measure,unit,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   el("#label1").textContent="V6.8.4 · 修复前";
+   el("#label2").textContent="V6.8.5 · 修复后";
+   el("#old").src=el("#left").href=key+"_before.png";
+   el("#fresh").src=el("#right").href=key+"_after.png";
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent="同机位对照　/　"+label;
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=unit;
+   el("#limit").textContent=limit;
+   el("output").textContent="曝光 "+(ev>0?"+":"")+ev+" EV";
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>

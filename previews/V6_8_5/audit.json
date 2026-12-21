@@ -1,0 +1,78 @@
+{
+  "STREAM": {
+    "before": {
+      "clear": 0,
+      "floor_hits": 59,
+      "rail_hits": 78
+    },
+    "after": {
+      "clear": 90,
+      "floor_hits": 483,
+      "rail_hits": 78
+    },
+    "remaining": 209,
+    "heads": {
+      "podium_9": 9,
+      "slab_9": 145,
+      "slab_6": 5,
+      "roof_zone_9": 50
+    },
+    "matched_mesh_objects": 8413,
+    "images": 13,
+    "scope": {
+      "unused_slots": 21,
+      "loose": 0,
+      "boundary": 4408,
+      "multiple": 0,
+      "winding": 0,
+      "zero": 0,
+      "non_opposed": 0,
+      "coincident": 3595,
+      "UV_edges": 1344464,
+      "negative_volume": 0,
+      "UV_outliers": 0,
+      "missing_UV": 0,
+      "duplicates": 0,
+      "hidden_render": 0,
+      "duplicate_placements": 0
+    }
+  },
+  "Zhonghua_Yuhua": {
+    "before": {
+      "clear": 0,
+      "floor_hits": 59,
+      "rail_hits": 78
+    },
+    "after": {
+      "clear": 90,
+      "floor_hits": 483,
+      "rail_hits": 78
+    },
+    "remaining": 209,
+    "heads": {
+      "podium_9": 9,
+      "slab_9": 145,
+      "slab_6": 5,
+      "roof_zone_9": 50
+    },
+    "matched_mesh_objects": 8413,
+    "images": 13,
+    "scope": {
+      "unused_slots": 21,
+      "loose": 0,
+      "boundary": 4408,
+      "multiple": 0,
+      "winding": 0,
+      "zero": 0,
+      "non_opposed": 0,
+      "coincident": 3595,
+      "UV_edges": 1344464,
+      "negative_volume": 0,
+      "UV_outliers": 0,
+      "missing_UV": 0,
+      "duplicates": 0,
+      "hidden_render": 0,
+      "duplicate_placements": 0
+    }
+  }
+}

@@ -1,0 +1,90 @@
+STREAM V6.8.5 · 2026-12-21 · Blender 5.3.1 · 基线 d35c11d
+命令见 README。独立构件库沿用 V6.8.1。未做引擎或实际建筑结构验算。
+
+scripts/stream_v6_8_5.py
+初稿只移除柱芯，近景检查发现独立的饰面仍在。最终稿从 V6.8.4 重新生成。
+单体及全校版各改三处网格，清除柱芯及 12 块饰面，延伸地坪，净减 78 个四边形。
+系统缩略图缓存写入受限。两份源文件已重新打开，各 13 张内嵌影像均与基线一致。
+
+scripts/audit_v6_8_5.py
+PASS 210 column positions, both versions, corner floor, rail, UVs, images and pair
+两份成品结果一致。移除 1 段，保留 209 段。板边 5 段部分命中，顶层 50 段仅核对屋面覆盖。
+旧柱截面横向射线通过 0 → 90 / 90，地坪命中 59 → 483 / 483，栏座、玻璃、扶手 78 → 78 / 78。
+明细见 columns.csv 和 audit.json。
+
+scripts/preview_v6_8_5.py -- gpu
+Cycles 1440 × 900，48 采样，三组同机位对照。North 在内存中复用试验侧窗。
+正式渲染正常退出，Blender 退出时提示 10 个未释放内存块，共 0.000214 MB。六张图完整解码通过。
+scripts/verify_images_v6_8_5.py
+PASS 6 renders, 3 pairs, corner measurements and grid records
+Node 模拟 DOM 检查通过，三组切换、六个图片路径及 0/50/100 三处滑杆位置。
+
+scripts/check_v6_8_5.py
+00:01.766  blend            | Read blend: "models\blender\STREAM_V6_8_5.blend"
+STREAM PASS: 40 surfaces, 2 embedded textures, 8 meshes, evaluated tris 48644
+STREAM 137 meshes, 187968 triangles
+PASS cabinet, 13 positions
+PASS 7376 objects, 627 shared meshes closed, tagged and sourced
+PASS floor 1 finish probes 5956
+PASS floor 1 furniture 1410
+PASS floor 1 passage rays 780
+PASS floor 2 finish probes 4776
+PASS floor 2 furniture 886
+PASS floor 2 passage rays 48
+PASS floor 3 finish probes 5174
+PASS floor 3 furniture 495
+PASS floor 3 passage rays 720
+PASS floor 4 finish probes 5174
+PASS floor 4 furniture 196
+PASS floor 4 passage rays 708
+PASS doors, leaves at 13 angles against walls, furniture and frames (176, 302)
+03:42.141  blend            | Read blend: "models\blender\Zhonghua_Yuhua_V6_8_5.blend"
+PASS: door groups 2 leaves 2 13 angles, links and heads
+PASS: 2664 north and 155 west probes, all 36 panes clear on both sides
+PASS: outer circuit with doors closed/open and clear passages through 46 doorways
+PASS 79 leaves, 13 angles and links
+PASS: one car, 41 shaft positions, door interlocks, 48 threshold probes
+PASS: continuous camera clearance and floor support 400 positions
+PASS: exterior section probes 25960
+PASS: 6480 door head rays, landing floor and south-facing hinge direction
+STREAM PASS: 120 frames, 27 leaves, 16 groups, 13 sweep samples, 25 rigid links, 8 floor probes
+Zhonghua_Yuhua PASS: 40 surfaces, 2 embedded textures, 8 meshes, evaluated tris 48644
+Zhonghua_Yuhua 137 meshes, 187968 triangles
+PASS cabinet, 13 positions
+PASS 7376 objects, 627 shared meshes closed, tagged and sourced
+PASS floor 1 finish probes 5956
+PASS floor 1 furniture 1410
+PASS floor 1 passage rays 780
+PASS floor 2 finish probes 4776
+PASS floor 2 furniture 886
+PASS floor 2 passage rays 48
+PASS floor 3 finish probes 5174
+PASS floor 3 furniture 495
+PASS floor 3 passage rays 720
+PASS floor 4 finish probes 5174
+PASS floor 4 furniture 196
+PASS floor 4 passage rays 708
+PASS doors, leaves at 13 angles against walls, furniture and frames (176, 302)
+PASS: door groups 2 leaves 2 13 angles, links and heads
+PASS: 2664 north and 155 west probes, all 36 panes clear on both sides
+PASS: outer circuit with doors closed/open and clear passages through 46 doorways
+PASS 79 leaves, 13 angles and links
+PASS: one car, 41 shaft positions, door interlocks, 48 threshold probes
+PASS: continuous camera clearance and floor support 400 positions
+PASS: exterior section probes 25960
+PASS: 6480 door head rays, landing floor and south-facing hinge direction
+Zhonghua_Yuhua PASS: 120 frames, 27 leaves, 16 groups, 13 sweep samples, 25 rigid links, 8 floor probes
+PASS: matched geometry, materials, UVs and packed texture data
+PASS V6.8.5 pair
+06:18.875  blend            | Read blend: "models\blender\STREAM_Modules_V6_8_1.blend"
+PASS kit index, D21 link and sliding board at 13 positions
+06:19.453  blend            | Read blend: "models\blender\STREAM_Modules_V6_8_1.blend"
+27 collections 22 materials 70 objects
+PASS cabinet, 13 positions
+PASS kit, local controls and thumbnails
+PASS cabinet, 13 positions
+PASS standalone cabinet append
+PASS V6.8.1 assets
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

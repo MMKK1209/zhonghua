@@ -2,6 +2,35 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.8.5 · 三层中庭东侧回廊断柱修复
+
+[单体模型](models/blender/STREAM_V6_8_5.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_5.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[三组滑动对照](previews/V6_8_5/compare.html)** · [验收记录](previews/V6_8_5/regression.txt)
+
+| 修复前 | 修复后 |
+| --- | --- |
+| ![旧柱穿过转角栏杆](previews/V6_8_5/Detail_before.png) | ![玻璃栏杆连续转角](previews/V6_8_5/Detail_after.png) |
+
+[三层平面](https://s.lingganlb.com/aa/8fef37698f8782b450d5c48add14af.jpg)东侧回廊转角画有连续的板边，未标黑色方柱。[四层平面](https://s.lingganlb.com/55/41a727e0718bdc958df67a2ae7d7a0.jpg)此处为挑空。旧柱网在三层仍按标准间距生成一段 530 mm 方柱，柱顶止于假定板底，实际建模的四层楼板没有覆盖这里。依据两层平面移除这一段，保留一、二层同轴柱。该判断用于模型复原，未取得竣工结构图。
+
+- **转角修复**　[构建脚本](scripts/stream_v6_8_5.py)只改三层的柱网、走廊饰面和地坪。移除独立柱芯及四侧踢脚、阴缝和白色饰面共 13 个封闭体，净减 78 个四边形。将旧地坪沿两个方向延至栏座，按原比例延展 UV。楼板、扶手、玻璃和栏座保留原网格。
+- **近看**　[三层平视](previews/V6_8_5/Landing_after.png)和上方近景使用正式屋面。[原截图机位](previews/V6_8_5/North_after.png)沿用 V6.8.4 低角度日光和临时西侧试窗，便于复查画面右下角。试窗未写回模型。
+- **验收**　[专项检测](previews/V6_8_5/audit.json)中，横穿旧柱芯和饰面位置的 90 条射线均通过。地坪完成面命中数从 59/483 变为 483/483，两边扶手、玻璃及底座共 78 个检查点保持通过。两份模型各 13 张内嵌图像与上一版一致。
+- **全楼排查**　[210 段柱网记录](previews/V6_8_5/columns.csv)每段取中心及周边共九点。移除的柱段是唯一在普通层间楼板检查中九点全部落空的柱段。剩余 150 段普通层间柱中，145 段九点全中，5 段位于北侧板边，六点命中，保留待复核。另有 9 段伸入南平台。顶层 50 段只检查上方屋面覆盖，未确认柱顶与梁、板的实际连接。
+
+### V6.8.5 构建与验收
+
+基线 V6.8.4（`d35c11d`）。在仓库根目录使用 Blender 5.3.1 后台运行。首条构建命令会覆盖两份 V6.8.5，保留 V6.8.4。已有成品可跳过构建和预览，单独运行审计、回归与图像检查。无 OptiX 时去掉 `-- gpu`，最后一步需要 Pillow。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_5.py
+& $blender @flags scripts/audit_v6_8_5.py
+& $blender @flags scripts/check_v6_8_5.py
+& $blender @flags scripts/preview_v6_8_5.py -- gpu
+python scripts/verify_images_v6_8_5.py
+```
+
 ## STREAM V6.8.4 · 四层采光井与西侧高窗
 
 [单体模型](models/blender/STREAM_V6_8_4.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_4.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[九组滑动对照](previews/V6_8_4/compare.html)** · [回读和回归记录](previews/V6_8_4/regression.txt)
