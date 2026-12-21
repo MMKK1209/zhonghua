@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · 教室采光与门头复核</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:50%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM　教室采光与门头复核</h1><small>V6.8.3　/　Cycles　1440 × 900　48 采样</small></header>
+<nav aria-label="选择机位"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="50" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看　<output></output></div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<hr>
+<footer><div>同组保持机位、太阳方向和曝光一致。不同机位曝光各异，灰度只供同组比较。</div>
+<div><a href="rooms.csv">53 间教室</a>　<a href="heads.csv">241 组门套</a>　<a href="coverage.csv">转角复查</a>　<a href="audit.json">数据</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const views=[
+ ["1F_N2","一层 N2","实验教室的侧窗",2.55,"左侧连续窗照亮靠窗台面。对比室内侧桌沿和白板，开启发光后两处都明显变亮。","62 → 172","校区实验室照片能看到抽气罩和嵌顶机。当前实验台和设备位置按图推定。"],
+ ["2F_W1","二层 W1","深窗洞与内排桌面",2.85,"外窗间有宽墙垛。靠窗地面有明显亮斑，房间内侧和讲台偏暗，灯具对内排桌面影响较大。","29 → 173","窗洞深度和玻璃参数沿用旧版，仍需西侧教室照片核对。"],
+ ["3F_N2","三层 N2","百叶后的连续窗",2.55,"连续窗在白墙和空地面形成渐变。平面未画家具，画面里没有桌椅遮挡。","95 → 207","三层设计为计算机和多媒体教学区。不能据此确定本室配备电脑。"],
+ ["4F_E1","四层 E1","朝向内廊的高窗",2.85,"主光来自画面左侧。右侧高窗可见廊内亮部，关闭发光后门侧和内排桌面变暗。","39 → 175","四层以艺术教学为主。保留图上座位，具体课程和设备未核实。"],
+ ["4F_Atrium","四层回廊","门凹口和栏板",3.65,"临中庭一侧比门侧亮。右侧可比较黄色门凹口、黑框高窗与踢脚线的明暗变化。","142 → 154","门凹口颜色取自北侧实景，其他方向仍为类推。"],
+ ["Sky","中庭天窗","从南侧望向北廊",1.25,"两图的主要亮部都在天窗和北侧墙面，灯罩亮度有变化。对照侯博文照片，模型没有复现左侧连续高窗的斜向光带。","116 → 117","观察方向接近实景。拍摄时刻、视点和相机曝光未知，未按光斑改动屋面。"],
+ ["D03","首层 D03","门洞里的旧墙裙",6,"看右侧门扇的左边。旧墙面、石材墙裙和踢脚覆盖了部分门扇，现已移除。图中门关闭，检测时门全开。","90 → 114","每版测 19 个横向位置和 6 个高度，分母均为 114。"],
+ ["D50","二层 D50","门套左上角的涂层",5.35,"门头与相邻墙面原有一段约 24 mm 的重叠。保留门头下方需要的短饰面，收齐两侧端点。","3 → 0","数值为这组门套内外两侧检出的重叠面记录数。外观变化很小。"]
+];
+for(const [id,label,title,ev,note,measure,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   const door=id.startsWith("D");
+   el("#label1").textContent=door?"V6.8.2":"仅自然光";
+   el("#label2").textContent=door?"V6.8.3":"自然光 + 灯具与屏幕";
+   el("#old").src=el("#left").href=id+(door?"_before.png":"_day.png");
+   el("#fresh").src=el("#right").href=id+(door?"_after.png":"_lit.png");
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent=label+"　/　"+(door?"饰面修正":"采光对照");
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=door?(id==="D03"?"通过的射线数":"同向叠面记录"):"画面中下部灰度中位数（0–255），非照度";
+   el("#limit").textContent=limit;
+   el("output").textContent="曝光 +"+ev+" EV";
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>

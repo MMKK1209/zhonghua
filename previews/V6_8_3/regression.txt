@@ -1,0 +1,95 @@
+STREAM V6.8.3 · 2026-12-21 · Blender 5.3.1 · 基线 c6ed1e4
+通过 Blender 模型验收。旧版构件库沿用 V6.8.1。未验证引擎，未作实测照度评估。
+命令以仓库 README 为准。下列 Blender 脚本统一使用 -b --factory-startup --disable-autoexec --python-exit-code 1 -P。
+scripts/stream_v6_8_3.py
+每份改 19 个网格、净减 120 个四边形。53 间教室标明楼层用途与实景限制。
+系统缩略图缓存写入受限。两份模型均重新打开，内嵌图像、材质和 UV 已校验。
+
+scripts/audit_v6_8_3.py
+241 组门套两侧，27 组共 32 条饰面重叠记录，去重 31 对。复测 0 条。阈值与范围见 README。
+D03 {'GEO-V6.1 1F | 炭灰踢脚线': 4, 'GEO-V6.1 1F | 石材墙裙': 8, 'GEO-V6.1 1F | 矿物涂料墙面': 12, 'clear': 90} {'clear': 114}
+D03 {'GEO-V6.1 1F | 炭灰踢脚线': 4, 'GEO-V6.1 1F | 石材墙裙': 8, 'GEO-V6.1 1F | 矿物涂料墙面': 12, 'clear': 90} {'clear': 114}
+PASS 241 frames, both sides, D03, D22, D167, stair, pair, UVs and textures
+
+scripts/rooms_v6_8_3.py
+首轮有 18 条未命中，均在 D107 侧边。经横向复测，18 个起点在转角墙内，已将复核逻辑写入脚本。
+STREAM Counter({1.3: 50, 1.78: 3}) 845 105 Counter({'GEO-V6.2 W02 北入口固定玻璃与上亮': 54, 'GEO-南立面 V6.2.1 | 01 门厅固定窗与侧墙': 54, 'GEO-南立面 V6.2.1 | 02 门厅固定窗与侧墙': 36, 'GEO-V6.6 东南退台 | 门侧固定窗与上亮': 36, 'GEO-V4 1F | 西侧及西内区隔墙': 18, 'GEO-V6.7 1F 公共走廊 | 墙面与踢脚': 9, 'GEO-V6.7 2F 走廊高窗 06': 6})
+Zhonghua_Yuhua Counter({1.3: 50, 1.78: 3}) 845 105 Counter({'GEO-V6.2 W02 北入口固定玻璃与上亮': 54, 'GEO-南立面 V6.2.1 | 01 门厅固定窗与侧墙': 54, 'GEO-南立面 V6.2.1 | 02 门厅固定窗与侧墙': 36, 'GEO-V6.6 东南退台 | 门侧固定窗与上亮': 36, 'GEO-V4 1F | 西侧及西内区隔墙': 18, 'GEO-V6.7 1F 公共走廊 | 墙面与踢脚': 9, 'GEO-V6.7 2F 走廊高窗 06': 6})
+
+scripts/preview_v6_8_3.py -- gpu details before
+scripts/preview_v6_8_3.py -- gpu details
+scripts/preview_v6_8_3.py -- gpu only 1F_N2 2F_W1 3F_N2 4F_E1 4F_Atrium
+scripts/preview_v6_8_3.py -- gpu only Sky
+python scripts/verify_images_v6_8_3.py
+1F_N2 62 172
+2F_W1 29 173
+3F_N2 95 207
+4F_E1 39 175
+4F_Atrium 142 154
+Sky 116 117
+PASS 16 PNGs and 6 pairs of image medians
+PASS 8 views, 16 paths, slider at 0/50/100
+
+scripts/check_v6_8_3.py
+STREAM PASS: 40 surfaces, 2 embedded textures, 8 meshes, evaluated tris 48644
+STREAM 137 meshes, 187968 triangles
+PASS cabinet, 13 positions
+PASS 7376 objects, 627 shared meshes closed, tagged and sourced
+PASS floor 1 finish probes 5956
+PASS floor 1 furniture 1410
+PASS floor 1 passage rays 780
+PASS floor 2 finish probes 4776
+PASS floor 2 furniture 886
+PASS floor 2 passage rays 48
+PASS floor 3 finish probes 5174
+PASS floor 3 furniture 495
+PASS floor 3 passage rays 720
+PASS floor 4 finish probes 5174
+PASS floor 4 furniture 196
+PASS floor 4 passage rays 708
+PASS doors, leaves at 13 angles against walls, furniture and frames (176, 302)
+PASS: door groups 2 leaves 2 13 angles, links and heads
+PASS: 2664 north and 155 west probes, all 36 panes clear on both sides
+PASS: outer circuit with doors closed/open and clear passages through 46 doorways
+PASS 79 leaves, 13 angles and links
+PASS: one car, 41 shaft positions, door interlocks, 48 threshold probes
+PASS: continuous camera clearance and floor support 400 positions
+PASS: exterior section probes 25960
+PASS: 6480 door head rays, landing floor and south-facing hinge direction
+STREAM PASS: 120 frames, 27 leaves, 16 groups, 13 sweep samples, 25 rigid links, 8 floor probes
+Zhonghua_Yuhua PASS: 40 surfaces, 2 embedded textures, 8 meshes, evaluated tris 48644
+Zhonghua_Yuhua 137 meshes, 187968 triangles
+PASS cabinet, 13 positions
+PASS 7376 objects, 627 shared meshes closed, tagged and sourced
+PASS floor 1 finish probes 5956
+PASS floor 1 furniture 1410
+PASS floor 1 passage rays 780
+PASS floor 2 finish probes 4776
+PASS floor 2 furniture 886
+PASS floor 2 passage rays 48
+PASS floor 3 finish probes 5174
+PASS floor 3 furniture 495
+PASS floor 3 passage rays 720
+PASS floor 4 finish probes 5174
+PASS floor 4 furniture 196
+PASS floor 4 passage rays 708
+PASS doors, leaves at 13 angles against walls, furniture and frames (176, 302)
+PASS: door groups 2 leaves 2 13 angles, links and heads
+PASS: 2664 north and 155 west probes, all 36 panes clear on both sides
+PASS: outer circuit with doors closed/open and clear passages through 46 doorways
+PASS 79 leaves, 13 angles and links
+PASS: one car, 41 shaft positions, door interlocks, 48 threshold probes
+PASS: continuous camera clearance and floor support 400 positions
+PASS: exterior section probes 25960
+PASS: 6480 door head rays, landing floor and south-facing hinge direction
+Zhonghua_Yuhua PASS: 120 frames, 27 leaves, 16 groups, 13 sweep samples, 25 rigid links, 8 floor probes
+PASS: matched geometry, materials, UVs and packed texture data
+PASS V6.8.3 pair
+PASS kit index, D21 link and sliding board at 13 positions
+27 collections 22 materials 70 objects
+PASS cabinet, 13 positions
+PASS kit, local controls and thumbnails
+PASS cabinet, 13 positions
+PASS standalone cabinet append
+PASS V6.8.1 assets
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)

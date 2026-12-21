@@ -2,6 +2,62 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.8.3 · 教室实景、采光与门头复核
+
+[单体模型](models/blender/STREAM_V6_8_3.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_3.blend) · [独立构件库沿用 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[离线滑动对照页](previews/V6_8_3/compare.html)** · [验收记录](previews/V6_8_3/regression.txt)
+
+![从四层南侧看向天窗与北廊，仅自然光](previews/V6_8_3/Sky_day.png)
+
+### 实景和模型的差异
+
+| 资料 | 可以确认的内容 | 本版处理 |
+| --- | --- | --- |
+| 马进、彭妍、叶凯威的[设计分析，见《时代建筑》2024 年第 6 期](https://www.sohu.com/a/887468126_121124716) | 一、二层安排科学实验及合班教学，三层以计算机和多媒体教学为主，四层集中安排艺术教学。专业教室多靠外墙 | 给 53 间教室的墙面对象写入楼层依据和未核实项。房间代码沿用平面编号，不代替现场门牌 |
+| [启用报道拼图下半幅](http://lzimg.vojs.cn/images/20228301661855601806_160.jpg)与[三菱重工案例的教室后墙](https://vkh2020.oss-cn-hangzhou.aliyuncs.com/uploads/20220916/3d6e72253e361ae54008ba3e37b79a83.png) | 白色格栅、深色横档、浅灰色横贴墙砖、长条灯、浅色桌面。照片还有门上亮窗、讲台侧屏等细节 | 保留墙裙和格栅。照片没有 STREAM 房号，未将侧屏、上亮窗、门色和灯列复制到各室 |
+| [设备案例正文](https://www.vkhvacr.com/detail/45305.html)及[实验室照片](https://vkh2020.oss-cn-hangzhou.aliyuncs.com/uploads/20220916/612e8bdaaaa03d254410aeb331116133.jpg) | 案例把普通教室的风管机与实验室的四向嵌顶机分开描述。照片可见格栅上方管道和抽气罩 | 现有模型各室都装了嵌顶机，不能视作实测配置。保留可编辑设备，待取得分室照片或设备图后再分型 |
+| 侯博文摄[四层中庭](https://s.lingganlb.com/db/eda15e5776aab0ea502a0d5cc8f524.jpg)和[天桥](https://s.lingganlb.com/80/3b07f0733566d70946a62d7cf38df7.jpg) | 桥位、黄色门凹口、深色高窗框和钟形吊灯可辨。照片左上方有连续侧向采光带，北侧墙面有斜向亮带 | 取近似朝向复核。模型天窗下的亮区更集中，未复现那条侧光。需核对侧窗剖面和拍摄时段，暂不改屋面 |
+
+[逐间表](previews/V6_8_3/rooms.csv)按模型对象计数。50 间一般教室的砖面竖向跨度为 1.30 m，3 间阶梯教室跨不同地坪的总跨度为 1.78 m。共 845 盏长条灯、105 块嵌顶空调面板。数量仅描述当前模型。
+
+### 采光对照
+
+| 机位 | 仅自然光 | 加入灯具与屏幕发光 | 观察 |
+| --- | --- | --- | --- |
+| 一层 N2 | [62](previews/V6_8_3/1F_N2_day.png) | [172](previews/V6_8_3/1F_N2_lit.png) | 靠窗台面亮，内侧桌沿和白板对补充照明较敏感 |
+| 二层 W1 | [29](previews/V6_8_3/2F_W1_day.png) | [173](previews/V6_8_3/2F_W1_lit.png) | 窗间墙较宽，内排桌面在当前日光条件下偏暗 |
+| 三层 N2 | [95](previews/V6_8_3/3F_N2_day.png) | [207](previews/V6_8_3/3F_N2_lit.png) | 连续窗照亮空室地面，缺少家具遮挡 |
+| 四层 E1 | [39](previews/V6_8_3/4F_E1_day.png) | [175](previews/V6_8_3/4F_E1_lit.png) | 内廊高窗可见亮部，门侧光线较弱 |
+| 四层回廊 | [142](previews/V6_8_3/4F_Atrium_day.png) | [154](previews/V6_8_3/4F_Atrium_lit.png) | 临中庭的一侧较亮，凹口有阴影 |
+| 四层天窗 | [116](previews/V6_8_3/Sky_day.png) | [117](previews/V6_8_3/Sky_lit.png) | 天窗、墙面和桥侧的亮部主要来自日光 |
+
+数字为最终 PNG 横向 20%–80%、纵向从上往下 40%–90% 区域的 8 位灰度中位数。只比较同一行。各行曝光和取景不同，不能用来判断哪层采光最好，也不能换算为照度。两张图共用相机、曝光、太阳方向与世界环境，均关闭展示补光。右图保留材质发光，左图关掉全部自发光。未修改源模型的照明、玻璃或家具布局。
+
+### 门头和饰面
+
+| V6.8.2 | V6.8.3 |
+| --- | --- |
+| ![D03 旧墙裙伸入门洞](previews/V6_8_3/D03_before.png) | ![D03 清理后](previews/V6_8_3/D03_after.png) |
+
+- 首层 D03 的一段旧饰面越过左门框约 307 mm。清除涂层、踢脚、墙裙及收边共 8 个旧实体。第 46 帧全开后按 19 个横向位置、6 个高度检测，原来 24 条射线被挡，现 114 条均通过。
+- 二层修整门头与墙垛，清除重复涂层。可看 D50 [修正前](previews/V6_8_3/D50_before.png)与[修正后](previews/V6_8_3/D50_after.png)。东南退台 S23 和 S24 共用的上亮横框在中柱两侧分段，保留竖框。单体、全校版各改 19 个网格，净减 120 个四边形。
+- [241 组门套明细](previews/V6_8_3/heads.csv)覆盖两侧，按门套宽度向两端各扩 200 mm，检查框顶以上 20–1000 mm、距墙中心 96–140 mm 的同向矩形面。共面及投影搭接阈值为 0.1 mm。27 组门套原有 32 条记录，按面号去重为 31 对，复查降至 0。范围不含隐蔽基层、斜面或整楼任意穿插。
+- 另取框顶以上 60、470 和 960 mm 检查覆盖范围。13 组门套出现 71 段投影疑点，两版输出均未增加。每段抽查三点，[213 次复查](previews/V6_8_3/coverage.csv)中有 180 次命中入口及退台窗组，15 次命中 D116 走廊饰面或 D40 高窗。D107 的 18 个点位于垂直转角墙内部，横向验证两侧墙面间距为 190 mm。未发现新增贯通缝隙。D167 旧外壳和梯下净高仍待核。
+
+### 从 V6.8.2 重建与检查
+
+基线 `c6ed1e4`。在仓库根目录用 Blender 5.3.1 运行。构建和渲染会覆盖同名 V6.8.3 输出。仅验收时从 `audit` 开始，`rooms` 使用 [audit.json](previews/V6_8_3/audit.json)。预览可删去 `gpu` 改用 CPU。最后一项用 Python 和 Pillow 验证本次交付的图片及页面数值。重新渲染后数值可能随显卡和降噪器变化。
+
+```powershell
+$streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+foreach ($job in 'stream','audit','rooms','check','preview gpu details before','preview gpu details','preview gpu') {
+    $task = $job.Split(' ')[0]
+    $options = @($job.Split(' ') | Select-Object -Skip 1)
+    & $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "scripts/${task}_v6_8_3.py" -- @options
+    if ($LASTEXITCODE -ne 0) { throw "$task failed" }
+}
+python scripts/verify_images_v6_8_3.py
+```
+
 ## STREAM V6.8.2 · 饰面交界与重合构件复核
 
 [单体模型](models/blender/STREAM_V6_8_2.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_2.blend) · [沿用的 V6.8.1 构件库](models/blender/STREAM_Modules_V6_8_1.blend) · [离线滑动对照](previews/V6_8_2/compare.html)
