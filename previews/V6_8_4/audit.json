@@ -1,0 +1,246 @@
+{
+  "STREAM": {
+    "counts": {
+      "objects": 8415,
+      "meshes": 907,
+      "materials": 111,
+      "assets": 10,
+      "collections": 2,
+      "stored_faces": 311788,
+      "faces": 3918418,
+      "triangles": 8676184,
+      "bytes": 25395894
+    },
+    "scope": {
+      "unused_slots": 21,
+      "loose": 0,
+      "boundary": 4408,
+      "multiple": 0,
+      "winding": 0,
+      "zero": 0,
+      "non_opposed": 0,
+      "coincident": 3595,
+      "UV_edges": 1344776,
+      "negative_volume": 0,
+      "UV_outliers": 0,
+      "missing_UV": 0,
+      "duplicates": 0,
+      "hidden_render": 0,
+      "duplicate_placements": 0
+    },
+    "images": 13,
+    "matched": 8413,
+    "cameras": {
+      "North": [
+        [
+          41.8,
+          20,
+          19.78
+        ],
+        [
+          41.8,
+          46,
+          24.35
+        ],
+        19
+      ],
+      "West": [
+        [
+          36.5,
+          29.5,
+          19.78
+        ],
+        [
+          29.25,
+          34.5,
+          25.4
+        ],
+        24
+      ],
+      "Eaves": [
+        [
+          23.6,
+          23,
+          29.4
+        ],
+        [
+          29.25,
+          29.4,
+          25.65
+        ],
+        28
+      ]
+    },
+    "paths": {
+      "closed": {
+        "roof_z": [
+          24.7358,
+          25.52
+        ],
+        "sight": {
+          "GEO-STREAM · 天窗 · 双坡采光槽": 93
+        },
+        "wall": {
+          "high": {
+            "GEO-STREAM · 天窗 · 双坡采光槽": 5372,
+            "GEO-V5 4F | 天窗 · 斜脊和横肋": 305,
+            "top": 1923
+          },
+          "low": {
+            "GEO-STREAM · 天窗 · 双坡采光槽": 5090,
+            "GEO-V5 4F | 天窗 · 吊线、钟形灯罩和扩散片": 101,
+            "GEO-V5 4F | 天窗 · 回廊顶面与采光井下口": 805,
+            "GEO-V5 4F | 天窗 · 斜脊和横肋": 1604
+          }
+        }
+      },
+      "trial": {
+        "roof_z": [
+          24.7358,
+          25.52
+        ],
+        "sight": {
+          "west": 90,
+          "GEO-V6.8.4 | 西侧试窗（仅对照）": 3
+        },
+        "wall": {
+          "high": {
+            "GEO-STREAM · 天窗 · 双坡采光槽": 5372,
+            "GEO-V5 4F | 天窗 · 斜脊和横肋": 305,
+            "top": 1923
+          },
+          "low": {
+            "GEO-STREAM · 天窗 · 双坡采光槽": 4653,
+            "GEO-V5 4F | 天窗 · 吊线、钟形灯罩和扩散片": 101,
+            "GEO-V5 4F | 天窗 · 回廊顶面与采光井下口": 805,
+            "GEO-V5 4F | 天窗 · 斜脊和横肋": 1604,
+            "GEO-V6.8.4 | 西侧试窗（仅对照）": 160,
+            "west": 277
+          }
+        }
+      }
+    }
+  },
+  "Zhonghua_Yuhua": {
+    "counts": {
+      "objects": 8735,
+      "meshes": 933,
+      "materials": 126,
+      "assets": 10,
+      "collections": 2,
+      "stored_faces": 340753,
+      "faces": 4041463,
+      "triangles": 8827808,
+      "bytes": 25891640
+    },
+    "scope": {
+      "unused_slots": 21,
+      "loose": 0,
+      "boundary": 4408,
+      "multiple": 0,
+      "winding": 0,
+      "zero": 0,
+      "non_opposed": 0,
+      "coincident": 3595,
+      "UV_edges": 1344776,
+      "negative_volume": 0,
+      "UV_outliers": 0,
+      "missing_UV": 0,
+      "duplicates": 0,
+      "hidden_render": 0,
+      "duplicate_placements": 0
+    },
+    "images": 13,
+    "matched": 8413,
+    "cameras": {
+      "North": [
+        [
+          41.8,
+          20,
+          19.78
+        ],
+        [
+          41.8,
+          46,
+          24.35
+        ],
+        19
+      ],
+      "West": [
+        [
+          36.5,
+          29.5,
+          19.78
+        ],
+        [
+          29.25,
+          34.5,
+          25.4
+        ],
+        24
+      ],
+      "Eaves": [
+        [
+          23.6,
+          23,
+          29.4
+        ],
+        [
+          29.25,
+          29.4,
+          25.65
+        ],
+        28
+      ]
+    },
+    "paths": {
+      "closed": {
+        "roof_z": [
+          24.7358,
+          25.52
+        ],
+        "sight": {
+          "GEO-STREAM · 天窗 · 双坡采光槽": 93
+        },
+        "wall": {
+          "high": {
+            "GEO-STREAM · 天窗 · 双坡采光槽": 5372,
+            "GEO-V5 4F | 天窗 · 斜脊和横肋": 305,
+            "top": 1923
+          },
+          "low": {
+            "GEO-STREAM · 天窗 · 双坡采光槽": 5090,
+            "GEO-V5 4F | 天窗 · 吊线、钟形灯罩和扩散片": 101,
+            "GEO-V5 4F | 天窗 · 回廊顶面与采光井下口": 805,
+            "GEO-V5 4F | 天窗 · 斜脊和横肋": 1604
+          }
+        }
+      },
+      "trial": {
+        "roof_z": [
+          24.7358,
+          25.52
+        ],
+        "sight": {
+          "west": 90,
+          "GEO-V6.8.4 | 西侧试窗（仅对照）": 3
+        },
+        "wall": {
+          "high": {
+            "GEO-STREAM · 天窗 · 双坡采光槽": 5372,
+            "GEO-V5 4F | 天窗 · 斜脊和横肋": 305,
+            "top": 1923
+          },
+          "low": {
+            "GEO-STREAM · 天窗 · 双坡采光槽": 4653,
+            "GEO-V5 4F | 天窗 · 吊线、钟形灯罩和扩散片": 101,
+            "GEO-V5 4F | 天窗 · 回廊顶面与采光井下口": 805,
+            "GEO-V5 4F | 天窗 · 斜脊和横肋": 1604,
+            "GEO-V6.8.4 | 西侧试窗（仅对照）": 160,
+            "west": 277
+          }
+        }
+      }
+    }
+  }
+}

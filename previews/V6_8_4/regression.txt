@@ -1,0 +1,81 @@
+STREAM V6.8.4 · 2026-12-21 · Blender 5.3.1 · 基线 89fac47
+重建命令见 README。未运行引擎或实测照度。
+scripts/stream_v6_8_4.py
+两份文件各增加 3 台相机和 4 处构件备注。系统缩略图缓存写入失败，两份模型均已回读。
+scripts/audit_v6_8_4.py
+PASS paired geometry, UVs, material assignments, textures, cameras and daylight paths
+统计见 audit.json、west.csv。北侧截面 7600 点，高角度顶光 1923，低角度试窗侧光 277。
+scripts/preview_v6_8_4.py -- gpu
+Cycles 1440 × 900，48 采样，12 张。正式模型未写入试窗和试验光源。
+scripts/verify_images_v6_8_4.py
+PASS 12 PNGs, 9 single-variable pairs, north wall crop and west sightlines
+Node 模拟 DOM 检查通过，9 组、18 个图像路径及 0/50/100 三处滑杆位置。
+scripts/check_v6_8_4.py
+00:00.922  blend            | Read blend: "models\blender\STREAM_V6_8_4.blend"
+STREAM PASS: 40 surfaces, 2 embedded textures, 8 meshes, evaluated tris 48644
+STREAM 137 meshes, 187968 triangles
+PASS cabinet, 13 positions
+PASS 7376 objects, 627 shared meshes closed, tagged and sourced
+PASS floor 1 finish probes 5956
+PASS floor 1 furniture 1410
+PASS floor 1 passage rays 780
+PASS floor 2 finish probes 4776
+PASS floor 2 furniture 886
+PASS floor 2 passage rays 48
+PASS floor 3 finish probes 5174
+PASS floor 3 furniture 495
+PASS floor 3 passage rays 720
+PASS floor 4 finish probes 5174
+PASS floor 4 furniture 196
+PASS floor 4 passage rays 708
+PASS doors, leaves at 13 angles against walls, furniture and frames (176, 302)
+02:32.140  blend            | Read blend: "models\blender\Zhonghua_Yuhua_V6_8_4.blend"
+PASS: door groups 2 leaves 2 13 angles, links and heads
+PASS: 2664 north and 155 west probes, all 36 panes clear on both sides
+PASS: outer circuit with doors closed/open and clear passages through 46 doorways
+PASS 79 leaves, 13 angles and links
+PASS: one car, 41 shaft positions, door interlocks, 48 threshold probes
+PASS: continuous camera clearance and floor support 400 positions
+PASS: exterior section probes 25960
+PASS: 6480 door head rays, landing floor and south-facing hinge direction
+STREAM PASS: 120 frames, 27 leaves, 16 groups, 13 sweep samples, 25 rigid links, 8 floor probes
+Zhonghua_Yuhua PASS: 40 surfaces, 2 embedded textures, 8 meshes, evaluated tris 48644
+Zhonghua_Yuhua 137 meshes, 187968 triangles
+PASS cabinet, 13 positions
+PASS 7376 objects, 627 shared meshes closed, tagged and sourced
+PASS floor 1 finish probes 5956
+PASS floor 1 furniture 1410
+PASS floor 1 passage rays 780
+PASS floor 2 finish probes 4776
+PASS floor 2 furniture 886
+PASS floor 2 passage rays 48
+PASS floor 3 finish probes 5174
+PASS floor 3 furniture 495
+PASS floor 3 passage rays 720
+PASS floor 4 finish probes 5174
+PASS floor 4 furniture 196
+PASS floor 4 passage rays 708
+PASS doors, leaves at 13 angles against walls, furniture and frames (176, 302)
+PASS: door groups 2 leaves 2 13 angles, links and heads
+PASS: 2664 north and 155 west probes, all 36 panes clear on both sides
+PASS: outer circuit with doors closed/open and clear passages through 46 doorways
+PASS 79 leaves, 13 angles and links
+PASS: one car, 41 shaft positions, door interlocks, 48 threshold probes
+PASS: continuous camera clearance and floor support 400 positions
+PASS: exterior section probes 25960
+PASS: 6480 door head rays, landing floor and south-facing hinge direction
+Zhonghua_Yuhua PASS: 120 frames, 27 leaves, 16 groups, 13 sweep samples, 25 rigid links, 8 floor probes
+PASS: matched geometry, materials, UVs and packed texture data
+PASS V6.8.4 pair
+05:43.781  blend            | Read blend: "models\blender\STREAM_Modules_V6_8_1.blend"
+PASS kit index, D21 link and sliding board at 13 positions
+05:45.156  blend            | Read blend: "models\blender\STREAM_Modules_V6_8_1.blend"
+27 collections 22 materials 70 objects
+PASS cabinet, 13 positions
+PASS kit, local controls and thumbnails
+PASS cabinet, 13 positions
+PASS standalone cabinet append
+PASS V6.8.1 assets
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

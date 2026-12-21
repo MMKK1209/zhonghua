@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · 四层采光井 · 侧窗与顶窗</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:12%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM　四层采光井 · 侧窗与顶窗</h1><small>V6.8.4　/　Cycles　1440 × 900　48 采样</small></header>
+<nav aria-label="选择对照条件"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="12" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看　<output></output></div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<hr>
+<footer><div>侧窗仅用于试验。正式模型保留西侧实板。各组固定相机与曝光，光路计数不表示照度。</div>
+<div><a href="west.csv">西侧采样</a>　<a href="audit.json">光路统计</a>　<a href="regression.txt">回归记录</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const rays="北侧截面上可直达太阳的采样点，共 7,600 点";
+const trial="试验窗高 380 mm，分为 16 格。照片可辨认侧窗，尺寸和拍摄时刻仍待核实。";
+const views=[
+ ["西侧开口","斜光从哪里来？","North_low_closed_glass","North_low_trial_glass","西侧实板","试验侧窗",1.25,"拖到最左侧看完整斜光。低角度阳光穿过左侧窗格，越过北墙，落在右侧木格栅上。顶窗始终透光。","0 → 277",rays,trial],
+ ["遮住顶窗","斜光能否单独出现？","North_low_trial_cap","North_low_trial_glass","顶窗遮光","顶窗透光",1.25,"保持试验窗和低角度太阳不变。遮住双坡玻璃后，顶部变暗，北墙斜光仍在。","277 → 277",rays,"光路按几何遮挡计算。渲染还包含天空散射和室内反射。"],
+ ["只留侧窗","排除顶窗的影响","North_low_closed_cap","North_low_trial_cap","两处遮光","仅试窗透光",1.25,"顶窗均换成不透光盖板。西侧从实板换成试窗后，北墙出现分段斜光。","0 → 277",rays,trial],
+ ["太阳方向","直射光落在哪里？","North_high_trial_glass","North_low_trial_glass","高角度","低角度",1.25,"顶窗和试窗都透光。高角度时，直射光从顶窗进入。低角度时，西侧窗格在北墙上留下斜影。","1,923 → 277",rays,"太阳高度约为 79.3° 和 18.3°，方位也随之变化。未反推日期。"],
+ ["高角度侧光","开窗后亮斑是否移动？","North_high_closed_glass","North_high_trial_glass","西侧实板","试验侧窗",1.25,"保留原有高角度太阳。左侧亮度改变，北墙直射范围由双坡顶窗决定。","1,923 → 1,923",rays,trial],
+ ["高角度顶光","顶窗在高角度下的贡献","North_high_closed_cap","North_high_closed_glass","顶窗遮光","顶窗透光",1.25,"西侧均为实板。放开顶窗后，北墙中段和桥面出现大块亮斑。","0 → 1,923",rays,"盖板仅改变顶窗玻璃的材质，保留斜脊、横肋和吊灯。"],
+ ["只看侧光","改变试窗外的太阳方向","North_high_trial_cap","North_low_trial_cap","高角度","低角度",1.25,"保持顶窗遮光。高角度时西侧试窗仅带来少量间接光，低角度时可以看到分格投影。","0 → 277",rays,trial],
+ ["井内近看","从桥上仰看西侧","West_low_closed_glass","West_low_trial_glass","西侧实板","试验侧窗",1,"沿折板下缘看试窗和窗框。31 处板段中心各测三个窗内高度，试验中有三条射线先碰到中间窗框。","0 → 90","93 条水平射线中首先碰到玻璃的数量",trial],
+ ["屋面外侧","折板与窗台的距离","Eaves_low_closed_glass","Eaves_low_trial_glass","西侧实板","试验侧窗",-1.5,"折板向北升高。沿窗外侧取 31 个点，样本最高处为 25.52 m，试验窗台标高 25.66 m。","140 mm","试验窗台至最高采样点的高差","离散抽查不能代替连续净空复核，也不能用于确定防水节点。"]
+];
+for(const [label,title,left,right,a,btext,ev,note,measure,unit,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   el("#label1").textContent=a;
+   el("#label2").textContent=btext;
+   el("#old").src=el("#left").href=left+".png";
+   el("#fresh").src=el("#right").href=right+".png";
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent="单变量对照　/　"+label;
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=unit;
+   el("#limit").textContent=limit;
+   el("output").textContent="曝光 "+(ev>0?"+":"")+ev+" EV";
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>

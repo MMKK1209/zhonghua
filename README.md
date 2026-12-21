@@ -2,6 +2,49 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.8.4 · 四层采光井与西侧高窗
+
+[单体模型](models/blender/STREAM_V6_8_4.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_4.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[九组滑动对照](previews/V6_8_4/compare.html)** · [回读和回归记录](previews/V6_8_4/regression.txt)
+
+**低角度阳光通过西侧试窗后，在北墙形成分段斜光。** 遮住双坡顶窗后，斜光仍在。只改变太阳方向、保留西侧实板时，没有出现同一条光带。正式模型保留 V6.8.3 的屋面和照明，试窗只在脚本运行期间存在。
+
+| 原屋面，低角度阳光 | 试开西侧高窗，同一机位与日照 |
+| --- | --- |
+| ![西侧实板](previews/V6_8_4/North_low_closed_glass.png) | ![试验窗与北墙斜光](previews/V6_8_4/North_low_trial_glass.png) |
+
+### 从照片到模型
+
+[侯博文的四层照片](https://s.lingganlb.com/db/eda15e5776aab0ea502a0d5cc8f524.jpg)左上方可见连续窗格，斜光横过远墙和右侧木格栅。[剖透视 41](https://s.lingganlb.com/8c/609859c4f3087ab89828ad1d76b854.jpg)在左坡下方画有一列窄格。[四层平面 70](https://s.lingganlb.com/55/41a727e0718bdc958df67a2ae7d7a0.jpg)、[分层轴测 46](https://s.lingganlb.com/4a/cfd820b08adbc4f0fdb601c9bd9c16.jpg)和[屋面模型 60](https://s.lingganlb.com/e5/7ca268d48fe3d73d8a629e99cf7392.jpg)用于核对斜桥和折板走向。按从南向北的近似对景，左侧对应建筑局部坐标的西侧。图中未给出侧窗节点，机位和拍摄时间也未标定。
+
+在「整楼」视图层选择 `V6.8.4 | North` 看北廊，`West` 看[井内侧壁](previews/V6_8_4/West_low_closed_glass.png)，`Eaves` 看[外部折板](previews/V6_8_4/Eaves_low_closed_glass.png)。采光槽、折板、井下口和横肋的自定义属性「V6.8.4 采光复查」记录了各自的遮挡关系。三台相机和备注已同步至全校版。
+
+- 西侧 X = 29.25 m 处有 31 段封板。沿 X = 29.10 m 在各段中点向下探测，屋面标高为 24.7358–25.5200 m。试窗下缘取 25.66 m，距最高采样点 140 mm。离散样本不能保证整条窗台净空。
+- [试验窗](previews/V6_8_4/West_low_trial_glass.png)取 16 格、净高 380 mm，使用原天窗玻璃。31 处各取三个窗内高度向西测 1.5 m。原模型 93 条射线先碰到实板，试窗中 90 条先碰到玻璃、3 条碰到窗框。[采样表](previews/V6_8_4/west.csv)另列每处 Z = 25.30 m 的低位对照。
+- 在 Y = 40.07 m 的北侧竖向截面采样。X 从 29.55 到 48.45 m，Z 从 22.05 到 25.95 m，间距 100 mm。向太阳追踪 7,600 条射线，计入折板、采光槽、井下口、斜脊、横肋、吊灯和试窗。仅穿过玻璃且未受实体阻挡的点计入下表。未模拟折射、大气或周边建筑的遮挡。[两份模型统计](previews/V6_8_4/audit.json)相同。
+
+| 指向太阳的局部向量 | 西侧实板，顶窗透光 | 试开侧窗，顶窗透光 | 试开侧窗，顶窗遮光 |
+| --- | --- | --- | --- |
+| (0.073, −0.175, 1)，高度约 79.3° | [1,923 经顶窗](previews/V6_8_4/North_high_closed_glass.png) | [1,923 经顶窗](previews/V6_8_4/North_high_trial_glass.png) | [0](previews/V6_8_4/North_high_trial_cap.png) |
+| (−1, −0.46, 0.365)，高度约 18.3° | [0](previews/V6_8_4/North_low_closed_glass.png) | [277 经侧窗](previews/V6_8_4/North_low_trial_glass.png) | [277 经侧窗](previews/V6_8_4/North_low_trial_cap.png) |
+
+遮光列从光路统计中排除顶窗路径，渲染另用不透光材质替换顶窗。两组太阳的方位和高度都不同。北廊八张图共用 19 mm 镜头、曝光 +1.25 EV，关闭展示补光与全部材质自发光。图像还包含间接光。点数表示所选截面的几何通光范围，不能换算成实际照度或确定真实窗型。
+
+### V6.8.4 构建与验收
+
+基线为 `89fac47`。在仓库根目录使用 Blender 5.3.1 后台执行。首条覆盖两份 V6.8.4，保留 V6.8.3。只读验收已有模型可跳过构建与渲染。审计会更新统计表。无 OptiX 时去掉 `-- gpu`。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_4.py
+& $blender @flags scripts/audit_v6_8_4.py
+& $blender @flags scripts/check_v6_8_4.py
+& $blender @flags scripts/preview_v6_8_4.py -- gpu
+python scripts/verify_images_v6_8_4.py
+```
+
+最后一步需要 Pillow。系统缩略图缓存写入受限，四份新旧建筑模型均已回读。两份新版各有 13 张内嵌图像，网格、材质分配、UV 和图像内容与各自基线一致。已复跑门窗、四层通行、电梯、漫游、外立面和独立库检查。未运行游戏引擎。下一步优先找西侧带尺寸节点和能定位到房号的设备资料。
+
 ## STREAM V6.8.3 · 教室实景、采光与门头复核
 
 [单体模型](models/blender/STREAM_V6_8_3.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_3.blend) · [独立构件库沿用 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[离线滑动对照页](previews/V6_8_3/compare.html)** · [验收记录](previews/V6_8_3/regression.txt)
