@@ -2,6 +2,46 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+## STREAM V6.8.6 · 北廊五处板边柱
+
+[单体](models/blender/STREAM_V6_8_6.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_8_6.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[七组滑动对照](previews/V6_8_6/compare.html)** · [柱顶覆盖图](previews/V6_8_6/coverage.svg) · [验收记录](previews/V6_8_6/regression.txt)
+
+**五段柱均保留。** 上一版的九点检查只看主楼板，五处各有三点越过板边。[二层](https://s.lingganlb.com/68/a80477ca0f1bddada6c7ad55521c85.jpg)、[三层](https://s.lingganlb.com/aa/8fef37698f8782b450d5c48add14af.jpg)、[四层](https://s.lingganlb.com/55/41a727e0718bdc958df67a2ae7d7a0.jpg)平面可见对应柱位。回读模型后，五处上、下柱轴线一致，主楼板均与柱顶局部相接。本版保留 209 段柱网、主楼板和桥体，修复二层外角缺口和五处栏杆穿柱。
+
+| 二层外角 · 修复前 | 二层外角 · 修复后 |
+| --- | --- |
+| ![旧封边露出柱顶和踢脚](previews/V6_8_6/Corner_before.png) | ![封边及栏座在外角接齐](previews/V6_8_6/Corner_after.png) |
+
+### 五个柱段分别如何处理
+
+每个柱顶按 530 × 530 mm 正方形取 53 × 53 个格心，间距 10 mm。下表由 [Blender 回读结果](previews/V6_8_6/edges.csv)汇总。表中先计主楼板，再计斜桥补充覆盖，最后计白色封边补充覆盖，同一点只计一次。楼层按下方柱段编号，照片机位对准上层栏杆。
+
+| 柱顶位置 | 主板 | 斜桥 | 封边 | 未覆盖 | 修复与近景 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 一层中柱 | 2,205 | 0 | 572 → 604 | 32 → 0 | 延长封边、栏座和下缘两道饰条，补齐外角。[二层两向扶手](previews/V6_8_6/F2_after.png)分别接至柱面 |
+| 二层中柱 | 2,385 | 115 | 309 | 0 | [三层桥头](previews/V6_8_6/F3_after.png)沿斜桥方向收齐端板，去掉柱内短玻璃和夹具 |
+| 三层西柱 | 2,385 | 0 | 424 | 0 | [四层西侧](previews/V6_8_6/F4W_after.png)调整柱边窄分格与端板 |
+| 三层中柱 | 2,385 | 0 | 424 | 0 | [四层中段](previews/V6_8_6/F4C_after.png)移除贴柱的小立柱、底脚和夹具，两边扶手断开收口 |
+| 三层东柱 | 2,385 | 0 | 424 | 0 | [四层东侧](previews/V6_8_6/F4E_after.png)清理埋在柱内的栏杆立柱，玻璃改接柱面 |
+
+**范围与限制**　投影在主楼板底面附近向下覆盖至封边下方，计入斜桥箱梁和封边。封边遮住外角只能说明模型外观连续。实际梁柱连接、钢筋和承载能力无法由外观模型确定。扶手端板和玻璃收边为推定做法，未取得节点详图。
+
+[专项检查](previews/V6_8_6/audit.json)将应用修改器后的栏杆金属、玻璃三角面裁至柱芯内部，排除外侧 1 mm 容差。五处穿入柱芯的三角面计数均降到 0。10 个扶手端及 9 处玻璃边共 37 个测点核对端板位置，最大误差约 0.023 mm，仅反映模型坐标。保留 V6.8.5 东侧回廊地坪与栏杆检查。仅 9 个网格变化，单体与全校版结果一致。
+
+### V6.8.6 构建与验收
+
+基线 `7165ef2`。仓库根目录使用 Blender 5.3.1。首条构建命令会覆盖两份 V6.8.6，保留原版。复查已有模型可跳过构建和渲染。无 OptiX 时去掉 `-- gpu`，最后一步需要 Pillow。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_6.py
+& $blender @flags scripts/audit_v6_8_6.py
+& $blender @flags scripts/check_v6_8_6.py
+& $blender @flags scripts/preview_v6_8_6.py -- gpu
+python scripts/verify_images_v6_8_6.py
+```
+
 ## STREAM V6.8.5 · 三层中庭东侧回廊断柱修复
 
 [单体模型](models/blender/STREAM_V6_8_5.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_5.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[三组滑动对照](previews/V6_8_5/compare.html)** · [验收记录](previews/V6_8_5/regression.txt)

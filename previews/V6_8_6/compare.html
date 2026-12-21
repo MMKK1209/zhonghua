@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · 北廊 · 五处板边柱</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:12%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM　北廊 · 五处板边柱</h1><small>V6.8.6　/　Cycles　1440 × 900　48 采样</small></header>
+<nav aria-label="选择机位"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="12" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看　<output></output></div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<div style="margin-top:28px"><a href="coverage.svg"><img style="position:static;height:auto;max-width:1192px;margin:auto" src="coverage.svg" alt="五处柱顶的投影覆盖，前后两版对照，点击打开原图"></a></div>
+<hr>
+<footer><div>同一组保持相机、光源和曝光一致。拖动至最左侧查看修复全图。</div>
+<div><a href="edges.csv">五处明细</a>　<a href="audit.json">模型检查</a>　<a href="regression.txt">回归记录</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const views=[
+ ["Corner","二层外角","补齐封边与栏座",2.2,"看画面正中。原来两条封边各停在中心线，外角露出一截柱顶和踢脚。现在横向封边延到外沿，纵向构件接至端面。","32 → 0","一层柱顶未覆盖的投影采样点","每处共 2,809 点。修复前后主楼板均覆盖 2,205 点，其余由封边补齐。"],
+ ["F2","二层栏杆","一层柱顶上方的转角",2.15,"两路玻璃和扶手分别在柱子的北面、东面收口。拆除藏在柱内的转角立柱与夹具。","178 → 0","进入柱芯的金属和玻璃表面三角形数","相邻平台与柱位保留。两路端板分别贴合柱面。"],
+ ["F3","三层桥头","斜桥接入北廊",1.45,"玻璃与扶手按斜桥方向截到柱前的金属端板，去掉短边的残余玻璃和夹具。","210 → 0","进入柱芯的金属和玻璃表面三角形数","二层柱顶除主楼板覆盖外，另有 115 点投影落入桥体，309 点由封边补齐。"],
+ ["F4W","四层西柱","西侧柱旁的窄玻璃",1.65,"原来的短玻璃和紧邻柱边的立柱被整合到相邻分格中，两侧分别接至柱面。","40 → 0","进入柱芯的金属和玻璃表面三角形数","三层西柱与四层同轴，主楼板覆盖 2,385 点，封边另覆盖 424 点。"],
+ ["F4C","四层中柱","清理柱边的重复五金",1.35,"原来栏杆小立柱紧挨方柱，底脚与夹具嵌入柱内。两侧扶手和玻璃现在分别止于端板。","74 → 0","进入柱芯的金属和玻璃表面三角形数","三层中柱与四层同轴，主楼板覆盖 2,385 点，封边另覆盖 424 点。"],
+ ["F4E","四层东柱","从中庭看柱面接头",1.85,"原有立柱埋在方柱内，外观变化很小。用下方图表复核覆盖范围，点击原图可放大两侧接头。","136 → 0","进入柱芯的金属和玻璃表面三角形数","三层东柱与四层同轴，主楼板覆盖 2,385 点，封边另覆盖 424 点。"],
+ ["North","北廊全景","保留五处板边柱",1.45,"五段柱都有上下层对应关系。修整集中在玻璃、扶手、夹具、二层封边和下缘压条。","5 → 5","保留的板边柱段","整组使用原屋面和相同日光方向。端板尺寸为建模估值，未做结构验算。"]
+];
+for(const [key,label,title,ev,note,measure,unit,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   el("#label1").textContent="V6.8.5 · 修复前";
+   el("#label2").textContent="V6.8.6 · 修复后";
+   el("#old").src=el("#left").href=key+"_before.png";
+   el("#fresh").src=el("#right").href=key+"_after.png";
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent="同机位对照　/　"+label;
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=unit;
+   el("#limit").textContent=limit;
+   el("output").textContent="曝光 "+(ev>0?"+":"")+ev+" EV";
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>
