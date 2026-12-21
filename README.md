@@ -2,6 +2,8 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
+**当前进度**　STREAM 四层扩展收尾。V6.8.6 已交付，下一批 V6.8.7 复核全楼楼梯、门洞和结构交界。详见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [下一位 Agent 接力提示词](NEXT_AGENT_PROMPT.md)。
+
 ## STREAM V6.8.6 · 北廊五处板边柱
 
 [单体](models/blender/STREAM_V6_8_6.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_8_6.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[七组滑动对照](previews/V6_8_6/compare.html)** · [柱顶覆盖图](previews/V6_8_6/coverage.svg) · [验收记录](previews/V6_8_6/regression.txt)
@@ -112,7 +114,7 @@ $flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1
 python scripts/verify_images_v6_8_4.py
 ```
 
-最后一步需要 Pillow。系统缩略图缓存写入受限，四份新旧建筑模型均已回读。两份新版各有 13 张内嵌图像，网格、材质分配、UV 和图像内容与各自基线一致。已复跑门窗、四层通行、电梯、漫游、外立面和独立库检查。未运行游戏引擎。下一步优先找西侧带尺寸节点和能定位到房号的设备资料。
+最后一步需要 Pillow。系统缩略图缓存写入受限，四份新旧建筑模型均已回读。两份新版各有 13 张内嵌图像，网格、材质分配、UV 和图像内容与各自基线一致。已复跑门窗、四层通行、电梯、漫游、外立面和独立库检查。未运行游戏引擎。西侧带尺寸节点和能定位到房号的设备资料仍待补充。
 
 ## STREAM V6.8.3 · 教室实景、采光与门头复核
 
