@@ -1,0 +1,20 @@
+{
+ "normal_pending": {
+  "outdoor": [
+   2,
+   0
+  ],
+  "bridges": [
+   2,
+   0
+  ]
+ },
+ "differences": [
+  {
+   "where": "outdoor[0]/samples",
+   "item": "",
+   "old": "2448",
+   "new": "2425"
+  }
+ ]
+}

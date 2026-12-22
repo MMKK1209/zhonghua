@@ -2,7 +2,80 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　STREAM 四层扩展收尾。V6.8.9 补齐四个梯间的栏杆、扶手、四层护栏和首层隔墙，梯段底面改为斜面，并复核门套缝和顶层柱头。V6.8.8 建出二层东北角图书馆的内部空间。剩余待核项见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [下一位 Agent 接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已完成。V6.9 补齐四层饰面交界，按实景加教室陈设、门牌和疏散标志，统一全楼命名，并提供构件库、贴图集、LOD 和交换文件。缺资料的 27 项见[待核清单](previews/V6_9/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+
+## STREAM V6.9 · 四层交界收尾、实景陈设与通用资产
+
+[单体](models/blender/STREAM_V6_9.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_9.blend) · [构件库](models/blender/STREAM_Modules_V6_9.blend) · **[四层连续漫游](previews/V6_9/Walk.mp4)** · **[八组滑动对照](previews/V6_9/compare.html)** · [待核清单](previews/V6_9/pending.csv) · [命名对照表](previews/V6_9/names.csv) · [验收记录](previews/V6_9/regression.txt)
+
+| 二层教室正面 | 三层教室侧墙标语牌 |
+| --- | --- |
+| ![白板上方的标语和国旗，右侧副屏](previews/V6_9/Front_after.png) | ![侧墙的入室即静标语牌](previews/V6_9/Slogan_after.png) |
+
+| 四层北廊 | 首层回廊底 |
+| --- | --- |
+| ![门牌与低位疏散标志](previews/V6_9/Corridor_after.png) | ![补齐白色底面的首层回廊](previews/V6_9/Soffit_after.png) |
+
+### 第 3 阶段：四层交界
+
+[扫描脚本](scripts/sweep_v6_9.py)在每层按 1.2 m 网格取站点，每点看 700 个方向，剔除墙体内部和走不到的管井。四层约 1.06 万个站点、741 万条射线。结果是没有漏光缝，也没有断口，问题是缺饰面，另有一处洞口缺护栏：
+
+| 位置 | V6.8.9 | V6.9 |
+| --- | --- | --- |
+| 首层中庭回廊底 | 露出混凝土色楼板 | 补 181 m² 白色底面，与走廊相接。裸露楼板命中 15,009 → 464 条，余下在管井和楼梯间 |
+| 南侧外梯二、三层平台 | 地面和顶面裸露 | 补水磨石和白色顶面，共 128 m² |
+| 三层南平台梯口 | 洞口三面敞开，直落二层 | 补 1.10 m 护栏，净距不大于 0.11 m。三层平面在平台南缘画有斜向双线，样式沿用同一座梯的扶手 |
+| 三、四层斜桥面层 | 斑驳混凝土 | 改为回廊同款地坪，依据四层天窗下实景 |
+| 朝中庭的楼板边 | 灰色 | 白色 |
+| 斜挑厅背墙、三层西内墙 | 无踢脚 | 按同层走廊补齐 |
+
+[漫游](scripts/walk_v6_9.py)从首层中庭上大阶梯，经二层回廊和北梯到三层斜桥，再由西梯到四层斜桥，78 秒。路线逐帧检查了身体宽度内的碰撞和脚下楼面。
+
+### 第 4 阶段：陈设与标识
+
+| 构件 | 数量 | 依据 |
+| --- | ---: | --- |
+| 「读书明理　做人成才」、国旗 | 各 52 | [校区教室正面照片](http://lzimg.vojs.cn/images/20228301661855601806_160.jpg)，尺寸按 5.4 m 白板估读 |
+| 壁挂音箱 / 副屏 / 插座组 / 墙面配电箱 | 102 / 35 / 35 / 47 | 同上 |
+| 「入室即静　入座即学」标语牌 | 13 | 同上，只放在平整无窗的侧墙 |
+| 门牌 | 211 | [四层北廊](https://s.lingganlb.com/db/eda15e5776aab0ea502a0d5cc8f524.jpg)门扇小牌，随门转动 |
+| 门顶 / 低位疏散标志 | 14 / 50 | 同上 |
+| 自动消防水炮 | 2 | 同上，中庭北墙下方 |
+
+- **门牌没有编号。** 照片看不清牌面，文字按平面用途写「专业教室、实验室、阶梯教室、图书馆、辅助用房、卫生间、楼梯间」。
+- **放不下的不硬放。** 18 间白板右侧不足 1.24 m，没有副屏；40 间没有合适侧墙，没有标语牌。逐项见 [fittings.json](previews/V6_9/fittings.json)。
+- **图书馆仍为空室。** 只在走廊侧加了门牌。
+- 公共走廊的展板没有实景，未新增，保留二层原有橱窗。
+
+### 第 4 阶段：命名、贴图、精度
+
+- **命名。** 398 个集合、8,411 个对象、928 个网格、109 种材质去掉版本号，改为 `ST_层_房间或构件_部件`。旧名存在属性「旧名」，[`tidy_v6_9.legacy()`](scripts/tidy_v6_9.py) 可在内存中恢复，所有旧检查脚本不改就能读新文件。清除 23 个空材质槽。
+- **贴图集。** [models/textures/V6_9](models/textures/V6_9/materials.json) 为 110 种材质的基础色、粗糙度和法线图，按 1.6 m 平铺 UV 使用。.blend 仍用原节点材质，外观不变。外墙青灰面砖按物体坐标排砖，清单中只给参数。
+- **精度。** 构件库新增 9 件 LOD2：课椅 3,288 → 410 面，讲台 9,984 → 921 面。母版保留近景网格，共 890 万三角面。`lod_v6_9.py -- light` 另存远景版，降到约 223 万。
+- **交换文件。** [models/export/V6_9](models/export/V6_9/index.json) 有 53 件 glTF 和 8,309 条重复构件的[摆放表](models/export/V6_9/placements.csv)。
+- **细碎网格。** 11.2 万个连通件中有 121 个（726 面）完全埋在实体内，多为闭门器滑块，未删。
+
+### V6.9 构建与验收
+
+基线 V6.8.9（`ccca487`）。前两条覆盖两份 V6.9，须先单体后全校。整楼进程各占约 2.4 GB 内存，16 GB 的机器最多同时跑两个。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+python scripts/labels_v6_9.py
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/tidy_v6_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/audit_v6_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/diff_v6_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','pair') { & $blender @flags scripts/check_v6_9.py -- $k }
+foreach ($f in 1..4) { & $blender @flags scripts/sweep_v6_9.py -- V6_9 $f }
+& $blender @flags scripts/textures_v6_9.py
+foreach ($k in 'build','export','check') { & $blender @flags scripts/kit_v6_9.py -- $k }
+& $blender @flags scripts/walk_v6_9.py -- gpu
+ffmpeg -y -framerate 15 -i ../build/walk69/%04d.png -c:v libx264 -preset slow -pix_fmt yuv420p -crf 20 -movflags +faststart previews/V6_9/Walk.mp4
+& $blender @flags scripts/preview_v6_9.py -- gpu
+python scripts/pending_v6_9.py
+python scripts/verify_images_v6_9.py
+```
 
 ## STREAM V6.8.9 · 双跑梯斜底面、栏杆扶手与首层隔墙
 

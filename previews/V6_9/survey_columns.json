@@ -1,0 +1,136 @@
+{
+ "normal_pending": {
+  "columns": [
+   159,
+   4
+  ]
+ },
+ "differences": [
+  {
+   "where": "columns[18]/top_gap_min",
+   "item": "",
+   "old": "0.0",
+   "new": "-0.003"
+  },
+  {
+   "where": "columns[18]/top_hits/GEO-V4 2F | 主楼板与留洞/face",
+   "item": "",
+   "old": "9",
+   "new": "7"
+  },
+  {
+   "where": "columns[18]/top_hits/ST_1F_中庭回廊_底面饰面/face",
+   "item": "",
+   "old": "null",
+   "new": "2"
+  },
+  {
+   "where": "columns[19]/top_gap_min",
+   "item": "",
+   "old": "0.0",
+   "new": "-0.003"
+  },
+  {
+   "where": "columns[19]/top_hits/GEO-V4 2F | 主楼板与留洞/face",
+   "item": "",
+   "old": "9",
+   "new": "6"
+  },
+  {
+   "where": "columns[19]/top_hits/ST_1F_中庭回廊_底面饰面/face",
+   "item": "",
+   "old": "null",
+   "new": "3"
+  },
+  {
+   "where": "columns[23]/top_gap_min",
+   "item": "",
+   "old": "0.0",
+   "new": "-0.003"
+  },
+  {
+   "where": "columns[23]/top_hits/GEO-V4 2F | 主楼板与留洞/face",
+   "item": "",
+   "old": "9",
+   "new": "1"
+  },
+  {
+   "where": "columns[23]/top_hits/ST_1F_中庭回廊_底面饰面/face",
+   "item": "",
+   "old": "null",
+   "new": "8"
+  },
+  {
+   "where": "columns[24]/top_gap_min",
+   "item": "",
+   "old": "0.0",
+   "new": "-0.003"
+  },
+  {
+   "where": "columns[24]/top_hits/GEO-V4 2F | 主楼板与留洞/face",
+   "item": "",
+   "old": "6",
+   "new": "null"
+  },
+  {
+   "where": "columns[24]/top_hits/ST_1F_中庭回廊_底面饰面/face",
+   "item": "",
+   "old": "null",
+   "new": "6"
+  },
+  {
+   "where": "columns[28]/top_gap_min",
+   "item": "",
+   "old": "0.0",
+   "new": "-0.003"
+  },
+  {
+   "where": "columns[28]/top_hits/GEO-V4 2F | 主楼板与留洞/face",
+   "item": "",
+   "old": "9",
+   "new": "7"
+  },
+  {
+   "where": "columns[28]/top_hits/ST_1F_中庭回廊_底面饰面/face",
+   "item": "",
+   "old": "null",
+   "new": "2"
+  },
+  {
+   "where": "columns[29]/top_gap_min",
+   "item": "",
+   "old": "0.0",
+   "new": "-0.003"
+  },
+  {
+   "where": "columns[29]/top_hits/GEO-V4 2F | 主楼板与留洞/face",
+   "item": "",
+   "old": "9",
+   "new": "6"
+  },
+  {
+   "where": "columns[29]/top_hits/ST_1F_中庭回廊_底面饰面/face",
+   "item": "",
+   "old": "null",
+   "new": "3"
+  },
+  {
+   "where": "columns[30]/top_gap_min",
+   "item": "",
+   "old": "0.0",
+   "new": "-0.003"
+  },
+  {
+   "where": "columns[30]/top_hits/GEO-V4 2F | 主楼板与留洞/face",
+   "item": "",
+   "old": "9",
+   "new": "6"
+  },
+  {
+   "where": "columns[30]/top_hits/ST_1F_中庭回廊_底面饰面/face",
+   "item": "",
+   "old": "null",
+   "new": "3"
+  }
+ ]
+}

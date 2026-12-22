@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · V6.9 · 陈设、标识与交界收尾</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:12%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM　陈设、标识与交界收尾</h1><small>V6.9　/　Cycles　1440 × 900　160 采样</small></header>
+<nav aria-label="选择机位"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="12" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看</div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<hr>
+<footer><div>同一组保持相机、日光、曝光和临时补光一致，临时灯不写入模型。</div>
+<div><a href="Walk.mp4">四层漫游</a>　<a href="pending.csv">待核清单</a>　<a href="audit_STREAM.json">陈设检查</a>　<a href="diff.json">版本差异</a>　<a href="regression.txt">回归记录</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const views=[
+ ["Classroom","一层实验室","白板上方的标语和国旗","一层 N2。按校区教室正面照片补「读书明理　做人成才」、国旗、两侧音箱和左墙标语牌。","52 / 53","放得下标语和国旗的教学室","照片未标注楼栋和房间号。二层 S1 的白板贴在柱面上，没有放。这间右侧墙太短，没有放副屏。"],
+ ["Front","二层教室","副屏、插座和配电箱","二层 N4。白板右侧为 55 英寸副屏，下方三个插座，左侧为墙面配电箱。尺寸以 5.4 m 宽的白板估读。","35 / 53","放得下副屏的教学室","其余 18 间白板右侧不足 1.24 m，或有门洞。"],
+ ["Slogan","三层教室","「入室即静　入座即学」","三层 S1。照片中挂在教室左墙。模型只放在平整且没有窗的侧墙上。","13 / 53","有合适侧墙的教学室","其余房间两侧墙被窗、门或柱占用。"],
+ ["Corridor","四层北廊","门牌和低位疏散标志","四层实景能看到门扇上部的浅色小牌、梯门上方和高窗下方的绿色标志。","211 + 64","门牌与新增疏散标志","照片看不清牌面。文字按平面用途填写，没有编房间号。其余楼层由四层类推。"],
+ ["Exit","三层北梯","梯门上方疏散标志","每樘朝走廊的梯门上方一处。二层北梯和首层北梯沿用原有标志。","16 / 16","有门顶标志的走廊梯门","灯具型号和高度未核实。"],
+ ["Soffit","首层回廊底","补齐白色底面","旧模型此处露出混凝土色楼板，与旁边走廊的白色顶面断开。实景为连续白色。","15 009 → 464","站立视角看到该层裸露楼板的射线","剩余命中在管井和楼梯间内。"],
+ ["Platform","三层南侧平台","梯口护栏、地面与顶面","梯口三面原来敞开，直落二层。三层平面在平台南缘画有斜向双线，只在梯口断开，据此补护栏。裸露的地面和顶面一并补齐，二层同一平台也补了。","1.10 m","梯口护栏高度，最大净距 102 mm","护栏样式沿用同一座梯的不锈钢扶手，未核实。洞口范围沿用旧版，与平面斜线不完全一致。"],
+ ["Bridge","四层斜桥","桥面与回廊同色","桥面层由斑驳混凝土改为回廊同款细粒地坪。","2","改动的斜桥","依据为四层天窗下实景，未做取样比色。"]
+];
+for(const [key,label,title,note,measure,unit,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   el("#label1").textContent="V6.8.9";
+   el("#label2").textContent="V6.9";
+   el("#old").src=el("#left").href=key+"_before.png";
+   el("#fresh").src=el("#right").href=key+"_after.png";
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent="同机位对照　/　"+label;
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=unit;
+   el("#limit").textContent=limit;
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>

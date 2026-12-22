@@ -1,0 +1,34 @@
+{
+ "normal_pending": {
+  "doors": [
+   229,
+   12
+  ]
+ },
+ "differences": [
+  {
+   "where": "doors[12]/floor_mm[1]",
+   "item": "S21",
+   "old": "-35.0",
+   "new": "-33.0"
+  },
+  {
+   "where": "doors[12]/floor_objs[1]",
+   "item": "S21",
+   "old": "\"GEO-V4 2F | 主楼板与留洞\"",
+   "new": "\"ST_2F_南侧外梯平台_地面\""
+  },
+  {
+   "where": "doors[13]/floor_mm[1]",
+   "item": "S22",
+   "old": "-35.0",
+   "new": "-33.0"
+  },
+  {
+   "where": "doors[13]/floor_objs[1]",
+   "item": "S22",
+   "old": "\"GEO-V4 2F | 主楼板与留洞\"",
+   "new": "\"ST_2F_南侧外梯平台_地面\""
+  }
+ ]
+}
