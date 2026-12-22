@@ -1,0 +1,588 @@
+{
+ "stairs": [
+  {
+   "floor": 1,
+   "core": "E",
+   "steps": [
+    15,
+    15
+   ],
+   "bar_gap": [
+    0.084,
+    0.084
+   ],
+   "turn_gap": [
+    0.086,
+    0.086
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 3398,
+    "V4 | 主楼板 · 白模": 1024,
+    "V6.1 | 炭灰石材踢脚": 858,
+    "MAT_V64_中庭细粒地坪": 512
+   },
+   "underside_flatness_mm": [
+    0.0,
+    0.0
+   ],
+   "tread_to_wall_mm": 0.24,
+   "head_flight": 4.225,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.663,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 0,
+    "deepest": 0,
+    "objects": []
+   }
+  },
+  {
+   "floor": 1,
+   "core": "N1",
+   "steps": [
+    15,
+    15
+   ],
+   "bar_gap": [
+    0.084,
+    0.084
+   ],
+   "turn_gap": [
+    0.084,
+    0.084
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 2727,
+    "MAT_STREAM_石膏 | 暖白": 1303,
+    "V4 | 主楼板 · 白模": 890,
+    "学习中心 | 窗框": 848,
+    "MAT_V64_中庭细粒地坪": 16,
+    "V6.1 | 炭灰石材踢脚": 8
+   },
+   "underside_flatness_mm": [
+    0.003,
+    0.001
+   ],
+   "tread_to_wall_mm": 0.29,
+   "head_flight": 4.225,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.698,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 0,
+    "deepest": 0,
+    "objects": []
+   }
+  },
+  {
+   "floor": 1,
+   "core": "N2",
+   "steps": [
+    15,
+    15
+   ],
+   "bar_gap": [
+    0.084,
+    0.084
+   ],
+   "turn_gap": [
+    0.088,
+    0.088
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 4012,
+    "学习中心 | 暗玫瑰铝板": 1776,
+    "V4 | 主楼板 · 白模": 4
+   },
+   "underside_flatness_mm": [
+    0.0,
+    0.004
+   ],
+   "tread_to_wall_mm": 0.36,
+   "head_flight": 4.225,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.734,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 1,
+    "deepest": 0.005,
+    "objects": [
+     "GEO-V4 1F | 待核 · 双跑梯体量"
+    ]
+   }
+  },
+  {
+   "floor": 1,
+   "core": "W",
+   "steps": [
+    15,
+    15
+   ],
+   "bar_gap": [
+    0.084,
+    0.084
+   ],
+   "turn_gap": [
+    0.09,
+    0.09
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 5762,
+    "V4 | 墙体 · 白模": 28,
+    "学习中心 | 灰砖": 2
+   },
+   "underside_flatness_mm": [
+    0.003,
+    0.004
+   ],
+   "tread_to_wall_mm": 0.05,
+   "head_flight": 4.225,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.875,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 10,
+    "deepest": 0.442,
+    "objects": [
+     "GEO-STREAM · 西山墙 · 深窗洞与灰砖"
+    ]
+   }
+  },
+  {
+   "floor": 2,
+   "core": "E",
+   "steps": [
+    14,
+    14
+   ],
+   "bar_gap": [
+    0.092,
+    0.092
+   ],
+   "turn_gap": [
+    0.086,
+    0.086
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 5792
+   },
+   "underside_flatness_mm": [
+    0.001,
+    0.004
+   ],
+   "tread_to_wall_mm": 0.24,
+   "head_flight": 4.22,
+   "rail_height": [
+    0.9,
+    0.903
+   ],
+   "clear_width": 1.663,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 14,
+    "deepest": 0.192,
+    "objects": [
+     "GEO-STREAM · 东山墙 · 深窗洞与灰砖"
+    ]
+   }
+  },
+  {
+   "floor": 2,
+   "core": "N1",
+   "steps": [
+    14,
+    14
+   ],
+   "bar_gap": [
+    0.088,
+    0.088
+   ],
+   "turn_gap": [
+    0.084,
+    0.084
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 2707,
+    "MAT_STREAM_石膏 | 暖白": 2210,
+    "V6.2 | 透明玻璃": 774,
+    "学习中心 | 窗框": 98,
+    "V4 | 柱 · 白模": 3
+   },
+   "underside_flatness_mm": [
+    0.001,
+    0.004
+   ],
+   "tread_to_wall_mm": 0.29,
+   "head_flight": 4.22,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.698,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 0,
+    "deepest": 0,
+    "objects": []
+   }
+  },
+  {
+   "floor": 2,
+   "core": "N2",
+   "steps": [
+    14,
+    14
+   ],
+   "bar_gap": [
+    0.088,
+    0.088
+   ],
+   "turn_gap": [
+    0.088,
+    0.088
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 3592,
+    "MAT_STREAM_石膏 | 暖白": 2200
+   },
+   "underside_flatness_mm": [
+    0.003,
+    0.004
+   ],
+   "tread_to_wall_mm": 0.36,
+   "head_flight": 4.22,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.734,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 0,
+    "deepest": 0,
+    "objects": []
+   }
+  },
+  {
+   "floor": 2,
+   "core": "W",
+   "steps": [
+    14,
+    14
+   ],
+   "bar_gap": [
+    0.088,
+    0.088
+   ],
+   "turn_gap": [
+    0.09,
+    0.09
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 5792
+   },
+   "underside_flatness_mm": [
+    0.001,
+    0.003
+   ],
+   "tread_to_wall_mm": 0.06,
+   "head_flight": 4.22,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.875,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 28,
+    "deepest": 0.192,
+    "objects": [
+     "GEO-STREAM · 西山墙 · 深窗洞与灰砖"
+    ]
+   }
+  },
+  {
+   "floor": 3,
+   "core": "E",
+   "steps": [
+    14,
+    14
+   ],
+   "bar_gap": [
+    0.092,
+    0.092
+   ],
+   "turn_gap": [
+    0.086,
+    0.092
+   ],
+   "guard_gap": 0.104,
+   "guard_height": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 5792
+   },
+   "underside_flatness_mm": [
+    0.001,
+    0.003
+   ],
+   "tread_to_wall_mm": 0.24,
+   "head_flight": 3.8,
+   "rail_height": [
+    0.9,
+    0.903
+   ],
+   "clear_width": 1.663,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 14,
+    "deepest": 0.192,
+    "objects": [
+     "GEO-STREAM · 东山墙 · 深窗洞与灰砖"
+    ]
+   }
+  },
+  {
+   "floor": 3,
+   "core": "N1",
+   "steps": [
+    14,
+    14
+   ],
+   "bar_gap": [
+    0.088,
+    0.088
+   ],
+   "turn_gap": [
+    0.084,
+    0.092
+   ],
+   "guard_gap": 0.104,
+   "guard_height": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "floor_edge_wall": {
+    "V6.2 | 透明玻璃": 2306,
+    "MAT_V64_白色平整饰面": 2292,
+    "MAT_STREAM_石膏 | 暖白": 884,
+    "学习中心 | 窗框": 293,
+    "MAT_V64_中庭细粒地坪": 17
+   },
+   "underside_flatness_mm": [
+    0.001,
+    0.004
+   ],
+   "tread_to_wall_mm": 0.29,
+   "head_flight": 3.8,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.698,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 0,
+    "deepest": 0,
+    "objects": []
+   }
+  },
+  {
+   "floor": 3,
+   "core": "N2",
+   "steps": [
+    14,
+    14
+   ],
+   "bar_gap": [
+    0.088,
+    0.088
+   ],
+   "turn_gap": [
+    0.088,
+    0.09
+   ],
+   "guard_gap": 0.1,
+   "guard_height": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "floor_edge_wall": {
+    "V6.2 | 透明玻璃": 2387,
+    "MAT_V64_白色平整饰面": 2286,
+    "MAT_STREAM_石膏 | 暖白": 880,
+    "学习中心 | 窗框": 223,
+    "MAT_V64_中庭细粒地坪": 6,
+    "V6.1 | 炭灰石材踢脚": 6,
+    "V4 | 墙体 · 白模": 4
+   },
+   "underside_flatness_mm": [
+    0.003,
+    0.004
+   ],
+   "tread_to_wall_mm": 0.36,
+   "head_flight": 3.8,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.734,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 0,
+    "deepest": 0,
+    "objects": []
+   }
+  },
+  {
+   "floor": 3,
+   "core": "W",
+   "steps": [
+    14,
+    14
+   ],
+   "bar_gap": [
+    0.088,
+    0.088
+   ],
+   "turn_gap": [
+    0.09,
+    0.09
+   ],
+   "guard_gap": 0.1,
+   "guard_height": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "floor_edge_wall": {
+    "MAT_V64_白色平整饰面": 5792
+   },
+   "underside_flatness_mm": [
+    0.001,
+    0.004
+   ],
+   "tread_to_wall_mm": 0.06,
+   "head_flight": 3.8,
+   "rail_height": [
+    0.9,
+    0.904
+   ],
+   "clear_width": 1.875,
+   "landing_edge_samples": 120,
+   "landing_drops": [],
+   "outer_edge_reveals": {
+    "samples": 28,
+    "deepest": 0.192,
+    "objects": [
+     "GEO-STREAM · 西山墙 · 深窗洞与灰砖"
+    ]
+   }
+  }
+ ],
+ "partitions": {
+  "W": {
+   "rays": 300,
+   "blocked": 300,
+   "corridor_width": 2.063
+  },
+  "N1": {
+   "rays": 300,
+   "blocked": 300,
+   "corridor_width": 1.887
+  },
+  "N2": {
+   "rays": 300,
+   "blocked": 300,
+   "corridor_width": 1.922
+  },
+  "E": {
+   "rays": 300,
+   "blocked": 300,
+   "corridor_width": 1.925
+  }
+ },
+ "tagged": [
+  "GEO-V4 1F | 待核 · 双跑梯体量",
+  "GEO-V4 1F | 西侧及西内区隔墙",
+  "GEO-V4 2F | 主楼板与留洞",
+  "GEO-V4 2F | 待核 · 双跑梯体量",
+  "GEO-V4 3F | 主楼板与留洞",
+  "GEO-V4 3F | 待核 · 双跑梯体量",
+  "GEO-V4 4F | 主楼板与留洞",
+  "GEO-V6.7 1F 楼梯间 02 | 墙面与踢脚",
+  "GEO-V6.7 1F 楼梯间 02 | 板底饰面",
+  "GEO-V6.7 1F 楼梯间 12 | 板底饰面",
+  "GEO-V6.7 1F 楼梯间 20 | 板底饰面",
+  "GEO-V6.7 1F 楼梯间 23 | 板底饰面",
+  "GEO-V6.7 2F 楼梯间 01 | 地面",
+  "GEO-V6.7 2F 楼梯间 01 | 墙面与踢脚",
+  "GEO-V6.7 2F 楼梯间 01 | 板底饰面",
+  "GEO-V6.7 2F 楼梯间 07 | 地面",
+  "GEO-V6.7 2F 楼梯间 07 | 墙面与踢脚",
+  "GEO-V6.7 2F 楼梯间 07 | 板底饰面",
+  "GEO-V6.7 2F 楼梯间 16 | 地面",
+  "GEO-V6.7 2F 楼梯间 16 | 墙面与踢脚",
+  "GEO-V6.7 2F 楼梯间 16 | 板底饰面",
+  "GEO-V6.7 2F 楼梯间 19 | 地面",
+  "GEO-V6.7 2F 楼梯间 19 | 墙面与踢脚",
+  "GEO-V6.7 2F 楼梯间 19 | 板底饰面",
+  "GEO-V6.7 3F 楼梯间 02 | 地面",
+  "GEO-V6.7 3F 楼梯间 02 | 墙面与踢脚",
+  "GEO-V6.7 3F 楼梯间 02 | 板底饰面",
+  "GEO-V6.7 3F 楼梯间 09 | 地面",
+  "GEO-V6.7 3F 楼梯间 09 | 墙面与踢脚",
+  "GEO-V6.7 3F 楼梯间 09 | 板底饰面",
+  "GEO-V6.7 3F 楼梯间 17 | 地面",
+  "GEO-V6.7 3F 楼梯间 17 | 墙面与踢脚",
+  "GEO-V6.7 3F 楼梯间 17 | 板底饰面",
+  "GEO-V6.7 3F 楼梯间 19 | 地面",
+  "GEO-V6.7 3F 楼梯间 19 | 墙面与踢脚",
+  "GEO-V6.7 3F 楼梯间 19 | 板底饰面",
+  "GEO-V6.7 4F 楼梯间 02 | 地面",
+  "GEO-V6.7 4F 楼梯间 02 | 墙面与踢脚",
+  "GEO-V6.7 4F 楼梯间 11 | 地面",
+  "GEO-V6.7 4F 楼梯间 11 | 墙面与踢脚",
+  "GEO-V6.7 4F 楼梯间 20 | 地面",
+  "GEO-V6.7 4F 楼梯间 20 | 墙面与踢脚",
+  "GEO-V6.7 4F 楼梯间 22 | 地面",
+  "GEO-V6.7 4F 楼梯间 22 | 墙面与踢脚",
+  "GEO-V6.8.9 1F 楼梯间 | 栏杆与扶手",
+  "GEO-V6.8.9 1F 楼梯间 | 梯段斜底面",
+  "GEO-V6.8.9 1F 楼梯间隔墙 | E",
+  "GEO-V6.8.9 1F 楼梯间隔墙 | N1",
+  "GEO-V6.8.9 1F 楼梯间隔墙 | N2",
+  "GEO-V6.8.9 2F 楼梯间 | 栏杆与扶手",
+  "GEO-V6.8.9 2F 楼梯间 | 梯段斜底面",
+  "GEO-V6.8.9 3F 楼梯间 | 栏杆与扶手",
+  "GEO-V6.8.9 3F 楼梯间 | 梯段斜底面"
+ ]
+}

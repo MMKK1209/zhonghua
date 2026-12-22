@@ -1,0 +1,80 @@
+{
+ "normal_pending": {
+  "outdoor": [
+   2,
+   0
+  ],
+  "bridges": [
+   2,
+   0
+  ]
+ },
+ "differences": [
+  {
+   "where": "short_walls[1]/hi[2]",
+   "item": "",
+   "old": "6.597",
+   "new": "6.617"
+  },
+  {
+   "where": "short_walls[2]/hi[2]",
+   "item": "",
+   "old": "6.763",
+   "new": "6.783"
+  },
+  {
+   "where": "short_walls[3]/hi[2]",
+   "item": "",
+   "old": "6.93",
+   "new": "6.95"
+  },
+  {
+   "where": "short_walls[4]/hi[2]",
+   "item": "",
+   "old": "7.097",
+   "new": "7.117"
+  },
+  {
+   "where": "short_walls[5]/hi[2]",
+   "item": "",
+   "old": "7.263",
+   "new": "7.283"
+  },
+  {
+   "where": "short_walls[6]/hi[2]",
+   "item": "",
+   "old": "7.43",
+   "new": "7.45"
+  },
+  {
+   "where": "short_walls[7]/hi[2]",
+   "item": "",
+   "old": "7.597",
+   "new": "7.617"
+  },
+  {
+   "where": "short_walls[8]/hi[2]",
+   "item": "",
+   "old": "7.763",
+   "new": "7.783"
+  },
+  {
+   "where": "short_walls[9]/hi[2]",
+   "item": "",
+   "old": "7.93",
+   "new": "7.95"
+  },
+  {
+   "where": "short_walls[10]/hi[2]",
+   "item": "",
+   "old": "8.097",
+   "new": "8.117"
+  },
+  {
+   "where": "short_walls[11]/hi[2]",
+   "item": "",
+   "old": "8.263",
+   "new": "8.283"
+  }
+ ]
+}

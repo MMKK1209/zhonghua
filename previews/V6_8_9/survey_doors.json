@@ -1,0 +1,76 @@
+{
+ "normal_pending": {
+  "doors": [
+   229,
+   12
+  ]
+ },
+ "differences": [
+  {
+   "where": "doors[23]/floor_objs[0]",
+   "item": "D35",
+   "old": "\"GEO-V6.7 2F 辅助房间 11 | 地面\"",
+   "new": "\"GEO-V6.8.8 2F 图书馆 | 地面\""
+  },
+  {
+   "where": "doors[23]/floor_objs[1]",
+   "item": "D35",
+   "old": "\"GEO-V6.6 各翼 | 回廊地坪\"",
+   "new": "\"GEO-V6.8.8 2F 图书馆 | 走廊侧墙面\""
+  },
+  {
+   "where": "doors[23]/px[0]",
+   "item": "D35",
+   "old": "1056.5",
+   "new": "1111.3"
+  },
+  {
+   "where": "doors[23]/x",
+   "item": "D35",
+   "old": "49.216",
+   "new": "53.25"
+  },
+  {
+   "where": "doors[24]/floor_objs[0]",
+   "item": "D36",
+   "old": "\"GEO-V6.7 2F 辅助房间 11 | 地面\"",
+   "new": "\"GEO-V6.8.8 2F 图书馆内室 | 地面\""
+  },
+  {
+   "where": "doors[24]/floor_objs[1]",
+   "item": "D36",
+   "old": "\"GEO-V6.6 各翼 | 回廊地坪\"",
+   "new": "\"GEO-V6.8.8 2F 图书馆 | 地面\""
+  },
+  {
+   "where": "doors[24]/px[0]",
+   "item": "D36",
+   "old": "1162.0",
+   "new": "1284.5"
+  },
+  {
+   "where": "doors[24]/px[1]",
+   "item": "D36",
+   "old": "565.0",
+   "new": "482.0"
+  },
+  {
+   "where": "doors[24]/x",
+   "item": "D36",
+   "old": "56.983",
+   "new": "66.0"
+  },
+  {
+   "where": "doors[24]/y",
+   "item": "D36",
+   "old": "48.197",
+   "new": "54.307"
+  },
+  {
+   "where": "doors[47]/floor_objs[0]",
+   "item": "D59",
+   "old": "\"GEO-V6.7 2F 辅助房间 17 | 地面\"",
+   "new": "\"GEO-V6.8.8 2F 图书馆 | 地面\""
+  }
+ ]
+}

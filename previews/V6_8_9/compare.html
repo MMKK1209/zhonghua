@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · 双跑梯 · 斜底面与栏杆扶手</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:12%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM　双跑梯 · 斜底面与栏杆扶手</h1><small>V6.8.9　/　Cycles　1440 × 900　160 采样</small></header>
+<nav aria-label="选择机位"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="12" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看</div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<hr>
+<footer><div>同一组保持相机、日光、曝光和临时补光一致。梯间几乎没有日光，每个机位旁加一盏临时灯，不写入模型。</div>
+<div><a href="audit_STREAM.json">楼梯检查</a>　<a href="audit_extras.json">门缝与柱头</a>　<a href="diff.json">版本差异</a>　<a href="regression.txt">回归记录</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const views=[
+ ["Soffit","首层斜底面","梯段底面改为一个斜面","从西梯首层走道抬头看二跑底面。原来每级踏步各有一个水平底面，连起来是锯齿形，侧边离墙 49–196 mm。现在每跑一块整板，坡度与踏步一致，在平台边与平台底面相接，两侧贴墙。","≤ 0.01 mm","全部 24 跑底面与平面的最大偏差","梯段竖向厚 200 mm，取平台厚度，为推定。"],
+ ["Entry","首层西梯","踏步到墙，扶手连续","首跑南侧原与墙离开 196 mm，现在加宽到墙面。隔墙顶随二跑底面改成斜线。隔墙一侧下段用墙托扶手，露出梯井的上段用立杆。二层踢脚和楼板边原在梯段上空横过，改为连续墙面。","196 → 0 mm","西梯首跑与南墙之间的缝","踏步数、踏步高宽和梯井宽未改。"],
+ ["Floor2","二层西梯","上下两跑的栏杆在楼面转折","梯井两侧各一道栏杆，按平面梯井线。木扶手从一层连续到四层，在楼面和平台处转弯。靠墙一侧另有扶手。","0.90 m","踏步前缘以上的扶手高度","木扶手沿用中庭大阶梯实景的颜色，立杆和墙托样式为推定。"],
+ ["Landing","三层平台","平台转角","转角各立一根方管，中间加两根立杆。立杆落在踏面上，每级三根。","≤ 96 mm","梯段和转角处杆件间的最大净距","《中小学校设计规范》要求不大于 110 mm。"],
+ ["Guard","四层洞口","四层补护栏","四层没有再向上的梯段，平面在下行梯段旁的洞口边画了一道线。原模型此处直落三层。","1.10 m","洞口护栏高度","杆件最大净距约 104 mm。"],
+ ["North","首层北梯","首跑旁补实墙","一层平面在北梯和东梯首跑旁也画了实墙，旧模型没有。墙内侧由室外门进入，平面注「下」，应为去地下层的梯段。","300 / 300","走道一侧射向首跑底下、被隔墙挡住的射线","地下层没有图纸，下行梯段、室外门和平台下的双开门未建。"],
+ ["East","二层东梯","东梯","东梯南侧原与墙离开 123 mm，北侧 49 mm。平台外角和窗框旁的凹槽一并补上。","123 → 0 mm","东梯二跑与南墙之间的缝","东、西梯二三层窗框旁共 6 处凹槽，原从平台直落 1.22 m，自 V6.8.7 遗留。"]
+];
+for(const [key,label,title,note,measure,unit,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   el("#label1").textContent="V6.8.8";
+   el("#label2").textContent="V6.8.9";
+   el("#old").src=el("#left").href=key+"_before.png";
+   el("#fresh").src=el("#right").href=key+"_after.png";
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent="同机位对照　/　"+label;
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=unit;
+   el("#limit").textContent=limit;
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>

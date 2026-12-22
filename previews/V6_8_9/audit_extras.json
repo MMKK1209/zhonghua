@@ -1,0 +1,63 @@
+{
+ "door_seams": {
+  "S11": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 213
+  },
+  "S12": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 354
+  },
+  "S13": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 210
+  },
+  "S21": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 213
+  },
+  "S22": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 210
+  },
+  "S23": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 60
+  },
+  "S24": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 60
+  },
+  "S31": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 96
+  },
+  "D107": {
+   "open": 24,
+   "open_from_mm_past_frame": 51.5,
+   "open_when_fillers_skipped": 24
+  },
+  "D312A": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 36
+  },
+  "D312B": {
+   "open": 0,
+   "open_from_mm_past_frame": null,
+   "open_when_fillers_skipped": 36
+  }
+ },
+ "column_head": {
+  "standing_points": 863,
+  "sight_lines_to_open_faces": 0
+ }
+}

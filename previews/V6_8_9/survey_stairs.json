@@ -1,0 +1,892 @@
+{
+ "normal_pending": {
+  "stairs": [
+   11,
+   1
+  ]
+ },
+ "differences": [
+  {
+   "where": "stairs[0]/centre",
+   "item": "E",
+   "old": "18.491",
+   "new": "18.454"
+  },
+  {
+   "where": "stairs[0]/head_flight_min",
+   "item": "E",
+   "old": "4.278",
+   "new": "4.164"
+  },
+  {
+   "where": "stairs[0]/landing_hi[1]",
+   "item": "E",
+   "old": "20.369",
+   "new": "20.418"
+  },
+  {
+   "where": "stairs[0]/landing_lo[1]",
+   "item": "E",
+   "old": "16.614",
+   "new": "16.491"
+  },
+  {
+   "where": "stairs[0]/pending",
+   "item": "E",
+   "old": "[\"梯段或平台侧边离墙 0.127 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[0]/rails",
+   "item": "E",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 1F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[0]/rails_state",
+   "item": "E",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[0]/side_gap[0]",
+   "item": "E",
+   "old": "0.127",
+   "new": "0"
+  },
+  {
+   "where": "stairs[0]/side_gap[1]",
+   "item": "E",
+   "old": "0.053",
+   "new": "0"
+  },
+  {
+   "where": "stairs[0]/state",
+   "item": "E",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[1]/centre",
+   "item": "N1",
+   "old": "31.511",
+   "new": "31.474"
+  },
+  {
+   "where": "stairs[1]/head_flight_min",
+   "item": "N1",
+   "old": "4.278",
+   "new": "4.164"
+  },
+  {
+   "where": "stairs[1]/landing_hi[0]",
+   "item": "N1",
+   "old": "33.425",
+   "new": "33.474"
+  },
+  {
+   "where": "stairs[1]/landing_lo[0]",
+   "item": "N1",
+   "old": "29.597",
+   "new": "29.474"
+  },
+  {
+   "where": "stairs[1]/landing_parts",
+   "item": "N1",
+   "old": "3",
+   "new": "5"
+  },
+  {
+   "where": "stairs[1]/landing_samples",
+   "item": "N1",
+   "old": "25",
+   "new": "24"
+  },
+  {
+   "where": "stairs[1]/pending",
+   "item": "N1",
+   "old": "[\"梯段或平台侧边离墙 0.127 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[1]/rails",
+   "item": "N1",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 1F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[1]/rails_state",
+   "item": "N1",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[1]/side_gap[0]",
+   "item": "N1",
+   "old": "0.127",
+   "new": "0"
+  },
+  {
+   "where": "stairs[1]/side_gap[1]",
+   "item": "N1",
+   "old": "0.053",
+   "new": "0"
+  },
+  {
+   "where": "stairs[1]/state",
+   "item": "N1",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[2]/centre",
+   "item": "N2",
+   "old": "60.259",
+   "new": "60.222"
+  },
+  {
+   "where": "stairs[2]/head_flight_min",
+   "item": "N2",
+   "old": "4.278",
+   "new": "4.164"
+  },
+  {
+   "where": "stairs[2]/head_landing_min",
+   "item": "N2",
+   "old": "3.248",
+   "new": "4.548"
+  },
+  {
+   "where": "stairs[2]/landing_hi[0]",
+   "item": "N2",
+   "old": "62.21",
+   "new": "62.259"
+  },
+  {
+   "where": "stairs[2]/landing_lo[0]",
+   "item": "N2",
+   "old": "58.308",
+   "new": "58.185"
+  },
+  {
+   "where": "stairs[2]/pending",
+   "item": "N2",
+   "old": "[\"梯段或平台侧边离墙 0.127 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[2]/rails",
+   "item": "N2",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 1F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[2]/rails_state",
+   "item": "N2",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[2]/run_gap_mm[0]",
+   "item": "N2",
+   "old": "-0.02",
+   "new": "-0.01"
+  },
+  {
+   "where": "stairs[2]/side_gap[0]",
+   "item": "N2",
+   "old": "0.127",
+   "new": "0"
+  },
+  {
+   "where": "stairs[2]/side_gap[1]",
+   "item": "N2",
+   "old": "0.053",
+   "new": "0"
+  },
+  {
+   "where": "stairs[2]/state",
+   "item": "N2",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[3]/centre",
+   "item": "W",
+   "old": "22.909",
+   "new": "22.835"
+  },
+  {
+   "where": "stairs[3]/head_flight_min",
+   "item": "W",
+   "old": "4.278",
+   "new": "4.164"
+  },
+  {
+   "where": "stairs[3]/landing_hi[1]",
+   "item": "W",
+   "old": "25.007",
+   "new": "25.056"
+  },
+  {
+   "where": "stairs[3]/landing_lo[1]",
+   "item": "W",
+   "old": "20.81",
+   "new": "20.614"
+  },
+  {
+   "where": "stairs[3]/landing_parts",
+   "item": "W",
+   "old": "3",
+   "new": "5"
+  },
+  {
+   "where": "stairs[3]/landing_samples",
+   "item": "W",
+   "old": "25",
+   "new": "24"
+  },
+  {
+   "where": "stairs[3]/outer_reveal[0]",
+   "item": "W",
+   "old": "0.111",
+   "new": "0.113"
+  },
+  {
+   "where": "stairs[3]/pending",
+   "item": "W",
+   "old": "[\"平台外侧窗洞凹口深约 0.1109375 m，窗台低于平台 0.44 m\", \"梯段或平台侧边离墙 0.2 m\", \"扶手未建模\"]",
+   "new": "[\"平台外侧窗洞凹口深约 0.1125 m，窗台低于平台 0.44 m\", \"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[3]/rails",
+   "item": "W",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 1F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[3]/rails_state",
+   "item": "W",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[3]/side_gap[0]",
+   "item": "W",
+   "old": "0.2",
+   "new": "0"
+  },
+  {
+   "where": "stairs[3]/side_gap[1]",
+   "item": "W",
+   "old": "0.053",
+   "new": "0"
+  },
+  {
+   "where": "stairs[4]/centre",
+   "item": "E",
+   "old": "18.491",
+   "new": "18.454"
+  },
+  {
+   "where": "stairs[4]/head_flight_min",
+   "item": "E",
+   "old": "4.278",
+   "new": "4.153"
+  },
+  {
+   "where": "stairs[4]/landing_hi[1]",
+   "item": "E",
+   "old": "20.369",
+   "new": "20.432"
+  },
+  {
+   "where": "stairs[4]/landing_lo[1]",
+   "item": "E",
+   "old": "16.614",
+   "new": "16.491"
+  },
+  {
+   "where": "stairs[4]/landing_parts",
+   "item": "E",
+   "old": "2",
+   "new": "4"
+  },
+  {
+   "where": "stairs[4]/pending",
+   "item": "E",
+   "old": "[\"梯段或平台侧边离墙 0.123 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[4]/rails",
+   "item": "E",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 1F 楼梯间 | 栏杆与扶手\", \"GEO-V6.8.9 2F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[4]/rails_state",
+   "item": "E",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[4]/side_gap[0]",
+   "item": "E",
+   "old": "0.123",
+   "new": "0"
+  },
+  {
+   "where": "stairs[4]/side_gap[1]",
+   "item": "E",
+   "old": "0.064",
+   "new": "0"
+  },
+  {
+   "where": "stairs[4]/state",
+   "item": "E",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[5]/centre",
+   "item": "N1",
+   "old": "31.511",
+   "new": "31.474"
+  },
+  {
+   "where": "stairs[5]/head_flight_min",
+   "item": "N1",
+   "old": "4.278",
+   "new": "4.154"
+  },
+  {
+   "where": "stairs[5]/landing_hi[0]",
+   "item": "N1",
+   "old": "33.425",
+   "new": "33.474"
+  },
+  {
+   "where": "stairs[5]/landing_lo[0]",
+   "item": "N1",
+   "old": "29.597",
+   "new": "29.474"
+  },
+  {
+   "where": "stairs[5]/landing_parts",
+   "item": "N1",
+   "old": "5",
+   "new": "7"
+  },
+  {
+   "where": "stairs[5]/outer_drop",
+   "item": "N1",
+   "old": "0",
+   "new": "1.47"
+  },
+  {
+   "where": "stairs[5]/outer_gap",
+   "item": "N1",
+   "old": "0",
+   "new": "0.004"
+  },
+  {
+   "where": "stairs[5]/outer_reveal[0]",
+   "item": "N1",
+   "old": "0",
+   "new": "0.004"
+  },
+  {
+   "where": "stairs[5]/outer_reveal[1]",
+   "item": "N1",
+   "old": "0",
+   "new": "1.47"
+  },
+  {
+   "where": "stairs[5]/outer_reveal[2]",
+   "item": "N1",
+   "old": "null",
+   "new": "\"GEO-STREAM · 北面 · 斜向挑窗与垂直百叶\""
+  },
+  {
+   "where": "stairs[5]/outer_wall",
+   "item": "N1",
+   "old": "null",
+   "new": "\"GEO-STREAM · 北面 · 斜向挑窗与垂直百叶\""
+  },
+  {
+   "where": "stairs[5]/pending",
+   "item": "N1",
+   "old": "[\"梯段或平台侧边离墙 0.123 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[5]/rails",
+   "item": "N1",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 1F 楼梯间 | 栏杆与扶手\", \"GEO-V6.8.9 2F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[5]/rails_state",
+   "item": "N1",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[5]/side_gap[0]",
+   "item": "N1",
+   "old": "0.123",
+   "new": "0"
+  },
+  {
+   "where": "stairs[5]/side_gap[1]",
+   "item": "N1",
+   "old": "0.05",
+   "new": "0"
+  },
+  {
+   "where": "stairs[5]/state",
+   "item": "N1",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[6]/centre",
+   "item": "N2",
+   "old": "60.259",
+   "new": "60.222"
+  },
+  {
+   "where": "stairs[6]/head_flight_min",
+   "item": "N2",
+   "old": "4.278",
+   "new": "4.154"
+  },
+  {
+   "where": "stairs[6]/landing_hi[0]",
+   "item": "N2",
+   "old": "62.21",
+   "new": "62.259"
+  },
+  {
+   "where": "stairs[6]/landing_lo[0]",
+   "item": "N2",
+   "old": "58.308",
+   "new": "58.185"
+  },
+  {
+   "where": "stairs[6]/pending",
+   "item": "N2",
+   "old": "[\"梯段或平台侧边离墙 0.123 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[6]/rails",
+   "item": "N2",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 1F 楼梯间 | 栏杆与扶手\", \"GEO-V6.8.9 2F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[6]/rails_state",
+   "item": "N2",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[6]/run_gap_mm[0]",
+   "item": "N2",
+   "old": "-0.02",
+   "new": "-0.01"
+  },
+  {
+   "where": "stairs[6]/side_gap[0]",
+   "item": "N2",
+   "old": "0.123",
+   "new": "0"
+  },
+  {
+   "where": "stairs[6]/side_gap[1]",
+   "item": "N2",
+   "old": "0.05",
+   "new": "0"
+  },
+  {
+   "where": "stairs[6]/state",
+   "item": "N2",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[7]/centre",
+   "item": "W",
+   "old": "22.909",
+   "new": "22.835"
+  },
+  {
+   "where": "stairs[7]/head_flight_min",
+   "item": "W",
+   "old": "4.278",
+   "new": "4.154"
+  },
+  {
+   "where": "stairs[7]/landing_hi[1]",
+   "item": "W",
+   "old": "25.007",
+   "new": "25.056"
+  },
+  {
+   "where": "stairs[7]/landing_lo[1]",
+   "item": "W",
+   "old": "20.81",
+   "new": "20.614"
+  },
+  {
+   "where": "stairs[7]/landing_samples",
+   "item": "W",
+   "old": "25",
+   "new": "24"
+  },
+  {
+   "where": "stairs[7]/pending",
+   "item": "W",
+   "old": "[\"梯段或平台侧边离墙 0.197 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[7]/rails",
+   "item": "W",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 1F 楼梯间 | 栏杆与扶手\", \"GEO-V6.8.9 2F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[7]/rails_state",
+   "item": "W",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[7]/side_gap[0]",
+   "item": "W",
+   "old": "0.197",
+   "new": "0"
+  },
+  {
+   "where": "stairs[7]/side_gap[1]",
+   "item": "W",
+   "old": "0.05",
+   "new": "0"
+  },
+  {
+   "where": "stairs[7]/state",
+   "item": "W",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[8]/centre",
+   "item": "E",
+   "old": "18.491",
+   "new": "18.454"
+  },
+  {
+   "where": "stairs[8]/landing_hi[1]",
+   "item": "E",
+   "old": "20.369",
+   "new": "20.432"
+  },
+  {
+   "where": "stairs[8]/landing_lo[1]",
+   "item": "E",
+   "old": "16.614",
+   "new": "16.491"
+  },
+  {
+   "where": "stairs[8]/landing_parts",
+   "item": "E",
+   "old": "2",
+   "new": "4"
+  },
+  {
+   "where": "stairs[8]/pending",
+   "item": "E",
+   "old": "[\"梯段或平台侧边离墙 0.123 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[8]/rails",
+   "item": "E",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 2F 楼梯间 | 栏杆与扶手\", \"GEO-V6.8.9 3F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[8]/rails_state",
+   "item": "E",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[8]/side_gap[0]",
+   "item": "E",
+   "old": "0.123",
+   "new": "0"
+  },
+  {
+   "where": "stairs[8]/side_gap[1]",
+   "item": "E",
+   "old": "0.064",
+   "new": "0"
+  },
+  {
+   "where": "stairs[8]/state",
+   "item": "E",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[9]/centre",
+   "item": "N1",
+   "old": "31.511",
+   "new": "31.474"
+  },
+  {
+   "where": "stairs[9]/landing_hi[0]",
+   "item": "N1",
+   "old": "33.425",
+   "new": "33.474"
+  },
+  {
+   "where": "stairs[9]/landing_lo[0]",
+   "item": "N1",
+   "old": "29.597",
+   "new": "29.474"
+  },
+  {
+   "where": "stairs[9]/landing_parts",
+   "item": "N1",
+   "old": "5",
+   "new": "7"
+  },
+  {
+   "where": "stairs[9]/outer_drop",
+   "item": "N1",
+   "old": "0",
+   "new": "1.47"
+  },
+  {
+   "where": "stairs[9]/outer_gap",
+   "item": "N1",
+   "old": "0",
+   "new": "0.004"
+  },
+  {
+   "where": "stairs[9]/outer_reveal[0]",
+   "item": "N1",
+   "old": "0",
+   "new": "0.004"
+  },
+  {
+   "where": "stairs[9]/outer_reveal[1]",
+   "item": "N1",
+   "old": "0",
+   "new": "1.47"
+  },
+  {
+   "where": "stairs[9]/outer_reveal[2]",
+   "item": "N1",
+   "old": "null",
+   "new": "\"GEO-STREAM · 北面 · 斜向挑窗与垂直百叶\""
+  },
+  {
+   "where": "stairs[9]/outer_wall",
+   "item": "N1",
+   "old": "null",
+   "new": "\"GEO-STREAM · 北面 · 斜向挑窗与垂直百叶\""
+  },
+  {
+   "where": "stairs[9]/pending",
+   "item": "N1",
+   "old": "[\"梯段或平台侧边离墙 0.123 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[9]/rails",
+   "item": "N1",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 2F 楼梯间 | 栏杆与扶手\", \"GEO-V6.8.9 3F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[9]/rails_state",
+   "item": "N1",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[9]/side_gap[0]",
+   "item": "N1",
+   "old": "0.123",
+   "new": "0"
+  },
+  {
+   "where": "stairs[9]/side_gap[1]",
+   "item": "N1",
+   "old": "0.05",
+   "new": "0"
+  },
+  {
+   "where": "stairs[9]/state",
+   "item": "N1",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[10]/centre",
+   "item": "N2",
+   "old": "60.259",
+   "new": "60.222"
+  },
+  {
+   "where": "stairs[10]/landing_hi[0]",
+   "item": "N2",
+   "old": "62.21",
+   "new": "62.259"
+  },
+  {
+   "where": "stairs[10]/landing_lo[0]",
+   "item": "N2",
+   "old": "58.308",
+   "new": "58.185"
+  },
+  {
+   "where": "stairs[10]/landing_parts",
+   "item": "N2",
+   "old": "4",
+   "new": "6"
+  },
+  {
+   "where": "stairs[10]/pending",
+   "item": "N2",
+   "old": "[\"梯段或平台侧边离墙 0.123 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[10]/rails",
+   "item": "N2",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 2F 楼梯间 | 栏杆与扶手\", \"GEO-V6.8.9 3F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[10]/rails_state",
+   "item": "N2",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[10]/run_gap_mm[0]",
+   "item": "N2",
+   "old": "-0.02",
+   "new": "-0.01"
+  },
+  {
+   "where": "stairs[10]/side_gap[0]",
+   "item": "N2",
+   "old": "0.123",
+   "new": "0"
+  },
+  {
+   "where": "stairs[10]/side_gap[1]",
+   "item": "N2",
+   "old": "0.05",
+   "new": "0"
+  },
+  {
+   "where": "stairs[10]/state",
+   "item": "N2",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "stairs[11]/centre",
+   "item": "W",
+   "old": "22.909",
+   "new": "22.835"
+  },
+  {
+   "where": "stairs[11]/landing_hi[1]",
+   "item": "W",
+   "old": "25.007",
+   "new": "25.056"
+  },
+  {
+   "where": "stairs[11]/landing_lo[1]",
+   "item": "W",
+   "old": "20.81",
+   "new": "20.614"
+  },
+  {
+   "where": "stairs[11]/landing_samples",
+   "item": "W",
+   "old": "25",
+   "new": "24"
+  },
+  {
+   "where": "stairs[11]/pending",
+   "item": "W",
+   "old": "[\"梯段或平台侧边离墙 0.197 m\", \"扶手未建模\"]",
+   "new": "[\"扶手未建模\"]"
+  },
+  {
+   "where": "stairs[11]/rails",
+   "item": "W",
+   "old": "[]",
+   "new": "[\"GEO-V6.8.9 2F 楼梯间 | 栏杆与扶手\", \"GEO-V6.8.9 3F 楼梯间 | 栏杆与扶手\"]"
+  },
+  {
+   "where": "stairs[11]/rails_state",
+   "item": "W",
+   "old": "\"未建模\"",
+   "new": "\"有\""
+  },
+  {
+   "where": "stairs[11]/side_gap[0]",
+   "item": "W",
+   "old": "0.197",
+   "new": "0"
+  },
+  {
+   "where": "stairs[11]/side_gap[1]",
+   "item": "W",
+   "old": "0.05",
+   "new": "0"
+  },
+  {
+   "where": "stairs[11]/state",
+   "item": "W",
+   "old": "\"待核\"",
+   "new": "\"已核正常\""
+  },
+  {
+   "where": "top[0]/open_samples",
+   "item": "W",
+   "old": "415",
+   "new": "428"
+  },
+  {
+   "where": "top[1]/open_samples",
+   "item": "N1",
+   "old": "463",
+   "new": "479"
+  },
+  {
+   "where": "top[2]/open_samples",
+   "item": "N2",
+   "old": "481",
+   "new": "497"
+  },
+  {
+   "where": "top[3]/open_samples",
+   "item": "E",
+   "old": "482",
+   "new": "500"
+  }
+ ]
+}

@@ -2,7 +2,61 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　STREAM 四层扩展收尾。V6.8.8 核对图书馆位置，建出二层东北角图书馆的内部空间。V6.8.7 已完成全楼楼梯、门洞和结构交界盘点，按平面修正四个梯间的梯段先后和中间平台。下一批建议见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [下一位 Agent 接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　STREAM 四层扩展收尾。V6.8.9 补齐四个梯间的栏杆、扶手、四层护栏和首层隔墙，梯段底面改为斜面，并复核门套缝和顶层柱头。V6.8.8 建出二层东北角图书馆的内部空间。剩余待核项见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [下一位 Agent 接力提示词](NEXT_AGENT_PROMPT.md)。
+
+## STREAM V6.8.9 · 双跑梯斜底面、栏杆扶手与首层隔墙
+
+[单体](models/blender/STREAM_V6_8_9.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_8_9.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[七组滑动对照](previews/V6_8_9/compare.html)** · [楼梯检查](previews/V6_8_9/audit_STREAM.json) · [门缝与柱头](previews/V6_8_9/audit_extras.json) · [版本差异](previews/V6_8_9/diff.json) · [验收记录](previews/V6_8_9/regression.txt)
+
+| 首层梯段底面 · V6.8.8 | 首层梯段底面 · V6.8.9 |
+| --- | --- |
+| ![逐级锯齿形的梯段底面](previews/V6_8_9/Soffit_before.png) | ![改为一个斜面的梯段底面](previews/V6_8_9/Soffit_after.png) |
+
+| 二层与三层之间的平台 | 四层洞口护栏 |
+| --- | --- |
+| ![连续木扶手和立杆在平台转角](previews/V6_8_9/Landing_after.png) | ![四层下行梯段旁的护栏](previews/V6_8_9/Guard_after.png) |
+
+### 楼梯改动
+
+四个梯间、三层共 12 组双跑梯做法相同。踏步数、踏步高宽、梯井宽和梯段先后未改。
+
+| 部位 | V6.8.8 | V6.8.9 |
+| --- | --- | --- |
+| 梯段底面 | 每级一个水平面，呈锯齿形 | 每跑一块整板，坡度与踏步一致，在平台边与平台底面相接。竖向厚 200 mm，取平台厚度 |
+| 梯段、平台与侧墙 | 离墙 49–196 mm | 加宽到墙面饰面。二至四层楼板、地面、板底饰面的洞口边同步收至墙面，踏步不插入楼板 |
+| 楼层处的墙面 | 上层踢脚和楼板边沿墙横过梯段上空 | 洞口范围改为连续墙面 |
+| 梯井 | 无栏杆 | 两侧各一道，木扶手从一层连续到四层。扶手高 0.90 m，杆件净距不大于 96 mm |
+| 靠墙侧 | 无扶手 | 每跑一道墙托扶手，两道扶手间净宽 1.66–1.88 m |
+| 四层洞口 | 无护栏，直落三层 | 护栏高 1.10 m，净距不大于 104 mm |
+| 首层首跑旁隔墙 | 只有西梯，墙顶为阶梯形 | 西梯墙顶改为斜线。北梯两处和东梯按平面补墙。东梯隔墙在平台下向南错开 0.17 m，避让 D167 门扇 |
+| 平台边残留凹槽 | 东、西梯二三层窗框旁共 6 处，宽约 90 mm、深 83 mm，直落 1.22 m。首层 D104、D167 门头上方各有一道 46–47 mm 的缝。北梯墙角有窄缝 | 补平。门头上方用薄板盖缝，高于门框 10 mm，不碰门扇。其余窗洞凹口低 0.19 m（窗框）或 0.44 m（窗台），保留 |
+
+**平面依据。** 四层平面在梯井两侧画栏杆线，靠墙侧画扶手线，四层在下行梯段旁的洞口边画一道横线。一层平面在四个梯间的首跑旁都画实墙，墙内侧另有室外门，并注「下」，应为通往地下层的梯段。地下层没有图纸，下行梯段、西梯和北梯的室外门、平台下的双开门均未建。
+
+**没有实景。** 本轮查看了[有方项目页](https://www.archiposition.com/items/20230106084609)的 61 张图和[启用报道](https://k.sina.cn/article_2188202475_826d51eb01900zk7h.html)的 18 张照片，没有疏散楼梯间的室内照。扶手颜色沿用中庭大阶梯实景的暖木色，立杆、墙托和梯段厚度为推定。高度和净距按《中小学校设计规范》GB 50099 对室内楼梯的要求取值，未逐条核对规范原文。
+
+### 复核后不改的项目
+
+- **11 处门套透光缝。** V6.8.7 的盘点跳过了门套的全部子件，其中包括固定的止口和缝隙填充条。只隐藏门扇和闭门器后按 1 mm 重测，S11–S13、S21–S24、S31、D312A/B 共 10 处透光为 0。D107 的射线从门套外 51.5 mm 起通过，位于转角墙以外，也不是缝。
+- **顶层柱头 (19.68, 20.70) m。** 四层平面中此柱在一排管井内，管井没有吊顶。从四层 863 个可站点看向敞开的三面，视线全部被挡，不是室内断口。
+- **4 段伸出采光井下口的柱顶。** 仍缺屋面构造资料，保留。
+- **首层大阶梯下、东山墙 D167。** 没有新资料，保留。
+
+### V6.8.9 构建与验收
+
+基线 V6.8.8。首条命令会覆盖两份 V6.8.9。整楼回归每个进程约占 2.5 GB 内存，16 GB 内存的机器最多同时跑两个。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_9.py
+foreach ($k in 'STREAM','Zhonghua_Yuhua','extras') { & $blender @flags scripts/audit_v6_8_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/diff_v6_8_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','kit','pair') { & $blender @flags scripts/check_v6_8_9.py -- $k }
+& $blender @flags scripts/survey_v6_8_9.py
+& $blender @flags scripts/preview_v6_8_9.py -- gpu
+python scripts/verify_images_v6_8_9.py
+```
 
 ## STREAM V6.8.8 · 二层图书馆内部空间
 
