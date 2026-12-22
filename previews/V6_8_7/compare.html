@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · 双跑梯 · 梯段先后与平台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:12%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM　双跑梯 · 梯段先后与平台</h1><small>V6.8.7　/　Cycles　1440 × 900　48 采样</small></header>
+<nav aria-label="选择机位"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="12" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看　<output></output></div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<hr>
+<footer><div>同一组保持相机、日光和曝光一致，关闭展示补光和材质发光。梯间采光弱，曝光按机位单独设定。</div>
+<div><a href="stairs_6_8_7.csv">梯段记录</a>　<a href="doors_6_8_7.csv">门洞记录</a>　<a href="columns_6_8_7.csv">柱段记录</a>　<a href="audit.json">盘点数据</a>　<a href="regression.txt">回归记录</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const views=[
+ ["W1","首层西梯","首跑移到南半，隔墙收到梯底",4.6,"二层平面在梯段南半标「上」，一层平面只画这一跑，北侧有隔墙。原模型首跑在北半，隔墙从地面通到楼板，横穿中间平台。现在两跑互换，隔墙顶面按平台底和上跑踏步底收成阶梯形。","9 → 0","平台上横穿射线被挡的条数","平台三个位置 × 三个高度。隔墙位置与一层平面一致，墙顶为推定。"],
+ ["W2","二层西梯","二层楼面不再伸到平台上方",3.4,"原二层楼板覆盖整个梯间，只在梯段上方开洞。首层平台上方被楼板压住，二层在这块楼面上还能走到上一跑平台底下。现在楼板、地面和踢脚在平台范围内开洞，与梯段洞口连通。","0.963 → 0 m","二层平台外缘与西墙之间的空隙","一至三层西梯平台外延至墙面，遇柱留 3 mm。"],
+ ["W3","二层平台","站在平台上抬头",2.6,"原来二、三层中间平台上方 1.866 m 就是上层楼板。现在平台上方开洞，净高由上一层平台底面控制。","1.866 → 4.298 m","二层中间平台最小净高","三层平台上方为四层吊顶，净高 5.848–6.048 m。扶手仍未建模。"],
+ ["E1","首层东梯","平台延伸到 D167 上方",6.4,"首跑按平面移到北半。中间平台原距东墙 0.831 m。D167 门扇在本模型向内开，门宽范围内平台外延段底面抬到 6.522 m，比门扇和闭门器高 10 mm，并在导轨前 5 mm 收边。","0.831 → 0 m","首层东梯平台外缘与墙面之间的空隙","一层平面中 D167 向外开，东山墙外壳仍挡门洞，开向待核。"],
+ ["N1","二层北梯","两跑互换",3.0,"二层平面在西半标「上」，原模型上行梯段在东半。四个梯间、三层共 12 处均为同一方向的镜像。现在按图互换，平台延至北侧外墙。","0.762 → 0 m","二、三层北梯平台外缘与外墙之间的空隙","步数、踏步高宽、梯井宽沿用白模。梯段侧边与墙之间 50–200 mm 的缝未改。"]
+];
+for(const [key,label,title,ev,note,measure,unit,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   el("#label1").textContent="V6.8.6 · 修复前";
+   el("#label2").textContent="V6.8.7 · 修复后";
+   el("#old").src=el("#left").href=key+"_before.png";
+   el("#fresh").src=el("#right").href=key+"_after.png";
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent="同机位对照　/　"+label;
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=unit;
+   el("#limit").textContent=limit;
+   el("output").textContent="曝光 "+(ev>0?"+":"")+ev+" EV";
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>

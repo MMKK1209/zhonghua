@@ -1,0 +1,36 @@
+STREAM V6.8.7 · 2026-12-22 · Blender 5.3.1 · 基线 488ced3（V6.8.6）
+构建与检查命令见 README。独立构件库沿用 V6.8.1。未做引擎测试或建筑结构验算。
+
+scripts/stream_v6_8_7.py
+四个梯间、三层共 12 组双跑梯按二、三层平面「上」标注绕梯井中线镜像。中间平台外延至墙面，遇柱留 3 mm，
+窗洞凹口按墙面截止。二至四层楼板、地面、踢脚和下层板底饰面在平台范围开洞。首层西梯隔墙及两面饰面
+收成 16 段阶梯形墙顶。首层四块原踏步下的地面饰面补齐。首层东梯平台在 D167 门宽内底面抬至 6.522 m。
+全校版另将西区办公长廊两块桥面板沿西山墙内饰面（x = 0.21 m）剖切封口。
+
+scripts/audit_v6_8_7.py
+DONE V6_8_6 / V6_8_7，两版的 Zhonghua_Yuhua 与 STREAM 全部测量结果一致（室外地坪按 10 mm 比对）。
+双跑梯 12 组：V6.8.6 全部与平面镜像，平台外缘空隙 0.766–1.070 m，平台净高 1.866–2.116 m，
+首层西梯平台 9 条横穿射线受阻。V6.8.7 全部按图，外缘空隙 0，平台净高 3.248–6.048 m，无受阻，
+踏步高 160.7–166.7 mm 各层一致，上下楼面衔接 12 mm。仍待核：侧边留缝 49–200 mm、扶手未建。
+门套 241：229 正常，11 处门套外缘透光缝，D167 被东山墙外壳占据（两版相同）。
+柱段 209：一至三层 159 段柱头柱脚接触或埋入楼板（含北廊五处 6/9 与南平台九段）。
+顶层 50 段：45 段与吊顶齐平，4 段伸出采光井下口，1 段 (19.68, 20.70) 为室内可见断口。
+梯下：12 次探测先中 C2 饰面，其后补墙封口 10 次、梯体 2 次。D167：24 点中灰砖 20、窗框 4。
+斜桥两座沿中线 3 条线取样无落差。室外转梯 29 个踏面、西侧大阶梯 45 个踏面，最大踏步高 170 mm。
+详见 stairs_*.csv、doors_*.csv、columns_*.csv、audit.json。
+
+scripts/diff_v6_8_7.py
+PASS STREAM 46 objects changed, all tagged; faces 3918292 -> 3919564
+PASS Zhonghua_Yuhua 47 objects changed, all tagged; faces 4041337 -> 4042611
+PASS V6.8.7 change set, transforms, materials, packed images and STREAM / Zhonghua_Yuhua match
+
+scripts/check_v6_8_7.py
+全部继承回归通过，含：四层饰面探测、家具、通行射线；176 组门套 302 扇门 13 档扫掠（含 D167 与新平台）；
+46 处门洞外圈通行；79 扇门；电梯 41 个井道位置；漫游 400 点；外立面 25,960 次探测；6,480 条门头射线；
+120 帧动画；PASS: matched geometry, materials, UVs and packed texture data；PASS V6.8.7 pair；
+构件库 V6.8.1 索引、D21 连杆、书写板与消火栓独立追加。
+
+scripts/preview_v6_8_7.py -- gpu
+Cycles 1440 × 900，48 采样。五组对照使用原屋面，关闭展示补光和材质发光，梯间曝光按机位设定。
+scripts/verify_images_v6_8_7.py
+PASS 10 PNGs, five pairs, 12 stair records per version, 241 doorways, 209 posts, 46 + 1 changed objects
