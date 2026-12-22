@@ -2,7 +2,45 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　STREAM 四层扩展收尾。V6.8.7 已完成全楼楼梯、门洞和结构交界盘点，按平面修正四个梯间的梯段先后和中间平台。下一批建议见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [下一位 Agent 接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　STREAM 四层扩展收尾。V6.8.8 核对图书馆位置，建出二层东北角图书馆的内部空间。V6.8.7 已完成全楼楼梯、门洞和结构交界盘点，按平面修正四个梯间的梯段先后和中间平台。下一批建议见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [下一位 Agent 接力提示词](NEXT_AGENT_PROMPT.md)。
+
+## STREAM V6.8.8 · 二层图书馆内部空间
+
+[单体](models/blender/STREAM_V6_8_8.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_8_8.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · [空间检查](previews/V6_8_8/audit_STREAM.json) · [版本差异](previews/V6_8_8/diff.json) · [验收记录](previews/V6_8_8/regression.txt)
+
+**图书馆主室在 STREAM 二层东北角**，由架空梯形翼、其南侧一跨和颈部入口组成，约在轴 3-9 至 3-10、K–L 一带。依据为马进等《教育模式与空间类型的突破》（时代建筑 2024 年第 6 期，[转载](https://www.sohu.com/a/887468126_121124716)）：图 10 轴测图把此处标为「资料室」，正文称二层设「封闭的集中藏书和教师阅览区」，各层中庭平台作开放阅览。该文另有一处写「西北角」，与自身图 10 不符，图中西北角为实验室，按笔误处理。二层平面图没有房间名。
+
+| 平面剖切（离地 1.5 m） | 从颈部入口向北 |
+| --- | --- |
+| ![二层东北角图书馆平面剖切](previews/V6_8_8/Plan_after.png) | ![从颈部入口向北看梯形翼](previews/V6_8_8/Entry_after.png) |
+
+本版只建空间：墙、柱、地面、平顶和门窗洞口。没有家具、灯具和设备。
+
+| 项目 | V6.8.7 | V6.8.8 |
+| --- | --- | --- |
+| 房间范围 | 梯形翼与南侧一跨被二层北立面玻璃隔断，翼内无内装 | 连为一室，净面积 522.8 m²，另有内室 48.9 m²，净高 3.491 m |
+| 柱 | 翼内无柱 | 按平面补 8 根 530 mm 方柱，斜墙上两根随墙转向 |
+| 南墙 | 套用教室样板，两侧凹口各一门 | 平直墙，正中一樘双开门（沿用 D35） |
+| 内室 | 无 | 颈部入口东侧，一窗一门（沿用 D36） |
+| 北面 | 不透明旧玻璃 | 透明玻璃窗，按平面外移约 0.2 m，加出阳台的单扇门 |
+| 相邻房间 | 楼梯间 16、辅助房间 23 北侧为窗 | 北侧为实墙，移除窗台板并补齐墙面 |
+
+**推定与待核。** 没有找到图书馆室内照片。平顶高度沿用同层辅助房间，墙地面材质、窗台与门头高度、内室用途为推定。内室门平面为单扇，现用同宽双扇。梯形翼屋面在模型中有 12 条采光带，航拍 `ref_17.jpg` 所见为空调外机，屋面未改，室内按无天窗处理。与平面相比，个别墙线差几厘米，管井内分隔未建。
+
+### V6.8.8 构建与验收
+
+基线 V6.8.7。首条命令会覆盖两份 V6.8.8。三个回归进程可并行，每个约占 3 GB 内存，全部结束后再跑 `pair`。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_8.py
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/audit_v6_8_8.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/diff_v6_8_8.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','kit','pair') { & $blender @flags scripts/check_v6_8_8.py -- $k }
+& $blender @flags scripts/survey_v6_8_8.py
+& $blender @flags scripts/preview_v6_8_8.py -- gpu
+```
 
 ## STREAM V6.8.7 · 全楼楼梯、门洞与结构交界
 

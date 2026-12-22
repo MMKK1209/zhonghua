@@ -1,0 +1,29 @@
+STREAM V6.8.8 · 2026-12-22 · Blender 5.3.1 · 基线 bc0b85e（V6.8.7）
+构建与检查命令见 README。独立构件库沿用 V6.8.1。未做引擎测试或建筑结构验算。
+
+scripts/stream_v6_8_8.py
+二层东北角图书馆内部空间：墙、柱、地面、平顶、北窗与阳台门、内室及观察窗。不含家具、灯具和设备。
+
+scripts/audit_v6_8_8.py -- STREAM | Zhonghua_Yuhua
+两份模型结果逐字节一致。图书馆净面积 522.8 m²，内室 48.9 m²，净高 3.491 m。地面采样无缺口，水平射线无外泄。
+开 D35、D36、D59 后，从走廊可走到南侧一跨、梯形翼西侧和东北侧、颈部入口、凹口和内室。
+走廊侧踢脚、阴缝和涂层 336 点均在墙体外侧。首次构建时该段饰面朝向反了，由渲染图发现，已修正并补入此项检查。
+
+scripts/diff_v6_8_8.py -- STREAM | Zhonghua_Yuhua
+PASS STREAM 27 removed 11 added 22 moved 12 edited; faces 3919564 -> 3918216
+PASS Zhonghua_Yuhua 27 removed 11 added 22 moved 12 edited; faces 4042611 -> 4041263; matches STREAM
+新增 11 个对象和修改 12 个对象均带「V6.8.8 复核」属性。移动的 22 个对象为 D35、D36 及其子件。材质与打包图片未变。
+
+scripts/check_v6_8_8.py -- STREAM | Zhonghua_Yuhua | kit | pair
+继承回归通过。一项旧期望有调整：V6.6 沿 y = 60.10 m 向南探测二层北立面，其中 1,200 条落在图书馆南侧一跨和颈部入口，
+现为室内通路，改为沿梯形翼斜墙、北窗和东墙的 5,310 条围护探测，全部命中。其余 24,760 条旧探测保留并通过。
+PASS V6.8.8 pair: geometry, materials, UVs, packed data and 8 signature lists
+
+scripts/survey_v6_8_8.py（与 V6.8.7 已存盘点比对，仅 STREAM）
+门洞 241：229 正常、12 待核，与 V6.8.7 相同；11 处差异为 D35、D36 移位及 D35、D36、D59 地面对象改名。
+柱段 209：结论不变，4 段柱头改为埋入图书馆新墙。
+双跑梯 12 组：结论不变；北梯 N2 首层平台净高 3.248 -> 4.548 m，原二层窗台板已移除。
+斜桥、室外梯、大阶梯梯下、D167：无差异。
+
+scripts/preview_v6_8_8.py -- gpu
+Cycles 1440 × 900（俯视 1200 × 1200），160 采样，降噪。室内只有北窗采光，走廊与俯视加临时补光，不写回模型。逐张查看。

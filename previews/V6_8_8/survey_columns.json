@@ -1,0 +1,64 @@
+{
+ "normal_pending": {
+  "columns": [
+   159,
+   4
+  ]
+ },
+ "differences": [
+  {
+   "where": "columns[97]/top_hits/GEO-V4 3F | 主楼板与留洞/face",
+   "item": "",
+   "old": "5",
+   "new": "2"
+  },
+  {
+   "where": "columns[97]/top_hits/GEO-V6.6 东西翼 | 转角与移位门洞/embedded",
+   "item": "",
+   "old": "1",
+   "new": "null"
+  },
+  {
+   "where": "columns[97]/top_hits/GEO-V6.8.8 2F 图书馆 | 墙体/embedded",
+   "item": "",
+   "old": "null",
+   "new": "3"
+  },
+  {
+   "where": "columns[98]/top_hits/GEO-V4 3F | 主楼板与留洞/face",
+   "item": "",
+   "old": "7",
+   "new": "4"
+  },
+  {
+   "where": "columns[98]/top_hits/GEO-V6.8.8 2F 图书馆 | 墙体/embedded",
+   "item": "",
+   "old": "null",
+   "new": "3"
+  },
+  {
+   "where": "columns[103]/top_hits/GEO-V4 3F | 主楼板与留洞/face",
+   "item": "",
+   "old": "9",
+   "new": "6"
+  },
+  {
+   "where": "columns[103]/top_hits/GEO-V6.8.8 2F 图书馆 | 墙体/embedded",
+   "item": "",
+   "old": "null",
+   "new": "3"
+  },
+  {
+   "where": "columns[108]/top_hits/GEO-V4 3F | 主楼板与留洞/face",
+   "item": "",
+   "old": "9",
+   "new": "6"
+  },
+  {
+   "where": "columns[108]/top_hits/GEO-V6.8.8 2F 图书馆 | 墙体/embedded",
+   "item": "",
+   "old": "null",
+   "new": "3"
+  }
+ ]
+}
