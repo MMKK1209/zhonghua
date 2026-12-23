@@ -1,15 +1,18 @@
-"""atb_stream：STREAM 学习中心整楼。只有出生点、导航起点和灯光，不设包点。"""
+"""atb_stream：STREAM 学习中心整楼。只有出生点、导航起点和灯光，不设包点。
+atb_play（参数 play）：只开放一、二层的试玩版，分区数据在 play_area.py。"""
 import json
-from collections import defaultdict
+import sys
 
-from vmaplib import HERE, Map
+import play_area as A
+from vmaplib import HERE, Map, fmt
 
 G = "materials/atb_grey/{}.vmat".format
-PUBLIC = 310                          # 走廊和中庭灯具的基础流明
+EXPOSURE = 1.0                        # 固定曝光，整体亮度在这里微调；各处均匀度由 light_stream.py 保证
+U = 39.37007874
 SIZE, GROUND, SKY = 2300, -6.4, 1300   # 室外地面对应首层楼板底（建筑标高 4.0 m）
 
 
-def build():
+def build(play=False):
     m = Map()
     data = json.loads((HERE / "stream_cells.json").read_text(encoding="utf-8"))
     cells = data["cells"]
@@ -24,43 +27,54 @@ def build():
 
     for c in cells:
         prop(c["model"], (0, 0, 0), lightmap=c["lightmap"])
-    for name, x, y, z, pitch, yaw, roll in parts["props"]:
+    chairs = {p["model"] for p in parts["models"] if p["physics"] == "hull"}
+    for name, x, y, z, pitch, yaw, roll, *door in parts["props"]:
+        if play and door and door[0] not in A.OPEN:
+            x, y, z, pitch, yaw, roll = door[1]
+        if play and name in chairs and z > 361:       # 三、四层进不去，桌椅不放
+            continue
+        if play and name in chairs and A.removed(x / U, y / U, z / U):
+            continue
         prop(name, (x, y, z), (pitch, yaw, roll))
-    # 灯具按类型和 4.3 m 网格分组，光源放在组内最居中的那盏灯下面，不会落进墙里
-    kinds = {"长条平板吊灯": (140, 45, 460), "平板灯": (140, 45, 460),            # 教室、辅助用房：基数、每盏、射程
-             "嵌装小筒灯": (PUBLIC, PUBLIC * .3, 640), "顶部_筒灯": (PUBLIC, PUBLIC * .3, 640),   # 走廊、回廊
-             "钟形灯": (PUBLIC * 3, PUBLIC * .6, 1150)}                           # 通高中庭，要照到首层
-    mesh = {p["model"]: p["mesh"] for p in parts["models"]}
-    lamps = defaultdict(list)
-    for name, x, y, z, *_ in parts["props"]:
-        kind = next((k for k in kinds if k in mesh[name]), None)
-        if kind:
-            lamps[kind, int(x // 170), int(y // 170), int((z + 40) // 190)].append((x, y, z))
-    lights = []
-    for (kind, *_), group in lamps.items():
-        c = [sum(v) / len(group) for v in zip(*group)]
-        x, y, z = min(group, key=lambda p: sum((a - b) ** 2 for a, b in zip(p, c)))
-        base, each, reach = kinds[kind]
-        if "筒灯" in kind and z > 600:      # 四层走廊灯少、层高大
-            base, each = base * 2.5, each * 2.5
-        lights.append((x, y, z - (20 if kind == "钟形灯" else 14), min(4000, base + each * len(group)), reach))
-    lights += [(x, y, top - 24, 320, 460) for x, y, _, top in data["stairs"]]   # 楼梯间没有灯具，补光
-    for x, y, z, lumens, reach in lights:
+    if play:
+        for _, lo, hi, material in A.boxes():
+            m.box([v * U for v in lo], [v * U for v in hi], f"materials/{material}.vmat")
+    light = json.loads((HERE / "stream_lights.json").read_text(encoding="utf-8"))
+    extra = [["补光", *(v * U for v in p), lumens, 460] for p, lumens in A.LAMPS] if play else []
+    for _, x, y, z, lumens, reach in light["lights"] + extra:
         m.entity(122, (x, y, z), classname="light_omni2", brightness_units=1, brightness_lumens=lumens, directlight=1,
                  bouncelight=1, colormode=0, color="255 246 232", range=reach, skirt=0.1, shape=3, outer_angle=180,
                  inner_angle=180, castshadows=1, enabled=1, bouncescale=1)
-    for i in range(10):
-        x = -288 + 64 * i
-        m.entity(19, (x, 1750, 4), (0, -90, 0))
-        m.entity(5, (x, -1500, 4), (0, 90, 0))
-    route = json.loads((HERE / "stream_route.json").read_text())
-    m.entity(122, (*route[0][:2], route[0][2] + 4))
-    m.entity(86, (*route[0][:2], route[0][2] + 16))
-    m.entity(86, (0, 1750, 16))
-    m.shell((-SIZE, -SIZE, GROUND - 16), (SIZE, SIZE, SKY), SKY - 8)
-    print("STREAM", len(cells), "切块", len(parts["props"]), "构件", len(lights), "光源")
+
+    def probe(name, eye, lo, hi, voxel, level):
+        """env_combined_light_probe_volume：反射从 eye 拍摄，盒子尺寸相对 eye。
+        水平方向不淡出，否则相邻体积之间露暗缝；上下要淡出，否则贴着楼板的灯具和顶棚会取到黑探针。"""
+        m.entity(82, eye, targetname=name, voxel_size=voxel, indoor_outdoor_level=level, edge_fade_dists="0 0 8",
+                 box_mins=fmt([a - b for a, b in zip(lo, eye)]), box_maxs=fmt([a - b for a, b in zip(hi, eye)]))
+
+    for i, (eye, lo, hi) in enumerate(light["probes"]):
+        probe(f"probe_{i:02d}", eye, lo, hi, 24 if lo[2] < 300 else 48, 1)
+    probe("probe_out", (0, 1750, 90), (-SIZE + 8, -SIZE + 8, GROUND - 8), (SIZE - 8, SIZE - 8, SKY - 8), 108, 0)
+    m.entity(87, (0, 0, 64), postprocessing="postprocess/after_the_bell.vpost", master=1, enableexposure=1,
+             minexposure=EXPOSURE, maxexposure=EXPOSURE)
+    if play:
+        for (x, y, z), node, yaw in [(p, 19, -90) for p in A.T_SPAWNS] + [(p, 5, 90) for p in A.CT_SPAWNS]:
+            m.entity(node, (x * U, y * U, z * U + 4), (0, yaw, 0))
+        seeds = [A.T_SPAWNS[2], A.CT_SPAWNS[2]]
+    else:
+        for i in range(10):
+            x = -288 + 64 * i
+            m.entity(19, (x, 1750, 4), (0, -90, 0))
+            m.entity(5, (x, -1500, 4), (0, 90, 0))
+        seeds = [[v / U for v in json.loads((HERE / "stream_route.json").read_text())[0]], (0, 1750 / U, 0)]
+    m.entity(122, (seeds[0][0] * U, seeds[0][1] * U, seeds[0][2] * U + 4))
+    for x, y, z in seeds:
+        m.entity(86, (x * U, y * U, z * U + 16))
+    m.shell((-SIZE, -SIZE, GROUND - 16), (SIZE, SIZE, SKY), SKY - 8, probe=False)
+    print("PLAY" if play else "STREAM", len(cells), "切块", len(parts["props"]), "构件", len(light["lights"]), "光源", len(light["probes"]) + 1, "探针区")
     return m
 
 
 if __name__ == "__main__":
-    build().write(HERE / "content/maps/atb_stream.vmap", (0, -2200, 900), (0, 0, 300))
+    play = sys.argv[1:] == ["play"]
+    build(play).write(HERE / f"content/maps/{'atb_play' if play else 'atb_stream'}.vmap", (0, -2200, 900), (0, 0, 300))

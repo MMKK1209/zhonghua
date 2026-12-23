@@ -1,6 +1,6 @@
 """Light meshes for repeated parts, made part by part from the detailed ones.
 
-blender -b ... -P scripts/lod_v6_9.py -- light out.blend     copy of STREAM_V6_9 for distant views, every heavy repeat on LOD2
+blender -b ... -P scripts/lod_v6_9.py -- light [V6_9_1] out.blend     copy of STREAM (V6_9 unless named) for distant views, every heavy repeat on LOD2
 
 reduce() drops details below a size limit, turns nearly rectangular parts (cylinders are not) into plain boxes and thins the rest.
 Flat picture faces (screens, plates) are kept as they are. Curved ones (perforated shell) are thinned with their own UV,
@@ -142,7 +142,8 @@ def lighten(s, limit=200, heavy=4000):
 
 if __name__ == '__main__':
     from stream_v6_9 import NEW
-    s = read('STREAM', NEW)
+    args = sys.argv[sys.argv.index('light')+1:]
+    s = read('STREAM', args[0] if len(args) > 1 else NEW)
     total = lambda: sum(triangles(o.data) for o in s.objects if o.type == 'MESH')
     a = total()
     n = lighten(s)

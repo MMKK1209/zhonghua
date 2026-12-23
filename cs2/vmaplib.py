@@ -154,7 +154,7 @@ class Map:
         self.entity(36, origin, (0, yaw, 90), message=message, world_units_per_pixel=size,
                     fullbright=1, color="20 20 20 255")
 
-    def shell(self, lo, hi, probe_top):
+    def shell(self, lo, hi, probe_top, probe=True):
         """天空盒外壳、环境光、光照贴图体积和导航。"""
         x0, y0, z0 = lo
         x1, y1, z1 = hi
@@ -167,8 +167,9 @@ class Map:
         self.box((x0 + 4, y0 + 4, z0 + 4), (x1 - 4, y1 - 4, probe_top), LIGHTMAP_RES, solid=False)
         self.entity(76, (0, 0, probe_top))
         self.entity(77, (0, 0, probe_top + 16), (58, 35, 0), skyintensity=2.5)
-        self.entity(82, (0, 0, 0), targetname="atb_probe",
-                    box_mins=fmt((x0 + 8, y0 + 8, z0 + 8)), box_maxs=fmt((x1 - 8, y1 - 8, probe_top)))
+        if probe:
+            self.entity(82, (0, 0, 0), targetname="atb_probe",
+                        box_mins=fmt((x0 + 8, y0 + 8, z0 + 8)), box_maxs=fmt((x1 - 8, y1 - 8, probe_top)))
         self.items.append(self._new(85))
 
     def write(self, path, camera, lookat):

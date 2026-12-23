@@ -1,4 +1,4 @@
-"""STREAM 材质（vmat）与模型（vmdl）。贴图来自 models/textures/V6_9，改成英文文件名。"""
+"""STREAM 材质（vmat）与模型（vmdl）。贴图来自 models/textures/V6_9_1，改成英文文件名。"""
 import json
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from PIL import Image
 from assets import tga
 
 HERE = Path(__file__).resolve().parent
-TEX = HERE.parent / "models/textures/V6_9"
+TEX = HERE.parent / "models/textures/V6_9_1"
 CONTENT = HERE / "content"
 MAT = "materials/stream"
 srgb = lambda c: round(255 * (12.92 * c if c <= .0031308 else 1.055 * c ** (1 / 2.4) - .055))
@@ -45,6 +45,8 @@ def main():
             if m.get("orm_map"):
                 rough *= float(np.asarray(Image.open(TEX / m["orm_map"]).convert("RGB"))[..., 1].mean()) / 255
             lines.append('\tTextureRoughness "[{0:.3f} {0:.3f} {0:.3f} 0.000]"'.format(rough))
+        if m.get("normal_map"):   # OpenGL（+Y）原图即为正确方向，map_normal.py 在游戏里核对过
+            lines.append(f'\tTextureNormal "{image(m["normal_map"], "normal")}"')
         if m["metallic"] > .5:
             lines.append('\tg_flMetalness "1.000"')
         if m.get("blend") == "glass":
@@ -61,8 +63,9 @@ def main():
     models = json.loads((HERE / "stream_cells.json").read_text(encoding="utf-8"))["cells"] + \
         json.loads((HERE / "stream_parts.json").read_text(encoding="utf-8"))["models"]
     for m in models:
-        shape = {"none": "", "hull": "PhysicsHullFromRender", "mesh": "PhysicsMeshFromRender"}[m["physics"]]
-        phys = f'{{ _class = "PhysicsShapeList" children = [ {{ _class = "{shape}" surface_prop = "default" collision_prop = "default" }}, ] }},' if shape else ""
+        shape = {"none": "", "hull": '_class = "PhysicsHullFromRender" surface_prop = "default"', "mesh": '_class = "PhysicsMeshFromRender" surface_prop = "default"',
+                 "door": f'_class = "PhysicsMeshFile" filename = "models/stream/{m["model"]}_phys.fbx" import_scale = 1.0 surface_prop = "wood"'}[m["physics"]]
+        phys = f'{{ _class = "PhysicsShapeList" children = [ {{ {shape} collision_prop = "default" }}, ] }},' if shape else ""
         (CONTENT / f"models/stream/{m['model']}.vmdl").write_text(f"""<!-- kv3 encoding:text:version{{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d}} format:modeldoc36:version{{972dada4-b828-45a4-bb93-7795cf0585da}} -->
 {{
 	rootNode =
