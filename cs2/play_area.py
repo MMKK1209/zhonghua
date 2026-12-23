@@ -1,4 +1,5 @@
 """两层试玩版的分区数据：开哪些门、封哪里、掩体和出生点。单位为米，楼中心为原点；map_play.py 和 check_play.py 共用。"""
+VERSION = "0.1.0"      # 试玩版版本号，上传说明 workshop/description.txt 里也要同步改
 OPEN = {  # 其余普通门全部关上
     "ST_1F_D05", "ST_1F_D146", "ST_1F_D111", "ST_1F_D158",      # 一层四个楼梯间
     "ST_1F_D112", "ST_1F_D113",                                  # 西侧空教室

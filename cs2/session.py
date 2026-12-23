@@ -1,5 +1,5 @@
 """开关测试用的 CS2。start 先备份用户 cfg 再启动；stop 退出游戏、还原 cfg、删掉临时文件。
-用法: session.py start <地图名> | stop"""
+用法: session.py start <地图名> [插件名] | stop"""
 import json
 import re
 import shutil
@@ -24,7 +24,7 @@ def running():
     return [int(v) for v in re.findall(rb'"cs2\.exe","(\d+)"', out)]
 
 
-def start(name):
+def start(name, addon="after_the_bell"):
     assert not running(), "CS2 已在运行，先由用户关闭"
     assert not STATE.exists(), "上次的备份还没还原，先 stop"
     assert not SERVER.exists(), f"{SERVER} 已存在，不是本脚本建的"
@@ -33,9 +33,9 @@ def start(name):
     driver.install()
     SERVER.write_text("exec_async atb/loop\n")
     old = {p: p.stat().st_size for p in driver.LOGS if p.exists()}
-    p = subprocess.Popen([str(driver.GAME / "bin/win64/cs2.exe"), "-perfectworld", "-insecure", "-tools", "-addon", "after_the_bell",
+    p = subprocess.Popen([str(driver.GAME / "bin/win64/cs2.exe"), "-perfectworld", "-insecure", "-tools", "-addon", addon,
                           "-condebug", "-windowed", "-w", "1600", "-h", "900", "-novid",
-                          "+game_type", "0", "+game_mode", "1", "+map_workshop", "after_the_bell", name], cwd=driver.GAME / "bin/win64")
+                          "+game_type", "0", "+game_mode", "1", "+map_workshop", addon, name], cwd=driver.GAME / "bin/win64")
     (STATE / "pid.json").write_text(json.dumps(p.pid))
     end = time.time() + 100
     while time.time() < end:
@@ -79,4 +79,4 @@ def stop():
 
 
 if __name__ == "__main__":
-    start(sys.argv[2]) if sys.argv[1] == "start" else stop()
+    start(*sys.argv[2:]) if sys.argv[1] == "start" else stop()
