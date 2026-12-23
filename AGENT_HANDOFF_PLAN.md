@@ -8,6 +8,12 @@
 
 接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件，核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
 
+## 最新增量（V6.9.1）
+
+[单体](models/blender/STREAM_V6_9_1.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_9_1.blend) · [对照](previews/V6_9_1/compare.html) · [回归记录](previews/V6_9_1/regression.txt)。从 V6.9 增量构建，命名不变，改动对象带「V6.9.1 复核」属性。87 樘双开门加宽，一、二层东侧阶梯教室后门前的地面和踢脚降回楼面，混凝土颗粒变细，一层西侧阶梯教室按平面补建后门、台阶和前室（门 D168，共 17 个新对象，移除长条灯_04）。改动表、依据和命令见 [README](README.md)。构件库、glTF、LOD 仍为 V6.9。
+
+CS2 重新导入时要改用 V6.9.1 的模型和 `models/textures/V6_9_1/materials.json`，并接上清单里的法线图。
+
 ## 当前交付（V6.9）
 
 | 项目 | 已核对的状态 |

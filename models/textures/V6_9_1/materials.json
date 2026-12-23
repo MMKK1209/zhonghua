@@ -1,0 +1,1713 @@
+{
+ "uv_layer": "V64_Surface",
+ "metres_per_unit": 1.6,
+ "normal": "OpenGL (+Y)",
+ "orm": "R 环境光遮蔽（恒为 1），G 粗糙度，B 金属度，均乘以清单中的系数",
+ "materials": {
+  "ST_专项_低位疏散标志": {
+   "old": "",
+   "kind": "专项",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.38,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_strength": 1.6,
+   "base_map": "../V6_9/T_低位疏散标志.png",
+   "uv": "Label",
+   "scale": 1
+  },
+  "ST_专项_内凹阴缝": {
+   "old": "V6.1 | 内凹阴缝",
+   "kind": "专项",
+   "color": [
+    0.048,
+    0.039,
+    0.032
+   ],
+   "roughness": 0.66,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_南立面_嵌入筒灯": {
+   "old": "南立面 | 嵌入筒灯",
+   "kind": "专项",
+   "color": [
+    1.0,
+    0.85125,
+    0.69408
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "emission": [
+    1.0,
+    0.82,
+    0.62
+   ],
+   "emission_strength": 5.0
+  },
+  "ST_专项_南立面_窗后遮光层": {
+   "old": "南立面 | 窗后遮光层",
+   "kind": "专项",
+   "color": [
+    0.01347,
+    0.02776,
+    0.05112
+   ],
+   "roughness": 0.72,
+   "metallic": 0.04,
+   "ior": 1.5
+  },
+  "ST_专项_南立面_胶条": {
+   "old": "南立面 | 胶条",
+   "kind": "专项",
+   "color": [
+    0.00716,
+    0.01347,
+    0.02537
+   ],
+   "roughness": 0.45,
+   "metallic": 0.08,
+   "ior": 1.5
+  },
+  "ST_专项_吊灯扩散罩": {
+   "old": "V5 | 吊灯扩散罩",
+   "kind": "专项",
+   "color": [
+    0.98283,
+    0.9406,
+    0.86714
+   ],
+   "roughness": 0.74,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "emission": [
+    1.0,
+    0.84,
+    0.65
+   ],
+   "emission_strength": 3.2
+  },
+  "ST_专项_国旗红": {
+   "old": "",
+   "kind": "专项",
+   "color": [
+    0.72,
+    0.012,
+    0.008
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_国旗黄": {
+   "old": "",
+   "kind": "专项",
+   "color": [
+    0.95,
+    0.69,
+    0.01
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_密封条": {
+   "old": "V6.2 | 密封条",
+   "kind": "专项",
+   "color": [
+    0.012,
+    0.015,
+    0.016
+   ],
+   "roughness": 0.62,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_房间标识": {
+   "old": "",
+   "kind": "专项",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.38,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "base_map": "../V6_9/T_房间标识.png",
+   "uv": "Label",
+   "scale": 1
+  },
+  "ST_专项_抽气罩象牙白关节": {
+   "old": "V6.7 | 抽气罩象牙白关节",
+   "kind": "专项",
+   "color": [
+    0.8,
+    0.78,
+    0.7
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_指示灯": {
+   "old": "V6.2 | 指示灯",
+   "kind": "专项",
+   "color": [
+    0.63,
+    1.0,
+    0.76
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "emission": [
+    0.84,
+    0.97,
+    1.0
+   ],
+   "emission_strength": 4.0
+  },
+  "ST_专项_教室_屏显_可换图": {
+   "old": "教室 | 屏显 · 可换图",
+   "kind": "专项",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.2,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_strength": 0.62,
+   "base_map": "../V6_9/T_课堂屏显_远山.png",
+   "uv": "UVMap",
+   "scale": 1
+  },
+  "ST_专项_教室_指示灯": {
+   "old": "教室 | 指示灯",
+   "kind": "专项",
+   "color": [
+    0.03689,
+    0.46208,
+    0.521
+   ],
+   "roughness": 0.24,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emission_strength": 0.35
+  },
+  "ST_专项_教室_红色笔帽": {
+   "old": "教室 | 红色笔帽",
+   "kind": "专项",
+   "color": [
+    0.40198,
+    0.02122,
+    0.0185
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_教室_蓝色笔帽": {
+   "old": "教室 | 蓝色笔帽",
+   "kind": "专项",
+   "color": [
+    0.01229,
+    0.06301,
+    0.25818
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_教室_键帽丝印": {
+   "old": "教室 | 键帽丝印",
+   "kind": "专项",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.4,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "base_map": "../V6_9/T_键盘_键帽.png",
+   "uv": "UVMap",
+   "scale": 1
+  },
+  "ST_专项_教室_黑色毛毡与密封条": {
+   "old": "教室 | 黑色毛毡与密封条",
+   "kind": "专项",
+   "color": [
+    0.00518,
+    0.00651,
+    0.0075
+   ],
+   "roughness": 0.81,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_标语橙红": {
+   "old": "",
+   "kind": "专项",
+   "color": [
+    0.52,
+    0.085,
+    0.028
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_标语深红": {
+   "old": "",
+   "kind": "专项",
+   "color": [
+    0.21,
+    0.012,
+    0.02
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_灰色填缝": {
+   "old": "V6.1 | 灰色填缝",
+   "kind": "专项",
+   "color": [
+    0.12,
+    0.105,
+    0.09
+   ],
+   "roughness": 0.72,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_状态指示红": {
+   "old": "V6.3.1 | 状态指示红",
+   "kind": "专项",
+   "color": [
+    0.4,
+    0.01,
+    0.01
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "emission": [
+    1.0,
+    0.05,
+    0.03
+   ],
+   "emission_strength": 1.5
+  },
+  "ST_专项_疏散标志底板": {
+   "old": "V6.2 | 疏散标志底板",
+   "kind": "专项",
+   "color": [
+    0.008,
+    0.15,
+    0.058
+   ],
+   "roughness": 0.34,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_白色丝印": {
+   "old": "MAT_V68_白色丝印",
+   "kind": "专项",
+   "color": [
+    0.95,
+    0.95,
+    0.93
+   ],
+   "roughness": 0.46,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_白色阻燃塑料": {
+   "old": "V6.3.1 | 白色阻燃塑料",
+   "kind": "专项",
+   "color": [
+    0.86,
+    0.86,
+    0.83
+   ],
+   "roughness": 0.46,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_石墨橡胶": {
+   "old": "MAT_V68_石墨橡胶",
+   "kind": "专项",
+   "color": [
+    0.017,
+    0.021,
+    0.026
+   ],
+   "roughness": 0.59,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_米白织物水带": {
+   "old": "MAT_V68_米白织物水带",
+   "kind": "专项",
+   "color": [
+    0.73,
+    0.67,
+    0.51
+   ],
+   "roughness": 0.83,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_线灯扩散面": {
+   "old": "V6.3 | 线灯扩散面",
+   "kind": "专项",
+   "color": [
+    0.94,
+    0.94,
+    0.89
+   ],
+   "roughness": 0.37,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "emission": [
+    1.0,
+    0.95,
+    0.86
+   ],
+   "emission_strength": 5.0
+  },
+  "ST_专项_课桌椅_书斗_浅灰塑料": {
+   "old": "课桌椅 | 书斗 · 浅灰塑料",
+   "kind": "专项",
+   "color": [
+    0.41254,
+    0.39676,
+    0.36625
+   ],
+   "roughness": 0.52,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_课桌椅_桌面_浅灰白": {
+   "old": "课桌椅 | 桌面 · 浅灰白",
+   "kind": "专项",
+   "color": [
+    0.67244,
+    0.65141,
+    0.6105
+   ],
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_课桌椅_椅壳_灰塑料": {
+   "old": "课桌椅 | 椅壳 · 灰塑料",
+   "kind": "专项",
+   "color": [
+    0.27468,
+    0.26225,
+    0.24228
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_课桌椅_椅壳孔纹(LOD1)": {
+   "old": "课桌椅 | 椅壳孔纹(LOD1)",
+   "kind": "专项",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "base_map": "../V6_9/T_课桌椅_孔纹.png",
+   "uv": "UVMap",
+   "scale": 1
+  },
+  "ST_专项_课桌椅_脚垫_黑塑料": {
+   "old": "课桌椅 | 脚垫 · 黑塑料",
+   "kind": "专项",
+   "color": [
+    0.01298,
+    0.01298,
+    0.0137
+   ],
+   "roughness": 0.62,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_课桌椅_靠背支撑_浅灰": {
+   "old": "课桌椅 | 靠背支撑 · 浅灰",
+   "kind": "专项",
+   "color": [
+    0.49693,
+    0.48515,
+    0.46208
+   ],
+   "roughness": 0.48,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_防滑嵌条": {
+   "old": "V6 | 防滑嵌条",
+   "kind": "专项",
+   "color": [
+    0.13,
+    0.12,
+    0.1
+   ],
+   "roughness": 0.76,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_专项_顶面板缝": {
+   "old": "V5 | 顶面板缝",
+   "kind": "专项",
+   "color": [
+    0.57316,
+    0.56681,
+    0.53564
+   ],
+   "roughness": 0.74,
+   "metallic": 0.0,
+   "ior": 1.5
+  },
+  "ST_木饰面_座板灰褐长纹": {
+   "old": "MAT_V64_座板灰褐长纹",
+   "kind": "木饰面",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_木饰面_座板灰褐长纹_BC.png",
+   "orm_map": "../V6_9/T_木饰面_座板灰褐长纹_ORM.png",
+   "normal_map": "../V6_9/T_木饰面_座板灰褐长纹_N.png"
+  },
+  "ST_木饰面_扶手暖木色": {
+   "old": "MAT_V64_扶手暖木色",
+   "kind": "木饰面",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_木饰面_扶手暖木色_BC.png",
+   "orm_map": "../V6_9/T_木饰面_扶手暖木色_ORM.png",
+   "normal_map": "../V6_9/T_木饰面_扶手暖木色_N.png"
+  },
+  "ST_木饰面_教室_浅木围板": {
+   "old": "教室 | 浅木围板",
+   "kind": "木饰面",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_木饰面_教室_浅木围板_BC.png",
+   "orm_map": "../V6_9/T_木饰面_教室_浅木围板_ORM.png",
+   "normal_map": "../V6_9/T_木饰面_教室_浅木围板_N.png"
+  },
+  "ST_木饰面_格栅浅蜜色": {
+   "old": "MAT_V64_格栅浅蜜色",
+   "kind": "木饰面",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_木饰面_格栅浅蜜色_BC.png",
+   "orm_map": "../V6_9/T_木饰面_格栅浅蜜色_ORM.png",
+   "normal_map": "../V6_9/T_木饰面_格栅浅蜜色_N.png"
+  },
+  "ST_水磨石_中庭细粒地坪": {
+   "old": "MAT_V64_中庭细粒地坪",
+   "kind": "水磨石",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_水磨石_中庭细粒地坪_BC.png",
+   "orm_map": "../V6_9/T_水磨石_中庭细粒地坪_ORM.png",
+   "normal_map": "../V6_9/T_水磨石_中庭细粒地坪_N.png"
+  },
+  "ST_水磨石_烟灰水磨石": {
+   "old": "V6.1 | 烟灰水磨石",
+   "kind": "水磨石",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_水磨石_烟灰水磨石_BC.png",
+   "orm_map": "../V6_9/T_水磨石_烟灰水磨石_ORM.png",
+   "normal_map": "../V6_9/T_水磨石_中庭细粒地坪_N.png"
+  },
+  "ST_水磨石_米灰水磨石": {
+   "old": "V6.1 | 米灰水磨石",
+   "kind": "水磨石",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_水磨石_米灰水磨石_BC.png",
+   "orm_map": "../V6_9/T_水磨石_烟灰水磨石_ORM.png",
+   "normal_map": "../V6_9/T_水磨石_中庭细粒地坪_N.png"
+  },
+  "ST_涂料_南立面_折边与侧板": {
+   "old": "南立面 | 折边与侧板",
+   "kind": "涂料",
+   "color": [
+    0.2468,
+    0.09627,
+    0.1361
+   ],
+   "roughness": 0.395,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_南立面_暖白氟碳铝板": {
+   "old": "南立面 | 暖白氟碳铝板",
+   "kind": "涂料",
+   "color": [
+    0.89126,
+    0.89938,
+    0.87514
+   ],
+   "roughness": 0.425,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_南立面_藕红烤漆铝板": {
+   "old": "南立面 | 藕红烤漆铝板",
+   "kind": "涂料",
+   "color": [
+    0.27158,
+    0.11392,
+    0.14497
+   ],
+   "roughness": 0.375,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_墙体": {
+   "old": "V4 | 墙体 · 白模",
+   "kind": "涂料",
+   "color": [
+    0.92399,
+    0.90755,
+    0.85917
+   ],
+   "roughness": 0.675,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_学习中心_暗玫瑰铝板": {
+   "old": "学习中心 | 暗玫瑰铝板",
+   "kind": "涂料",
+   "color": [
+    0.2428,
+    0.09869,
+    0.13035
+   ],
+   "roughness": 0.495,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_学习中心_檐底": {
+   "old": "学习中心 | 檐底",
+   "kind": "涂料",
+   "color": [
+    0.59894,
+    0.39408,
+    0.231
+   ],
+   "roughness": 0.555,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_学习中心_窗框": {
+   "old": "学习中心 | 窗框",
+   "kind": "涂料",
+   "color": [
+    0.05637,
+    0.08241,
+    0.11926
+   ],
+   "roughness": 0.355,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_教室_屏框深灰": {
+   "old": "教室 | 屏框深灰",
+   "kind": "涂料",
+   "color": [
+    0.00802,
+    0.00972,
+    0.01229
+   ],
+   "roughness": 0.355,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_教室_暖白喷粉": {
+   "old": "教室 | 暖白喷粉",
+   "kind": "涂料",
+   "color": [
+    0.64448,
+    0.64448,
+    0.5972
+   ],
+   "roughness": 0.425,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_教室_石墨灰": {
+   "old": "教室 | 石墨灰",
+   "kind": "涂料",
+   "color": [
+    0.02122,
+    0.02416,
+    0.02732
+   ],
+   "roughness": 0.475,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_教室_象牙白烤漆板": {
+   "old": "教室 | 象牙白烤漆板",
+   "kind": "涂料",
+   "color": [
+    0.86316,
+    0.8388,
+    0.7011
+   ],
+   "roughness": 0.355,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_柱": {
+   "old": "V4 | 柱 · 白模",
+   "kind": "涂料",
+   "color": [
+    0.65237,
+    0.65922,
+    0.61869
+   ],
+   "roughness": 0.675,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_棕灰门套": {
+   "old": "V6.2 | 棕灰门套",
+   "kind": "涂料",
+   "color": [
+    0.085,
+    0.057,
+    0.042
+   ],
+   "roughness": 0.415,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_浅灰分缝面板": {
+   "old": "V6.2.1 | 浅灰分缝面板",
+   "kind": "涂料",
+   "color": [
+    0.59,
+    0.6,
+    0.62
+   ],
+   "roughness": 0.395,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_消防红烤漆": {
+   "old": "MAT_V68_消防红烤漆",
+   "kind": "涂料",
+   "color": [
+    0.61,
+    0.016,
+    0.012
+   ],
+   "roughness": 0.355,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_深灰铝型材": {
+   "old": "V6.2 | 深灰铝型材",
+   "kind": "涂料",
+   "color": [
+    0.065,
+    0.076,
+    0.085
+   ],
+   "roughness": 0.365,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_深褐哑光平板": {
+   "old": "V6.2.1 | 深褐哑光平板",
+   "kind": "涂料",
+   "color": [
+    0.087,
+    0.06,
+    0.048
+   ],
+   "roughness": 0.505,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_灰褐哑光平板": {
+   "old": "V6.2.1 | 灰褐哑光平板",
+   "kind": "涂料",
+   "color": [
+    0.121,
+    0.098,
+    0.083
+   ],
+   "roughness": 0.475,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_瓷白粉末涂层": {
+   "old": "MAT_V68_瓷白粉末涂层",
+   "kind": "涂料",
+   "color": [
+    0.79,
+    0.805,
+    0.8
+   ],
+   "roughness": 0.415,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_白色分缝饰面": {
+   "old": "MAT_V64_白色分缝饰面",
+   "kind": "涂料",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.385,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "base_map": "../V6_9/T_涂料_白色分缝饰面_BC.png",
+   "base_scale": 1,
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_白色喷涂铝": {
+   "old": "V6.3.1 | 白色喷涂铝",
+   "kind": "涂料",
+   "color": [
+    0.83,
+    0.83,
+    0.8
+   ],
+   "roughness": 0.415,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_白色平整饰面": {
+   "old": "MAT_V64_白色平整饰面",
+   "kind": "涂料",
+   "color": [
+    0.787,
+    0.793,
+    0.79
+   ],
+   "roughness": 0.445,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_石膏_暖白": {
+   "old": "MAT_STREAM_石膏 | 暖白",
+   "kind": "涂料",
+   "color": [
+    0.93228,
+    0.91575,
+    0.86714
+   ],
+   "roughness": 0.675,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_石膏_背衬": {
+   "old": "MAT_STREAM_石膏 | 背衬",
+   "kind": "涂料",
+   "color": [
+    0.66612,
+    0.65922,
+    0.61869
+   ],
+   "roughness": 0.675,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_矿物涂料_暖白": {
+   "old": "V6.1 | 矿物涂料 · 暖白",
+   "kind": "涂料",
+   "color": [
+    0.83,
+    0.8,
+    0.74
+   ],
+   "roughness": 0.675,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_藏蓝": {
+   "old": "V6.3 | 藏蓝",
+   "kind": "涂料",
+   "color": [
+    0.04,
+    0.102,
+    0.18
+   ],
+   "roughness": 0.475,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_课桌椅_钢架_灰白喷塑": {
+   "old": "课桌椅 | 钢架 · 灰白喷塑",
+   "kind": "涂料",
+   "color": [
+    0.35153,
+    0.36131,
+    0.33716
+   ],
+   "roughness": 0.415,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_门凹口青蓝涂料": {
+   "old": "V6.7 | 门凹口青蓝涂料",
+   "kind": "涂料",
+   "color": [
+    0.01,
+    0.112,
+    0.175
+   ],
+   "roughness": 0.675,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_涂料_门凹口黄色涂料": {
+   "old": "V6.7 | 门凹口黄色涂料",
+   "kind": "涂料",
+   "color": [
+    0.72,
+    0.44,
+    0.075
+   ],
+   "roughness": 0.675,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 4.0,
+   "orm_map": "../V6_9/T_paint_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_混凝土_主楼板": {
+   "old": "V4 | 主楼板 · 白模",
+   "kind": "混凝土",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.925,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 2.0,
+   "orm_map": "T_concrete_ORM.png",
+   "base_map": "T_concrete_BC.png",
+   "normal_map": "T_concrete_N.png"
+  },
+  "ST_混凝土_桥梯": {
+   "old": "V4 | 桥梯 · 白模",
+   "kind": "混凝土",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.925,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 2.0,
+   "orm_map": "T_concrete_ORM.png",
+   "base_map": "T_concrete_BC.png",
+   "normal_map": "T_concrete_N.png"
+  },
+  "ST_玻璃_南立面_夹层栏板": {
+   "old": "南立面 | 夹层栏板",
+   "kind": "玻璃",
+   "color": [
+    0.966,
+    0.987,
+    0.991
+   ],
+   "roughness": 0.045,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_南立面_斜挑厅_低反射玻璃": {
+   "old": "南立面 | 斜挑厅 · 低反射玻璃",
+   "kind": "玻璃",
+   "color": [
+    0.966,
+    0.987,
+    0.991
+   ],
+   "roughness": 0.045,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_喷淋玻璃泡": {
+   "old": "V6.3.1 | 喷淋玻璃泡",
+   "kind": "玻璃",
+   "color": [
+    0.62,
+    0.03,
+    0.02
+   ],
+   "roughness": 0.045,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_天窗透光面": {
+   "old": "V5 | 天窗透光面",
+   "kind": "玻璃",
+   "color": [
+    0.966,
+    0.987,
+    0.991
+   ],
+   "roughness": 0.045,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_学习中心_玻璃": {
+   "old": "学习中心 | 玻璃",
+   "kind": "玻璃",
+   "color": [
+    0.966,
+    0.987,
+    0.991
+   ],
+   "roughness": 0.045,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_学习中心_雾面栏板": {
+   "old": "学习中心 | 雾面栏板",
+   "kind": "玻璃",
+   "color": [
+    0.966,
+    0.987,
+    0.991
+   ],
+   "roughness": 0.32,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_抽气罩透明罩": {
+   "old": "V6.7 | 抽气罩透明罩",
+   "kind": "玻璃",
+   "color": [
+    0.966,
+    0.987,
+    0.991
+   ],
+   "roughness": 0.095,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_教室_斜面保护玻璃": {
+   "old": "教室 | 斜面保护玻璃",
+   "kind": "玻璃",
+   "color": [
+    0.966,
+    0.987,
+    0.991
+   ],
+   "roughness": 0.045,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_透明玻璃": {
+   "old": "V6.2 | 透明玻璃",
+   "kind": "玻璃",
+   "color": [
+    0.966,
+    0.987,
+    0.991
+   ],
+   "roughness": 0.045,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_通透栏板": {
+   "old": "MAT_V64_通透栏板",
+   "kind": "玻璃",
+   "color": [
+    0.966,
+    0.987,
+    0.991
+   ],
+   "roughness": 0.045,
+   "metallic": 0.0,
+   "ior": 1.52,
+   "blend": "glass",
+   "alpha": 0.18
+  },
+  "ST_玻璃_青灰玻璃端面": {
+   "old": "MAT_V64_青灰玻璃端面",
+   "kind": "玻璃",
+   "color": [
+    0.147,
+    0.245,
+    0.224
+   ],
+   "roughness": 0.18,
+   "metallic": 0.0,
+   "ior": 1.52
+  },
+  "ST_石材_南立面_浅灰花岗岩": {
+   "old": "南立面 | 浅灰花岗岩",
+   "kind": "石材",
+   "color": [
+    0.5114,
+    0.5114,
+    0.49951
+   ],
+   "roughness": 0.75,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 2.0,
+   "orm_map": "../V6_9/T_stone_ORM.png",
+   "normal_map": "../V6_9/T_stone_N.png"
+  },
+  "ST_石材_南立面_青灰面砖": {
+   "old": "南立面 | 青灰面砖",
+   "kind": "石材",
+   "color": [
+    0.06772,
+    0.0869,
+    0.11658
+   ],
+   "roughness": 0.76,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "procedural": {
+    "Color1": [
+     0.04399999976158142,
+     0.05400000140070915,
+     0.06700000166893005
+    ],
+    "Color2": [
+     0.09099999815225601,
+     0.10599999874830246,
+     0.11699999868869781
+    ],
+    "Mortar": [
+     0.14499999582767487,
+     0.15000000596046448,
+     0.1599999964237213
+    ],
+    "Mortar Size": 0.0035000001080334187,
+    "Brick Width": 0.24500000476837158,
+    "Row Height": 0.06700000166893005
+   },
+   "note": "砖缝按物体坐标生成，单位米，引擎中用同参数的砖墙材质"
+  },
+  "ST_石材_南立面_青灰面砖_侧墙": {
+   "old": "南立面 | 青灰面砖 · 侧墙",
+   "kind": "石材",
+   "color": [
+    0.06772,
+    0.0869,
+    0.11658
+   ],
+   "roughness": 0.76,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "procedural": {
+    "Color1": [
+     0.04399999976158142,
+     0.05400000140070915,
+     0.06700000166893005
+    ],
+    "Color2": [
+     0.09099999815225601,
+     0.10599999874830246,
+     0.11699999868869781
+    ],
+    "Mortar": [
+     0.14499999582767487,
+     0.15000000596046448,
+     0.1599999964237213
+    ],
+    "Mortar Size": 0.0035000001080334187,
+    "Brick Width": 0.24500000476837158,
+    "Row Height": 0.06700000166893005
+   },
+   "note": "砖缝按物体坐标生成，单位米，引擎中用同参数的砖墙材质"
+  },
+  "ST_石材_学习中心_灰砖": {
+   "old": "学习中心 | 灰砖",
+   "kind": "石材",
+   "color": [
+    0.11658,
+    0.14198,
+    0.18014
+   ],
+   "roughness": 0.78,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 2.0,
+   "orm_map": "../V6_9/T_stone_ORM.png",
+   "normal_map": "../V6_9/T_stone_N.png"
+  },
+  "ST_石材_浅灰细粒踏面": {
+   "old": "MAT_V64_浅灰细粒踏面",
+   "kind": "石材",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_石材_浅灰细粒踏面_BC.png",
+   "orm_map": "../V6_9/T_石材_浅灰细粒踏面_ORM.png",
+   "normal_map": "../V6_9/T_石材_浅灰细粒踏面_N.png"
+  },
+  "ST_石材_深灰石材分带": {
+   "old": "V6.1 | 深灰石材分带",
+   "kind": "石材",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_石材_深灰石材分带_BC.png",
+   "orm_map": "../V6_9/T_石材_深灰石材分带_ORM.png",
+   "normal_map": "../V6_9/T_水磨石_中庭细粒地坪_N.png"
+  },
+  "ST_石材_灰砖_深灰": {
+   "old": "MAT_STREAM_灰砖 | 深灰",
+   "kind": "石材",
+   "color": [
+    0.29765,
+    0.34403,
+    0.37362
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 2.0,
+   "orm_map": "../V6_9/T_stone_ORM.png",
+   "normal_map": "../V6_9/T_stone_N.png"
+  },
+  "ST_石材_灰色横贴墙砖": {
+   "old": "V6.7 | 灰色横贴墙砖",
+   "kind": "石材",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.33333,
+   "base_map": "../V6_9/T_石材_灰色横贴墙砖_BC.png",
+   "orm_map": "../V6_9/T_石材_灰色横贴墙砖_ORM.png",
+   "normal_map": "../V6_9/T_石材_灰色横贴墙砖_N.png"
+  },
+  "ST_石材_炭灰石材踢脚": {
+   "old": "V6.1 | 炭灰石材踢脚",
+   "kind": "石材",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_石材_炭灰石材踢脚_BC.png",
+   "orm_map": "../V6_9/T_石材_深灰石材分带_ORM.png",
+   "normal_map": "../V6_9/T_水磨石_中庭细粒地坪_N.png"
+  },
+  "ST_石材_细粒石材": {
+   "old": "V6 | 细粒石材",
+   "kind": "石材",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 1,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 1.0,
+   "base_map": "../V6_9/T_石材_细粒石材_BC.png",
+   "orm_map": "../V6_9/T_石材_细粒石材_ORM.png",
+   "normal_map": "../V6_9/T_石材_浅灰细粒踏面_N.png"
+  },
+  "ST_石材_铺地": {
+   "old": "MAT_STREAM_石材 | 铺地",
+   "kind": "石材",
+   "color": [
+    0.72267,
+    0.69408,
+    0.61869
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 2.0,
+   "orm_map": "../V6_9/T_stone_ORM.png",
+   "normal_map": "../V6_9/T_stone_N.png"
+  },
+  "ST_金属_亚光不锈钢": {
+   "old": "V6.2 | 亚光不锈钢",
+   "kind": "金属",
+   "color": [
+    0.64,
+    0.67,
+    0.68
+   ],
+   "roughness": 0.318,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_亚光铝板": {
+   "old": "V6.1 | 亚光铝板",
+   "kind": "金属",
+   "color": [
+    0.25,
+    0.235,
+    0.21
+   ],
+   "roughness": 0.428,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_南立面_拉丝不锈钢": {
+   "old": "南立面 | 拉丝不锈钢",
+   "kind": "金属",
+   "color": [
+    0.49951,
+    0.57316,
+    0.63878
+   ],
+   "roughness": 0.438,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_brushed_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_南立面_金属暗缝": {
+   "old": "南立面 | 金属暗缝",
+   "kind": "金属",
+   "color": [
+    0.03561,
+    0.02201,
+    0.03423
+   ],
+   "roughness": 0.498,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_厅门拉丝板": {
+   "old": "V6.2 | 厅门拉丝板",
+   "kind": "金属",
+   "color": [
+    0.4,
+    0.42,
+    0.43
+   ],
+   "roughness": 0.438,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_brushed_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_折板": {
+   "old": "MAT_STREAM_金属 | 折板",
+   "kind": "金属",
+   "color": [
+    0.76674,
+    0.79692,
+    0.80456
+   ],
+   "roughness": 0.498,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_教室_拉丝铝": {
+   "old": "教室 | 拉丝铝",
+   "kind": "金属",
+   "color": [
+    0.47353,
+    0.48515,
+    0.46778
+   ],
+   "roughness": 0.438,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_brushed_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_教室_香槟氧化铝": {
+   "old": "教室 | 香槟氧化铝",
+   "kind": "金属",
+   "color": [
+    0.43415,
+    0.33716,
+    0.20508
+   ],
+   "roughness": 0.388,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_浅古铜拉丝收边": {
+   "old": "V6.1 | 浅古铜拉丝收边",
+   "kind": "金属",
+   "color": [
+    0.56,
+    0.36,
+    0.18
+   ],
+   "roughness": 0.438,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_brushed_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_课桌椅_挂钩_深灰钢丝": {
+   "old": "课桌椅 | 挂钩 · 深灰钢丝",
+   "kind": "金属",
+   "color": [
+    0.04817,
+    0.05127,
+    0.05781
+   ],
+   "roughness": 0.388,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_课桌椅_螺钉": {
+   "old": "课桌椅 | 螺钉",
+   "kind": "金属",
+   "color": [
+    0.30499,
+    0.30499,
+    0.30499
+   ],
+   "roughness": 0.348,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_银灰压线": {
+   "old": "V6.2 | 银灰压线",
+   "kind": "金属",
+   "color": [
+    0.31,
+    0.34,
+    0.35
+   ],
+   "roughness": 0.358,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_银灰栏杆五金": {
+   "old": "MAT_V64_银灰栏杆五金",
+   "kind": "金属",
+   "color": [
+    0.59,
+    0.605,
+    0.62
+   ],
+   "roughness": 0.328,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  },
+  "ST_金属_阀体黄铜": {
+   "old": "MAT_V68_阀体黄铜",
+   "kind": "金属",
+   "color": [
+    0.6,
+    0.3,
+    0.075
+   ],
+   "roughness": 0.368,
+   "metallic": 1.0,
+   "ior": 1.5,
+   "uv": "V64_Surface",
+   "scale": 8.0,
+   "orm_map": "../V6_9/T_metal_ORM.png",
+   "note": "起伏小于 8 位法线贴图的一级，未输出"
+  }
+ }
+}

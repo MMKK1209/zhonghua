@@ -2,7 +2,44 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已完成。V6.9 补齐四层饰面交界，按实景加教室陈设、门牌和疏散标志，统一全楼命名，并提供构件库、贴图集、LOD 和交换文件。缺资料的 27 项见[待核清单](previews/V6_9/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已完成。V6.9 补齐四层饰面交界，按实景加教室陈设、门牌和疏散标志，统一全楼命名，并提供构件库、贴图集、LOD 和交换文件。V6.9.1 加宽偏窄的双开门，修正阶梯教室后门地面和混凝土纹理，补建一层西侧阶梯教室后门。缺资料的 27 项见[待核清单](previews/V6_9/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+
+## STREAM V6.9.1 · 双开门、后门台阶与混凝土
+
+[单体](models/blender/STREAM_V6_9_1.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_9_1.blend) · **[五组滑动对照](previews/V6_9_1/compare.html)** · [逐门清单](previews/V6_9_1/changes_STREAM.json) · [门与台阶复测](previews/V6_9_1/audit_doors_STREAM.json) · [验收记录](previews/V6_9_1/regression.txt)
+
+| 阶梯教室后门 · V6.9 | 阶梯教室后门 · V6.9.1 |
+| --- | --- |
+| ![台阶前横着一道窄坎](previews/V6_9_1/Rear_before.png) | ![地面与踢脚降回楼面](previews/V6_9_1/Rear_after.png) |
+
+| 一层西侧阶梯教室外 · V6.9 | 一层西侧阶梯教室外 · V6.9.1 |
+| --- | --- |
+| ![走廊侧为整面实墙](previews/V6_9_1/West_before.png) | ![前室、四级台阶和双开门](previews/V6_9_1/West_after.png) |
+
+| 位置 | V6.9 | V6.9.1 |
+| --- | --- | --- |
+| 87 樘双开门 | 门洞 0.96–1.10 m，门套净宽 0.83–0.97 m | 85 樘门洞 1.20 m、净宽 1.07 m。二层 D35、D44 两侧墙短，为 1.16 m 和 1.14 m |
+| 一、二层东侧阶梯教室后门 | 墙线下 22 cm 宽的地面误取平台标高，成了 0.48 m 高的坎 | 降回楼面，两侧踢脚同步。最大一级 0.12 m |
+| 一层西侧阶梯教室后门 | 平面有门、台阶和前室，模型为实墙，教室只有一个门 | 按平面补建。双开门 D168 净宽 1.05 m，四级台阶各 0.12 m，净高 2.30 m |
+| 混凝土（楼板、疏散楼梯） | 颗粒 52 mm，近看成片深斑 | 颗粒 14 mm，明暗差减小，平均明度不变 |
+
+- **门宽依据。** 旧门洞按平面图墙线内缘之间的整像素量取（每像素 74 mm），偏小约一个线宽。按墙端线心重量，1.10 m 一类的中位数为 1.18 m，归到名义 1.20 m。未见门窗表。
+- **只占用空墙。** 结构柱、横墙、高窗和贴墙陈设都不动，一侧没有余地就向另一侧加宽，门中心最多偏移约 85 mm。门扇、闭门器和联动一起调整。
+- **引擎贴图。** [models/textures/V6_9_1](models/textures/V6_9_1/materials.json) 只存新的混凝土贴图，其余指向 `../V6_9`。
+- **没有改的。** 单开门、构件库、glTF 和 LOD 仍为 V6.9。
+- **西侧后门。** [west_rear_v6_9_1.py](scripts/west_rear_v6_9_1.py) 按一层平面定位，墙厚、饰面和门型照东侧阶梯教室。原在该处的一盏长条灯落进前室，已移除。踏步尺寸、饰面和门型没有照片。
+
+### V6.9.1 构建与验收
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/stream_v6_9_1.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { foreach ($p in 'compare','doors') { & $blender @flags scripts/audit_v6_9_1.py -- $k $p } }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','pair') { & $blender @flags scripts/check_v6_9_1.py -- $k }
+& $blender @flags scripts/textures_v6_9_1.py
+& $blender @flags scripts/preview_v6_9_1.py -- gpu
+```
 
 ## STREAM V6.9 · 四层交界收尾、实景陈设与通用资产
 
