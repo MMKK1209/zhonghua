@@ -1,0 +1,222 @@
+[
+ {
+  "lane": "control",
+  "label": "OPEN",
+  "expect": true,
+  "passed": false,
+  "end": [
+   -320.0,
+   -896.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "curb16",
+  "label": "STEP 16",
+  "expect": true,
+  "passed": false,
+  "end": [
+   -139.238678,
+   -768.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "curb18",
+  "label": "STEP 18",
+  "expect": true,
+  "passed": true,
+  "end": [
+   257.858856,
+   -640.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "curb19",
+  "label": "STEP 19",
+  "expect": false,
+  "passed": false,
+  "end": [
+   -16.03125,
+   -512.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "stair6",
+  "label": "STAIR 6/12",
+  "expect": true,
+  "passed": true,
+  "end": [
+   232.915741,
+   -384.0,
+   96.03125
+  ]
+ },
+ {
+  "lane": "stair8",
+  "label": "STAIR 8/12",
+  "expect": true,
+  "passed": true,
+  "end": [
+   267.458344,
+   -256.0,
+   60.593231
+  ]
+ },
+ {
+  "lane": "stair12",
+  "label": "STAIR 12/12",
+  "expect": true,
+  "passed": true,
+  "end": [
+   280.018036,
+   -128.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "gap34",
+  "label": "GAP 34",
+  "expect": true,
+  "passed": true,
+  "end": [
+   246.893036,
+   0.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "gap30",
+  "label": "GAP 30",
+  "expect": false,
+  "passed": false,
+  "end": [
+   -16.03125,
+   128.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "head73",
+  "label": "HEAD 73",
+  "expect": true,
+  "passed": true,
+  "end": [
+   236.443115,
+   256.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "head70",
+  "label": "HEAD 70",
+  "expect": false,
+  "passed": false,
+  "end": [
+   -16.03125,
+   384.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "rail42",
+  "label": "RAIL 42",
+  "expect": false,
+  "passed": false,
+  "end": [
+   -16.03125,
+   512.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "cover64",
+  "label": "COVER 64",
+  "expect": false,
+  "passed": false,
+  "end": [
+   -16.03125,
+   640.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "desk",
+  "label": "DESK",
+  "expect": false,
+  "passed": false,
+  "end": [
+   -23.911438,
+   768.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "door",
+  "label": "DOOR 56x100",
+  "expect": false,
+  "passed": false,
+  "end": [
+   -18.070068,
+   895.931519,
+   0.03125
+  ]
+ },
+ {
+  "lane": "rail42_jump",
+  "label": "RAIL 42 + 跳",
+  "expect": true,
+  "passed": false,
+  "end": [
+   -16.03125,
+   512.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "cover64_cjump",
+  "label": "COVER 64 + 蹲跳",
+  "expect": true,
+  "passed": false,
+  "end": [
+   -16.03125,
+   640.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "cover64_jump",
+  "label": "COVER 64 + 跳",
+  "expect": false,
+  "passed": false,
+  "end": [
+   -16.03125,
+   640.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "head70_duck",
+  "label": "HEAD 70 + 蹲",
+  "expect": true,
+  "passed": false,
+  "end": [
+   -16.021667,
+   384.0,
+   0.03125
+  ]
+ },
+ {
+  "lane": "door_use",
+  "label": "DOOR 按 E 后通过",
+  "expect": true,
+  "passed": true,
+  "end": [
+   381.265839,
+   896.0,
+   0.03125
+  ]
+ }
+]

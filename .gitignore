@@ -1,3 +1,6 @@
 *.blend[0-9]*
 /previews/*/draft_*.png
 __pycache__/
+/cs2/content/
+/cs2/logs/
+/cs2/previews/*.png
