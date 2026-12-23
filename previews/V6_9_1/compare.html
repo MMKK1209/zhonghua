@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · V6.9.1 · 门洞、台阶与混凝土</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:12%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM V6.9.1 · 门洞、台阶与混凝土</h1><small>V6.9　/　Cycles　1440 × 900　160 采样</small></header>
+<nav aria-label="选择机位"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="12" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看</div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<hr>
+<footer><div>同一组保持相机、日光、曝光和临时补光一致，临时灯不写入模型。</div>
+<div><a href="changes_STREAM.json">逐门清单</a>　<a href="audit_doors_STREAM.json">门与台阶复测</a>　<a href="audit_compare_STREAM.json">版本差异</a>　<a href="regression.txt">回归记录</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const views=[
+ ["Door","双开门","门洞加宽到 1.20 m","二层 N1 教室前门 D32，门洞由 1.03 m 加宽。旧门洞按平面图整像素量取，偏小一个线宽。按墙端线心重量约 1.18 m，归到名义 1.20 m。","0.83–0.97 → 1.01–1.07 m","87 樘双开门的门套净宽","未见门窗表。D35、D44 两侧墙短，只能到 1.16 m 和 1.14 m。"],
+ ["Rear","阶梯教室后门","台阶前的窄坎取消","二层东侧阶梯教室，一层同位置相同。墙线下 22 cm 宽的地面原来取了后面平台的标高，成了一道坎，两侧踢脚也跟着抬高。","0.48 → 0.12 m","进门路线上最大一级高差","台阶级数和宽度未改。"],
+ ["West","西侧后门 · 走廊","补建前室、台阶和双开门","一层西侧阶梯教室。一层平面在教室东南角画有双开门、前室和四级台阶，旧模型为整面实墙。","1.05 m","新门 D168 净宽，四级台阶各 0.12 m","墙厚、饰面和门型照东侧阶梯教室，没有照片。"],
+ ["WestRoom","西侧后门 · 室内","后排通向走廊","同一樘门从后排看。前室占去教室一角，格栅吊顶和墙裙收到新墙。","1 → 2","这间教室的门数","落进前室的一盏长条灯已移除。"],
+ ["Stair","疏散楼梯","混凝土颗粒变细","旧纹理颗粒 52 mm，近看是一片片深斑。改为 14 mm，明暗差减小，平均明度不变。","52 → 14 mm","纹理颗粒","楼梯材质仍为推定，没有疏散楼梯间照片。"]
+];
+for(const [key,label,title,note,measure,unit,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   el("#label1").textContent="V6.9";
+   el("#label2").textContent="V6.9.1";
+   el("#old").src=el("#left").href=key+"_before.png";
+   el("#fresh").src=el("#right").href=key+"_after.png";
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent="同机位对照　/　"+label;
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=unit;
+   el("#limit").textContent=limit;
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>
