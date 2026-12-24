@@ -2,7 +2,7 @@
 
 请接手中华中学雨花校区 STREAM 学习中心的 Blender 模型。第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已在 V6.9 完成。**下一步方向须先向用户确认，不要自行开工。** 用中文汇报。
 
-**全校模型是 0.1.1**，有从零建的地面、台阶、挡墙和各楼预留位置，放入 STREAM V6.9.3，V5 至 V6.9.2 的旧全校模型已删，见 [README](README.md) 和 [待核清单](previews/Campus_0_1_1/pending.csv)。没有改动 STREAM 时不更新单体。
+**全校模型是 0.2.0**，有从零建的地面和各楼预留位置，放入 STREAM V6.9.3 和行政楼 0.1.0（含 31.05 平台、报告厅外壳），并建了 STREAM 前广场和食堂前走道。V5 至 V6.9.2 的旧全校模型已删，见 [README](README.md) 和 [待核清单](previews/Campus_0_2_0/pending.csv)。**行政楼单体是 [Admin_0_1_0.blend](models/blender/Admin_0_1_0.blend)**，对象前缀 `XZ_`，待核项见 [清单](previews/Admin_0_1_0/pending.csv)。没有改动 STREAM 时不更新单体。
 
 **STREAM 单体最新是 V6.9.3**，在 V6.9.2 上按图把南平台降到 34.60，重做西侧大楼梯和南入口楼梯，补花槽、栏杆和柱子，见 [README](README.md) 和 [回归记录](previews/V6_9_3/regression.txt)。平台东端按用户决定没有护栏。下文的 V6.9 说明仍适用，打开单体时用 `V6_9_3`。开工前先读 [AGENTS.md](AGENTS.md)。CS2 方向已由用户改定为直接导入 STREAM 整楼，在 `cs2` 分支进行。
 
@@ -21,7 +21,7 @@ Get-Content -Encoding UTF8 previews/V6_9/regression.txt
 
 ## 可选方向
 
-1. **南广场。** 用户提出的扩图方向，具体计划尚未批准：STREAM 南门到食堂门前，地面标高已在全校 0.1.0 建好，还缺铺装、栏杆和小品，在 `main` 按 STREAM 精度建模，再导入 CS2。
+1. **接着平台和广场往外做。** 行政楼 0.2.0 做一层隔墙和装修，一层有平面，二至四层缺图。或者建食堂体育馆，食堂前走道南侧现在敞开，等它来接。导入 CS2 前要给新材质烘焙贴图，并封住平台北端和走道两边。
 2. **STREAM 其余出入。** 中庭木格栅与天窗横梁、卫生间隔间、北面二至四层窗墙，依据见待核清单。藕红色铝板的颜色由用户决定保持现状，不要改。
 3. **CS2。** 直接导入整楼，在 `cs2` 分支进行，原“虚构布局灰盒”已作废。CS2 与 Workshop Tools 在 `C:/Steam/steamapps/common/Counter-Strike Global Offensive`，插件目录为 `after_the_bell`。通用构件从 `models/export/V6_9` 取，先用一件已知尺寸的核对单位和轴向。
 4. **校园其他楼栋。** 由用户选一栋试作。

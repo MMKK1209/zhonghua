@@ -8,7 +8,22 @@
 
 接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件，核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
 
-## 最新增量（STREAM V6.9.3 与全校 0.1.1）
+## 最新增量（行政楼 0.1.0 与全校 0.2.0）
+
+[行政楼单体](models/blender/Admin_0_1_0.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_0.blend) · [前后对照](previews/Campus_0_2_0/compare.html) · [行政楼图册](previews/Admin_0_1_0/compare.html) · 待核清单 [行政楼](previews/Admin_0_1_0/pending.csv)、[全校](previews/Campus_0_2_0/pending.csv) · [验收记录](previews/Campus_0_2_0/regression.txt)。说明和命令见 [README](README.md)。
+
+- **用户决定（2026-12-24）。** 行政楼出独立单体，从 0.1.0 起编号，平台、报告厅外壳和南端楼梯放在单体里，广场和食堂前走道放在全校文件里。照片与总平面矛盾时以照片为准。水池做成草坪。红色雕塑暂不做。行政楼北面二至四层按柱距开普通窗。西大门和天桥不做。
+- **改动。** 新建行政楼 32 个对象，全校新建广场和食堂前走道，改正广场南缘和行政楼处的地面。STREAM 没有改，仍为 V6.9.3。旧的「STREAM西梯下平台」由单体里的平台代替。
+- **依据。** 行政楼一层平面、食堂体育馆二层平面、全校剖面、九张实景（文件名对照见 README），草坪见小红书 2025、2026 年照片，大屏幕见 2023 年航拍视频和现代快报 2025 年报道。
+- **推定。** 北面二至四层的窗（可信度低）、各层标高、南面后墙和窗、大屏幕尺寸、报告厅外墙、梁高、小品数量和石板尺寸。广场小品位置误差约 1 m。
+- **与计划不同。** 平台两侧的“栏杆门”后面是约 4 m 落差，按关闭的固定栏杆做，没有做成打开。
+- **检查结果。** 六项都通过：标高和空洞、各楼梯逐级走查、临空边栏杆、与单体一致、STREAM 不变、场地差异只在计划范围内、可见重合面 0 处。地面构建有 6 处等高点没有收敛，没有查到由此产生的缝。
+- **没做、没测。** 没有导入 CS2，没有引擎测试，没有结构验算。室内隔墙和装修、报告厅室内、树和绿篱未建。新材质没有引擎贴图。
+- **待核项。** 新增 A01–A16（行政楼）和 G16–G24（全校）。G15 已解决。
+- **敞开的边。** 平台北端 16.0 m、食堂前走道南侧 61.5 m 和东端 6.2 m 没有护栏，等教学楼、食堂和天桥建好再接。
+- **下一步。** 由用户选：行政楼 0.2.0（一层隔墙和装修），或食堂体育馆（食堂前走道的南侧等它来接）。导入 CS2 前先烘焙新材质，并封住敞开的边。
+
+## 上一增量（STREAM V6.9.3 与全校 0.1.1）
 
 [单体](models/blender/STREAM_V6_9_3.blend) · [对照](previews/V6_9_3/compare.html) · [待核清单](previews/V6_9_3/pending.csv) · [回归记录](previews/V6_9_3/regression.txt)。[全校](models/blender/Zhonghua_Yuhua_0_1_1.blend) · [对照](previews/Campus_0_1_1/compare.html) · [待核清单](previews/Campus_0_1_1/pending.csv) · [验收记录](previews/Campus_0_1_1/regression.txt)。改动表和命令见 [README](README.md)。
 
@@ -21,7 +36,7 @@
 - **待核项。** 新增 P36–P43。全校 G12、G13 已解决，新增 G15（31.05 平台四边敞开）。
 - **下一步。** 由用户选：南广场铺装和栏杆，或先建某一栋。CS2 重新导入时改用 V6.9.3，并注意平台东端没有护栏。
 
-## 上一增量（全校 0.1.0）
+## 更早增量（全校 0.1.0）
 
 [全校](models/blender/Zhonghua_Yuhua_0_1_0.blend) · [对照](previews/Campus_0_1_0/compare.html) · [标高表](previews/Campus_0_1_0/marks.csv) · [待核清单](previews/Campus_0_1_0/pending.csv) · [验收记录](previews/Campus_0_1_0/regression.txt)。说明和命令见 [README](README.md)。
 
