@@ -37,8 +37,8 @@ print('walk', info['nb_read_frames'], 'frames', info['duration'], 's')
 for page in (OUT/'compare.html',):
     for path in re.findall(r'href="([^"#:]+)"', page.read_text(encoding='utf8')):
         assert (OUT/path).exists(), path
-text = (ROOT/'README.md').read_text(encoding='utf8')
+text = (ROOT/'PREVIOUS_VERSIONS.md').read_text(encoding='utf8')
 section = text[text.index('## STREAM V6.9 '):text.index('## STREAM V6.8.9 ')]
 for path in re.findall(r'\]\(([^)#:]+)\)', section):
     assert (ROOT/path).exists(), path
-print('PASS', 2*len(keys), 'PNGs, walkthrough, viewer and README links')
+print('PASS', 2*len(keys), 'PNGs, walkthrough, viewer and PREVIOUS_VERSIONS.md links')

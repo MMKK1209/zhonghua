@@ -6,7 +6,7 @@
 
 目标是让 STREAM 学习中心在第一人称视角下可连续浏览、可近距离检查。V6.3 至 V6.6 完成一层中庭、大阶梯、二层回廊和教室样板。V6.7 至 V6.8.1 扩展至四层并统一主要材质。V6.8.2 至 V6.8.4 复核重合构件、饰面、教室实景、各层门头和采光。V6.8.5 修复三层中庭东侧转角的断柱和地坪。V6.8.6 复核北廊五处板边柱，修整栏杆与外角封边。V6.8.7 盘点一至四层楼梯、门洞和柱头柱脚，按平面互换四个梯间的梯段先后，平台接墙并在平台上方开洞。V6.8.8 建图书馆空间。V6.8.9 完成双跑梯细部。V6.9 全楼扫描交界并补饰面，按实景加陈设与标识，统一命名，交付构件库、贴图集、LOD 和交换文件。Blender 源模型以米制保存。
 
-接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件，核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
+接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件（README 只写现行版本，以前版本的说明在 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)），核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
 
 ## 最新增量（行政楼 0.1.0 与全校 0.2.0）
 
@@ -25,7 +25,7 @@
 
 ## 上一增量（STREAM V6.9.3 与全校 0.1.1）
 
-[单体](models/blender/STREAM_V6_9_3.blend) · [对照](previews/V6_9_3/compare.html) · [待核清单](previews/V6_9_3/pending.csv) · [回归记录](previews/V6_9_3/regression.txt)。[全校](models/blender/Zhonghua_Yuhua_0_1_1.blend) · [对照](previews/Campus_0_1_1/compare.html) · [待核清单](previews/Campus_0_1_1/pending.csv) · [验收记录](previews/Campus_0_1_1/regression.txt)。改动表和命令见 [README](README.md)。
+[单体](models/blender/STREAM_V6_9_3.blend) · [对照](previews/V6_9_3/compare.html) · [待核清单](previews/V6_9_3/pending.csv) · [回归记录](previews/V6_9_3/regression.txt)。[全校](models/blender/Zhonghua_Yuhua_0_1_1.blend) · [对照](previews/Campus_0_1_1/compare.html) · [待核清单](previews/Campus_0_1_1/pending.csv) · [验收记录](previews/Campus_0_1_1/regression.txt)。单体的改动表和命令见 [README](README.md)，全校 0.1.1 的见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
 - **用户决定（2026-12-24）。** 西侧大楼梯整座重做，平台边补花槽和栏杆，南入口楼梯按图收窄，柱子补齐。平台东端保持原样，不加临时护栏。
 - **改动。** 单体从 V6.9.2 增量构建，改动对象带「V6.9.3 复核」属性：改 12 个，新增 9 个，没有移除。全校只换 STREAM，地面与 0.1.0 相同。
@@ -38,7 +38,7 @@
 
 ## 更早增量（全校 0.1.0）
 
-[全校](models/blender/Zhonghua_Yuhua_0_1_0.blend) · [对照](previews/Campus_0_1_0/compare.html) · [标高表](previews/Campus_0_1_0/marks.csv) · [待核清单](previews/Campus_0_1_0/pending.csv) · [验收记录](previews/Campus_0_1_0/regression.txt)。说明和命令见 [README](README.md)。
+[全校](models/blender/Zhonghua_Yuhua_0_1_0.blend) · [对照](previews/Campus_0_1_0/compare.html) · [标高表](previews/Campus_0_1_0/marks.csv) · [待核清单](previews/Campus_0_1_0/pending.csv) · [验收记录](previews/Campus_0_1_0/regression.txt)。说明和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
 - **用户决定（2026-12-24）。** 地面从零建；删除占位楼和旧全校模型；全校独立编号，从 0.1.0 起；没有改动 STREAM 时不更新单体。全校文件只放地面、地面上的台阶、各楼预留位置和最新 STREAM。
 - **改动。** 新建 331 个地面分区，拼成一张连续网格，标高不同处自动生成挡墙和踢面。27 段台阶，14 处预留位置。STREAM 取自单体 V6.9.2，没有改。
@@ -52,7 +52,7 @@
 
 ## 更早增量（V6.9.2）
 
-[单体](models/blender/STREAM_V6_9_2.blend) · 全校（已删，见 git 历史） · [对照](previews/V6_9_2/compare.html) · [待核清单](previews/V6_9_2/pending.csv) · [回归记录](previews/V6_9_2/regression.txt)。从 V6.9.1 增量构建，命名不变，改动对象带「V6.9.2 复核」属性。改动表、依据和命令见 [README](README.md)。
+[单体](models/blender/STREAM_V6_9_2.blend) · 全校（已删，见 git 历史） · [对照](previews/V6_9_2/compare.html) · [待核清单](previews/V6_9_2/pending.csv) · [回归记录](previews/V6_9_2/regression.txt)。从 V6.9.1 增量构建，命名不变，改动对象带「V6.9.2 复核」属性。改动表、依据和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
 - **改动。** 南面三、四层露台，屋檐，灰砖，遮阳竖片，侧墙拼色，西山墙檐下白板与百叶带，南门厅前段平顶。构建分两个文件：露台在 `terrace_v6_9_2.py`，其余在 `stream_v6_9_2.py`。
 - **依据。** [有方项目页](https://www.archiposition.com/items/20230106084609)的侯博文实景照片、南立面图、三四层平面。照片与平面矛盾时（南面竖片），用户 2026-12-24 决定以照片为准。
@@ -66,7 +66,7 @@ CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.
 
 ## 更早增量（V6.9.1）
 
-[单体](models/blender/STREAM_V6_9_1.blend) · 全校（已删，见 git 历史） · [对照](previews/V6_9_1/compare.html) · [回归记录](previews/V6_9_1/regression.txt)。从 V6.9 增量构建，命名不变，改动对象带「V6.9.1 复核」属性。87 樘双开门加宽，一、二层东侧阶梯教室后门前的地面和踢脚降回楼面，混凝土颗粒变细，一层西侧阶梯教室按平面补建后门、台阶和前室（门 D168，共 17 个新对象，移除长条灯_04）。改动表、依据和命令见 [README](README.md)。构件库、glTF、LOD 仍为 V6.9。
+[单体](models/blender/STREAM_V6_9_1.blend) · 全校（已删，见 git 历史） · [对照](previews/V6_9_1/compare.html) · [回归记录](previews/V6_9_1/regression.txt)。从 V6.9 增量构建，命名不变，改动对象带「V6.9.1 复核」属性。87 樘双开门加宽，一、二层东侧阶梯教室后门前的地面和踢脚降回楼面，混凝土颗粒变细，一层西侧阶梯教室按平面补建后门、台阶和前室（门 D168，共 17 个新对象，移除长条灯_04）。改动表、依据和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。构件库、glTF、LOD 仍为 V6.9。
 
 ## 当前交付（V6.9）
 
@@ -83,7 +83,7 @@ CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.
 
 ### V6.9 四层收尾与通用资产
 
-[漫游](previews/V6_9/Walk.mp4) · [滑动对照](previews/V6_9/compare.html) · [待核清单](previews/V6_9/pending.csv) · [陈设检查](previews/V6_9/audit_STREAM.json) · [未放置清单](previews/V6_9/fittings.json) · [版本差异](previews/V6_9/diff.json) · [回归记录](previews/V6_9/regression.txt)。改动、依据和命令见 [README](README.md#v69-构建与验收)。
+[漫游](previews/V6_9/Walk.mp4) · [滑动对照](previews/V6_9/compare.html) · [待核清单](previews/V6_9/pending.csv) · [陈设检查](previews/V6_9/audit_STREAM.json) · [未放置清单](previews/V6_9/fittings.json) · [版本差异](previews/V6_9/diff.json) · [回归记录](previews/V6_9/regression.txt)。改动、依据和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md#v69-构建与验收)。
 
 **构建分两个文件。** `stream_v6_9.py` 只管几何：饰面、陈设、标识，每件用射线确认贴墙后才放。`tidy_v6_9.py` 调用它，再清槽、改名、保存。先跑单体，全校版复用单体算出的 `patches.json` 和 `names.csv` 并逐项核对。
 
@@ -97,7 +97,7 @@ CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.
 
 ### V6.8.9 双跑梯细部
 
-[滑动对照](previews/V6_8_9/compare.html) · [楼梯检查](previews/V6_8_9/audit_STREAM.json) · [门缝与柱头](previews/V6_8_9/audit_extras.json) · [版本差异](previews/V6_8_9/diff.json) · [回归记录](previews/V6_8_9/regression.txt)。改动、依据和命令见 [README](README.md#v689-构建与验收)。
+[滑动对照](previews/V6_8_9/compare.html) · [楼梯检查](previews/V6_8_9/audit_STREAM.json) · [门缝与柱头](previews/V6_8_9/audit_extras.json) · [版本差异](previews/V6_8_9/diff.json) · [回归记录](previews/V6_8_9/regression.txt)。改动、依据和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md#v689-构建与验收)。
 
 新对象共 9 个，与各层双跑梯在同一集合：三层各有「梯段斜底面」「栏杆与扶手」，首层另有三段「楼梯间隔墙」。踏步仍是逐级独立的封闭体，旧盘点脚本可继续识别。楼梯对象带倒角修改器，底面若直接用踏步拼会逐级出现细线，因此另覆整板。梯间洞口的踢脚只剩 3 mm 贴面时，已改为白色墙面并盖住楼板边。
 
@@ -105,13 +105,13 @@ CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.
 
 ### V6.8.8 二层图书馆
 
-[空间检查](previews/V6_8_8/audit_STREAM.json) · [版本差异](previews/V6_8_8/diff.json) · [回归记录](previews/V6_8_8/regression.txt)。位置依据、推定项和命令见 [README](README.md#v688-构建与验收)。
+[空间检查](previews/V6_8_8/audit_STREAM.json) · [版本差异](previews/V6_8_8/diff.json) · [回归记录](previews/V6_8_8/regression.txt)。位置依据、推定项和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md#v688-构建与验收)。
 
 新对象在集合 `V6.8.8 | 2F 图书馆`，两块平顶在 `V6.7 | 2F 吊顶与灯具`。改动对象均带「V6.8.8 复核」属性。D35、D36 改为图书馆南门和内室门，全楼门套仍为 241 组。旧「辅助房间 11、17」的饰面和图书馆范围内的灯具已在新版中移除。
 
 ### V6.8.7 全楼楼梯、门洞与结构交界
 
-[五组滑动对照](previews/V6_8_7/compare.html) · [梯段](previews/V6_8_7/stairs_6_8_7.csv) · [门洞](previews/V6_8_7/doors_6_8_7.csv) · [柱段](previews/V6_8_7/columns_6_8_7.csv) · [盘点数据](previews/V6_8_7/audit.json) · [版本差异](previews/V6_8_7/diff.json) · [回归记录](previews/V6_8_7/regression.txt)。详见 [README](README.md#v687-构建与验收)。
+[五组滑动对照](previews/V6_8_7/compare.html) · [梯段](previews/V6_8_7/stairs_6_8_7.csv) · [门洞](previews/V6_8_7/doors_6_8_7.csv) · [柱段](previews/V6_8_7/columns_6_8_7.csv) · [盘点数据](previews/V6_8_7/audit.json) · [版本差异](previews/V6_8_7/diff.json) · [回归记录](previews/V6_8_7/regression.txt)。详见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md#v687-构建与验收)。
 
 盘点覆盖 12 组双跑梯（每组两跑加中间平台）、241 个门套、209 段柱、中庭大阶梯梯下、东山墙 D167、两座斜桥、两处室外梯和四樘电梯厅门。每组楼梯检查梯段先后、踏步高和前后接缝、平台外缘与侧边空隙、平台横穿遮挡、梯段与平台净高、上下楼面衔接。门洞检查门洞内固定遮挡、门套外缘 60 mm 内的透光缝和门两侧地面。柱段检查柱头柱脚是否接触或埋入楼板，顶层另分吊顶内、采光井边和室内可见。射线起点落在实体内时按「埋入」记录，避免共面面漏检。
 
@@ -119,7 +119,7 @@ CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.
 
 ### V6.8.6 北廊五处板边柱
 
-[七组滑动对照](previews/V6_8_6/compare.html) · [覆盖图](previews/V6_8_6/coverage.svg) · [明细](previews/V6_8_6/edges.csv) · [回归记录](previews/V6_8_6/regression.txt)。详见 [README](README.md#v686-构建与验收)。
+[七组滑动对照](previews/V6_8_6/compare.html) · [覆盖图](previews/V6_8_6/coverage.svg) · [明细](previews/V6_8_6/edges.csv) · [回归记录](previews/V6_8_6/regression.txt)。详见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md#v686-构建与验收)。
 
 五个柱位保留。沿用九点主板检查时仍应看到五处 6/9。新增检查按 10 mm 间距将主板、斜桥与非承重饰面分开记录。二层转角缺口已补齐，三层斜桥和四层三柱的栏板、扶手已接到柱面。37 个接头测点和上一版东侧转角检查通过。端板是推定外观，取得竣工结构详图后再核对连接。顶层屋面实际接头仍待详图。
 
@@ -127,7 +127,7 @@ CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.
 
 ### V6.8.5 三层东侧回廊转角
 
-[三组同机位对照](previews/V6_8_5/compare.html) · [柱网记录](previews/V6_8_5/columns.csv) · [专项检查](previews/V6_8_5/audit.json) · [回归记录](previews/V6_8_5/regression.txt)。见 [README](README.md#v685-构建与验收)。
+[三组同机位对照](previews/V6_8_5/compare.html) · [柱网记录](previews/V6_8_5/columns.csv) · [专项检查](previews/V6_8_5/audit.json) · [回归记录](previews/V6_8_5/regression.txt)。见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md#v685-构建与验收)。
 
 旧柱穿过玻璃栏板并止于挑空区。三层平面没有对应的柱标记。按平面清除旧柱芯和独立的踢脚、阴缝与涂层，地坪延至栏座，保留一二层柱与转角栏杆。若从早期版本重建，须在生成走廊饰面之前排除这段柱子，或再次执行增量修复。检查时同时复查饰面，单独检测柱芯会漏掉空壳。
 
@@ -135,13 +135,13 @@ CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.
 
 ### V6.8.4 四层采光井
 
-[九组对照](previews/V6_8_4/compare.html) · [两版统计](previews/V6_8_4/audit.json) · [西侧抽样](previews/V6_8_4/west.csv) · [回归记录](previews/V6_8_4/regression.txt)。构建与验收见 [README](README.md#v684-构建与验收)。`scripts/preview_v6_8_4.py` 的 trial 函数只在内存里替换西侧封板上段。正式文件保留原结构、材质和照明。
+[九组对照](previews/V6_8_4/compare.html) · [两版统计](previews/V6_8_4/audit.json) · [西侧抽样](previews/V6_8_4/west.csv) · [回归记录](previews/V6_8_4/regression.txt)。构建与验收见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md#v684-构建与验收)。`scripts/preview_v6_8_4.py` 的 trial 函数只在内存里替换西侧封板上段。正式文件保留原结构、材质和照明。
 
 南向北对景的左侧对应西侧。按实景与剖透视试开高 380 mm 的 16 格侧窗，低角度太阳下北侧截面 7,600 点中有 277 点经侧窗直通，遮住顶窗仍可见斜光。高角度太阳下有 1,923 点经顶窗直通。两版结果一致。实景的窗台、分格、防水收口和拍摄时刻仍未知。试验参数不可当作施工尺寸。
 
 ### V6.8.3 复核结论
 
-[八组滑动对照](previews/V6_8_3/compare.html) · [房间表](previews/V6_8_3/rooms.csv) · [门套表](previews/V6_8_3/heads.csv) · [复查点](previews/V6_8_3/coverage.csv) · [回归记录](previews/V6_8_3/regression.txt)。本轮从 [构建脚本](scripts/stream_v6_8_3.py) 入手。附带的测量方法、照片出处和重建命令见 README。
+[八组滑动对照](previews/V6_8_3/compare.html) · [房间表](previews/V6_8_3/rooms.csv) · [门套表](previews/V6_8_3/heads.csv) · [复查点](previews/V6_8_3/coverage.csv) · [回归记录](previews/V6_8_3/regression.txt)。本轮从 [构建脚本](scripts/stream_v6_8_3.py) 入手。附带的测量方法、照片出处和重建命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
 - D03 门洞中有约 307 mm 宽的旧饰面。移除后，门全开时通过的射线从 90/114 增至 114/114。二层清除重复涂层、修整门头端部、让上亮横框止于中柱。按框顶以上 20–1000 mm 的饰面范围统计，27 组门套内的 32 条重叠记录降至 0。13 组门套的投影疑点已用实际几何复查。D107 位于垂直转角墙内。
 - 设计文章明确到楼层，校区照片能确认墙砖、格栅和实验室抽气罩。案例区分普通教室风管机与实验室嵌顶机。模型保留 105 块嵌顶面板，未确认实际分室配置。53 间墙面对象记录了用途和对应资料的限制。
@@ -153,11 +153,11 @@ CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.
 
 原 11 对同向重合面已清零。[3,595 对反向面](previews/V6_8_2/contacts.csv) 均位于不同封闭连通分量之间。保留以免形成开边。二层 D22 东侧竖缝已在 V6.3.2 补齐。V6.8.2 将相邻门头原来多出的约 45 mm 涂层收至接边，六个高度和接边两侧共 732 次探测通过。此处涉及不同网格，后续查其他门头也要单独测量，不能仅靠相同顶点集合筛查。
 
-2026-12-21 使用 Blender 5.3.1 回读。保留旧版门扇、门头、电梯、漫游和立面检查。详见 [README](README.md)。保存时操作系统缩略图缓存写入受限，两份 .blend 和内嵌图像均已回读。未运行引擎。
+2026-12-21 使用 Blender 5.3.1 回读。保留旧版门扇、门头、电梯、漫游和立面检查。详见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。保存时操作系统缩略图缓存写入受限，两份 .blend 和内嵌图像均已回读。未运行引擎。
 
 ### V6.8.1 历史基线
 
-先看 [五组自然光对照、重建命令与统计](README.md#自然光对照) 和 [逐项盘点](previews/V6_8_1/audit.json)。从 `scripts/stream_v6_8_1.py` 和 `scripts/surfaces_v6_8_1.py` 入手。保留 V6.8 原件、原始 UV、专用图案、层级、驱动和其他楼栋材质。识别重复网格时同时比较 UV、面序与材质槽。独立构件库中使用新版索引，旧版索引留档。
+先看 [五组自然光对照、重建命令与统计](PREVIOUS_VERSIONS.md#自然光对照) 和 [逐项盘点](previews/V6_8_1/audit.json)。从 `scripts/stream_v6_8_1.py` 和 `scripts/surfaces_v6_8_1.py` 入手。保留 V6.8 原件、原始 UV、专用图案、层级、驱动和其他楼栋材质。识别重复网格时同时比较 UV、面序与材质槽。独立构件库中使用新版索引，旧版索引留档。
 
 逐网格检查只覆盖 STREAM 建筑与构件库，不含摄影台和其他楼栋。单体 1,345,400 条面边、构件库 122,030 条面边均通过米制 UV 检查，允许误差取 0.025 mm 与边长 0.4% 中较大者。非平面四边形按实际三角划分展开。未发现零面积面、松边、相邻双面边绕序冲突、整体负体积网格、完全重复的网格数据或同形同位重复放置。消火栓两组单面丝印共 4,408 条边界边。
 
@@ -178,7 +178,7 @@ CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.
 5. **首层东山墙 D167。** 24 个外侧采样点均命中灰砖或窗框。窄窗和窗台与门洞范围重叠，需东侧近照或门窗详图再调整外壳。一层平面门扇向外开，模型向内开；改开向后可去掉东梯平台在门宽内抬高的底面。
 6. **电梯。** 井道位置依据内嵌平面，厅门、轿厢与按钮沿用一层示意，只做外观。
 7. **二层各翼材料、开向、五金和灯位。** 属推定。外梯实景有遮挡。
-8. **实景缺口。** 仍缺 STREAM 楼内教室、卫生间、辅助房间和三层门凹口颜色的照片。已用照片的网址与判断写在 README 的 V6.7 一节和对象属性「依据」中。
+8. **实景缺口。** 仍缺 STREAM 楼内教室、卫生间、辅助房间和三层门凹口颜色的照片。已用照片的网址与判断写在 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md) 的 V6.7 一节和对象属性「依据」中。
 9. **楼梯细部。** V6.8.9 已建栏杆、扶手、护栏和首层隔墙，侧缝归零。扶手与立杆样式、梯段厚度为推定，缺疏散楼梯间照片。地下层梯段、西梯和北梯室外门、平台下双开门未建。西梯首层平台外侧窗台低于平台约 0.44 m。
 10. **顶层柱头。** 4 段柱顶伸出采光井下口，缺屋面构造。(19.68, 20.70) m 一段在管井内，已确认不可见。V6.8.7 所列 11 处门套透光缝为测法误报，已排除。
 11. **图书馆。** 缺室内照片。平顶高度、材质、窗台与门头高度、内室用途均为推定。梯形翼屋面的 12 条采光带与航拍所见空调外机不符，屋面未改。

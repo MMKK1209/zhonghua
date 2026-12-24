@@ -1,0 +1,1072 @@
+# 中华中学雨花校区 · 以前版本的说明
+
+本文件存放已被取代的版本说明，从新到旧排列。现行版本见 [README](README.md)。
+
+- **原文保留。** 各节从 README 原样移来，文中的“本版”“本轮”“待核”都指当时的状态。旧验收记录里写的“命令见 README”，对应的命令也在这里。
+- **照片和图纸来源仍然有效。** 建模前核对依据时，各节列出的网址和资料都要查。
+- **不要直接运行旧构建命令。** 它们会覆盖旧模型和旧报告。
+- **全校 0.1.1 的命令**用到 `$blender` 和 `$flags`，取值与下面全校 0.1.0 一节相同。
+- **新增内容放最上面。** README 写入新版本时，被取代的说明移到目录之后的第一节，并在目录顶部加一行。
+
+## 目录
+
+- [全校 0.1.1 · 换入 STREAM V6.9.3](#全校-011--换入-stream-v693)
+- [全校 0.1.0 · 从零建地面](#全校-010--从零建地面)
+- [STREAM V6.9.2 · 外立面校正与南门厅平顶](#stream-v692--外立面校正与南门厅平顶)
+- [STREAM V6.9.1 · 双开门、后门台阶与混凝土](#stream-v691--双开门后门台阶与混凝土)
+- [STREAM V6.9 · 四层交界收尾、实景陈设与通用资产](#stream-v69--四层交界收尾实景陈设与通用资产)
+- [STREAM V6.8.9 · 双跑梯斜底面、栏杆扶手与首层隔墙](#stream-v689--双跑梯斜底面栏杆扶手与首层隔墙)
+- [STREAM V6.8.8 · 二层图书馆内部空间](#stream-v688--二层图书馆内部空间)
+- [STREAM V6.8.7 · 全楼楼梯、门洞与结构交界](#stream-v687--全楼楼梯门洞与结构交界)
+- [STREAM V6.8.6 · 北廊五处板边柱](#stream-v686--北廊五处板边柱)
+- [STREAM V6.8.5 · 三层中庭东侧回廊断柱修复](#stream-v685--三层中庭东侧回廊断柱修复)
+- [STREAM V6.8.4 · 四层采光井与西侧高窗](#stream-v684--四层采光井与西侧高窗)
+- [STREAM V6.8.3 · 教室实景、采光与门头复核](#stream-v683--教室实景采光与门头复核)
+- [STREAM V6.8.2 · 饰面交界与重合构件复核](#stream-v682--饰面交界与重合构件复核)
+- [STREAM V6.8.1 · 全楼材质与资产优化](#stream-v681--全楼材质与资产优化)
+- [STREAM V6.8 · 可复用构件与通用室内消火栓箱](#stream-v68--可复用构件与通用室内消火栓箱)
+- [STREAM V6.7 · 全楼教室内景、墙面与吊顶](#stream-v67--全楼教室内景墙面与吊顶)
+- [STREAM V6.6 · 二层回廊、门窗与内侧电梯](#stream-v66--二层回廊门窗与内侧电梯)
+- [STREAM V6.5 · 二层北侧空教室与首层西北转角](#stream-v65--二层北侧空教室与首层西北转角)
+- [STREAM V6.4 · 中庭材质样板与构件库](#stream-v64--中庭材质样板与构件库)
+- [STREAM V6.3.2 · 首层中庭与二层排座教室](#stream-v632--首层中庭与二层排座教室)
+- [STREAM V6.3.1 · 样板区顶部与可见设备](#stream-v631--样板区顶部与可见设备)
+- [STREAM V6.3 · 二层回廊与北侧教室样板](#stream-v63--二层回廊与北侧教室样板)
+- [STREAM V6.2.1 · 南侧外梯平台门与门顶修正](#stream-v621--南侧外梯平台门与门顶修正)
+- [STREAM V6.2 · 首层可开合门与北入口窗墙](#stream-v62--首层可开合门与北入口窗墙)
+- [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
+- [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
+- [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 全校 0.1.1 · 换入 STREAM V6.9.3
+
+[全校模型](models/blender/Zhonghua_Yuhua_0_1_1.blend) · [三组对照](previews/Campus_0_1_1/compare.html) · [待核清单](previews/Campus_0_1_1/pending.csv) · [验收记录](previews/Campus_0_1_1/regression.txt)
+
+地面、台阶、挡墙和预留位置与 0.1.0 完全相同，只把 STREAM 换成 V6.9.3。西侧大楼梯现在从 31.05 平台走到 34.60，G12、G13 已解决。31.05 平台四边仍敞开，记为 G15。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_1_1.blend'
+& $blender @flags -P scripts/campus_0_1_1.py
+foreach ($k in 'join','ground','stream') { & $blender @flags $model -P scripts/audit_campus_0_1_1.py -- $k }
+```
+
+## 全校 0.1.0 · 从零建地面
+
+[全校模型](models/blender/Zhonghua_Yuhua_0_1_0.blend) · **[十组新旧对照](previews/Campus_0_1_0/compare.html)** · [标高对照表](previews/Campus_0_1_0/marks.csv) · [待核清单](previews/Campus_0_1_0/pending.csv) · [验收记录](previews/Campus_0_1_0/regression.txt)
+
+| 旧全校 V6.9.2 | 全校 0.1.0 |
+| --- | --- |
+| ![旧全校模型，占位楼和两三级台地](previews/Campus_0_1_0/before_Aerial.jpg) | ![新地面，橙色为各楼预留位置](previews/Campus_0_1_0/after_Aerial.jpg) |
+
+文件里只有四样：地面、地面上的台阶和挡墙、各楼预留位置、STREAM V6.9.2。旧占位楼、天桥、树和场地小品都不带入，V5 至 V6.9.2 的 25 个旧全校模型已从仓库删除，可从 git 历史取回。
+
+| 集合 | 内容 |
+| --- | --- |
+| `场地_地面` | 校园内的道路、广场、院子、运动场、坡地，以及育德路。Z=0 对应绝对标高 25.60 m |
+| `场地_台阶` | 27 段台阶及平台，单步不超过 0.157 m |
+| `场地_挡墙` | 相邻地面标高不同处的立面 |
+| `场地_各楼预留位置` | 14 处，顶面在图纸的首层 ±0.00，属性里写有总高和层数 |
+| `场地_标高点` | 总平面上的 46 个标高，空物体，供核对 |
+
+- **依据。** 总平面的绝对标高和轮廓，全校剖面，STREAM、教学楼、行政楼、国际部、礼堂的一层平面，食堂体育馆二层平面，STREAM 南立面。每个对象都写了「依据」「可信度」「未核实」。
+- **配准。** 各楼在总平面上转角一致，为 15.55°。比例 0.4525 m/px，由教学楼 80.0 m、足球场 105 m 和 STREAM 校准，图纸本身约有 0.5 m 的读数误差。
+- **推定。** 标高点之间的坡度、车库坡道、宿舍挡墙的中间各级、国际部内院看台、红线外 3 m 边带、钟塔位置。
+- **没有改 STREAM。** 南平台图纸为 34.60、模型为 34.75；西侧大楼梯应从 31.05 起步，模型做到了 29.62。两处已在 V6.9.3 改正。
+- **没做。** 铺装分缝、栏杆、植被、地库内部、天桥、CS2 导入。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1')
+$model = 'models/blender/Zhonghua_Yuhua_0_1_0.blend'
+& $blender @flags -P scripts/campus_0_1_0.py
+foreach ($k in 'ground','stream') { & $blender @flags $model -P scripts/audit_campus_0_1_0.py -- $k }
+& $blender @flags $model -P scripts/preview_campus_0_1_0.py -- after
+```
+
+## STREAM V6.9.2 · 外立面校正与南门厅平顶
+
+[单体](models/blender/STREAM_V6_9_2.blend) · 全校（已删，见 git 历史） · **[十组滑动对照](previews/V6_9_2/compare.html)** · [待核清单](previews/V6_9_2/pending.csv) · [露台检查](previews/V6_9_2/audit_terrace_STREAM.json) · [验收记录](previews/V6_9_2/regression.txt)
+
+| 南面 · V6.9.1 | 南面 · V6.9.2 |
+| --- | --- |
+| ![三层红框为封闭玻璃厅](previews/V6_9_2/Front_before.png) | ![三层红框为开敞露台，竖片三细一粗](previews/V6_9_2/Front_after.png) |
+
+| 西南角 · V6.9.1 | 西南角 · V6.9.2 |
+| --- | --- |
+| ![山墙为纯色](previews/V6_9_2/Corner_before.png) | ![山墙有砖缝，檐下有白板](previews/V6_9_2/Corner_after.png) |
+
+| 位置 | V6.9.1 | V6.9.2 | 依据 |
+| --- | --- | --- | --- |
+| 三层红框 | 封闭玻璃厅，后墙为实墙 | 开敞露台，穿孔铝板栏板高 1.2 m，后墙为窗墙，两樘双开门位置不变 | [南立面图](https://s.lingganlb.com/96/3d0dd899831774cf23ae0a8af5408d.jpg)、三层平面、[实景](https://www.archiposition.com/items/20230106084609) |
+| 四层露台 | 只有玻璃，没有门 | 补 D457A、D457B 两樘双开门、深灰板带和 1.2 m 栏板 | 南立面图、四层平面、实景 |
+| 三层 S1 教室东南角 | 伸进红框内 | 沿红框斜墙切去 | 三层平面 |
+| 屋檐 | 两道 0.12 m 细边夹金属板，总高 0.85 m | 两道 0.15 m 挑边夹凹进白板，总高 1.10 m，板缝约 1.2 m | 南立面图、实景 |
+| 东、西山墙和北面底层 | 纯色 | 245 × 67 mm 砖格，南面西端墙由白改砖 | 南立面图、实景 |
+| 南面竖片 | 等距细片 | 每三片细片夹一根粗方柱，最西一跨为 2、3、4、1 | 实景。三层平面排法不同，用户决定以照片为准 |
+| 挑出体块侧墙 | 单一浅色，宽 0.24 m | 灰白、米灰竖板拼色，宽 0.4 m | 实景、三层平面 |
+| 西山墙檐下 | 平顶百叶带 | 白板和随屋面起伏的百叶带，带白框 | 实景 |
+| 一层南门厅前段 | 露出二层平台铺地的底面 | 走廊同款白色平顶，48 m² | 推定，没有照片 |
+
+- **推定。** 单砖尺寸、栏板孔径（12 mm）、露台铺地、筒灯位置、东侧两跨竖片的片数、东北两面檐口断面、南门厅平顶。逐项写在对象的「未核实」和[待核清单](previews/V6_9_2/pending.csv) P28–P35。
+- **没有改的。** 一层 D112、D113 门洞约 1.00 m，与一层平面量得的 1.03 m 相符，不加宽。阶梯教室和 N1、N2 天花里的黑色短条是格栅上方的龙骨，[教室实景](http://lzimg.vojs.cn/images/20228301661855601806_160.jpg)即为黑色，不改。
+- **已知出入，留待下一批。** 北面二至四层的窗墙和斜向竖片、中庭木格栅和天窗横梁。藕红色铝板比照片更红更深，用户决定保持现状。
+- **引擎贴图。** [models/textures/V6_9_2](models/textures/V6_9_2/materials.json) 只存灰砖和穿孔板，其余指向 `../V6_9` 和 `../V6_9_1`。灰砖的横、竖重复尺寸不同，用 `scale` 和 `scale_v`。穿孔板的孔在 alpha 通道。
+- **不变的。** 构件库、glTF 和 LOD 仍为 V6.9。
+
+### V6.9.2 构建与验收
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/stream_v6_9_2.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/audit_v6_9_2.py -- $k compare }
+foreach ($p in 'faces','terrace') { & $blender @flags scripts/audit_v6_9_2.py -- STREAM $p }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','pair') { & $blender @flags scripts/check_v6_9_2.py -- $k }
+& $blender @flags scripts/textures_v6_9_2.py
+& $blender @flags scripts/preview_v6_9_2.py -- gpu
+python scripts/pending_v6_9_2.py
+```
+
+## STREAM V6.9.1 · 双开门、后门台阶与混凝土
+
+[单体](models/blender/STREAM_V6_9_1.blend) · 全校（已删，见 git 历史） · **[五组滑动对照](previews/V6_9_1/compare.html)** · [逐门清单](previews/V6_9_1/changes_STREAM.json) · [门与台阶复测](previews/V6_9_1/audit_doors_STREAM.json) · [验收记录](previews/V6_9_1/regression.txt)
+
+| 阶梯教室后门 · V6.9 | 阶梯教室后门 · V6.9.1 |
+| --- | --- |
+| ![台阶前横着一道窄坎](previews/V6_9_1/Rear_before.png) | ![地面与踢脚降回楼面](previews/V6_9_1/Rear_after.png) |
+
+| 一层西侧阶梯教室外 · V6.9 | 一层西侧阶梯教室外 · V6.9.1 |
+| --- | --- |
+| ![走廊侧为整面实墙](previews/V6_9_1/West_before.png) | ![前室、四级台阶和双开门](previews/V6_9_1/West_after.png) |
+
+| 位置 | V6.9 | V6.9.1 |
+| --- | --- | --- |
+| 87 樘双开门 | 门洞 0.96–1.10 m，门套净宽 0.83–0.97 m | 85 樘门洞 1.20 m、净宽 1.07 m。二层 D35、D44 两侧墙短，为 1.16 m 和 1.14 m |
+| 一、二层东侧阶梯教室后门 | 墙线下 22 cm 宽的地面误取平台标高，成了 0.48 m 高的坎 | 降回楼面，两侧踢脚同步。最大一级 0.12 m |
+| 一层西侧阶梯教室后门 | 平面有门、台阶和前室，模型为实墙，教室只有一个门 | 按平面补建。双开门 D168 净宽 1.05 m，四级台阶各 0.12 m，净高 2.30 m |
+| 混凝土（楼板、疏散楼梯） | 颗粒 52 mm，近看成片深斑 | 颗粒 14 mm，明暗差减小，平均明度不变 |
+
+- **门宽依据。** 旧门洞按平面图墙线内缘之间的整像素量取（每像素 74 mm），偏小约一个线宽。按墙端线心重量，1.10 m 一类的中位数为 1.18 m，归到名义 1.20 m。未见门窗表。
+- **只占用空墙。** 结构柱、横墙、高窗和贴墙陈设都不动，一侧没有余地就向另一侧加宽，门中心最多偏移约 85 mm。门扇、闭门器和联动一起调整。
+- **引擎贴图。** [models/textures/V6_9_1](models/textures/V6_9_1/materials.json) 只存新的混凝土贴图，其余指向 `../V6_9`。
+- **没有改的。** 单开门、构件库、glTF 和 LOD 仍为 V6.9。
+- **西侧后门。** [west_rear_v6_9_1.py](scripts/west_rear_v6_9_1.py) 按一层平面定位，墙厚、饰面和门型照东侧阶梯教室。原在该处的一盏长条灯落进前室，已移除。踏步尺寸、饰面和门型没有照片。
+
+### V6.9.1 构建与验收
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/stream_v6_9_1.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { foreach ($p in 'compare','doors') { & $blender @flags scripts/audit_v6_9_1.py -- $k $p } }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','pair') { & $blender @flags scripts/check_v6_9_1.py -- $k }
+& $blender @flags scripts/textures_v6_9_1.py
+& $blender @flags scripts/preview_v6_9_1.py -- gpu
+```
+
+## STREAM V6.9 · 四层交界收尾、实景陈设与通用资产
+
+[单体](models/blender/STREAM_V6_9.blend) · 全校（已删，见 git 历史） · [构件库](models/blender/STREAM_Modules_V6_9.blend) · **[四层连续漫游](previews/V6_9/Walk.mp4)** · **[八组滑动对照](previews/V6_9/compare.html)** · [待核清单](previews/V6_9/pending.csv) · [命名对照表](previews/V6_9/names.csv) · [验收记录](previews/V6_9/regression.txt)
+
+| 二层教室正面 | 三层教室侧墙标语牌 |
+| --- | --- |
+| ![白板上方的标语和国旗，右侧副屏](previews/V6_9/Front_after.png) | ![侧墙的入室即静标语牌](previews/V6_9/Slogan_after.png) |
+
+| 四层北廊 | 首层回廊底 |
+| --- | --- |
+| ![门牌与低位疏散标志](previews/V6_9/Corridor_after.png) | ![补齐白色底面的首层回廊](previews/V6_9/Soffit_after.png) |
+
+### 第 3 阶段：四层交界
+
+[扫描脚本](scripts/sweep_v6_9.py)在每层按 1.2 m 网格取站点，每点看 700 个方向，剔除墙体内部和走不到的管井。四层约 1.06 万个站点、741 万条射线。结果是没有漏光缝，也没有断口，问题是缺饰面，另有一处洞口缺护栏：
+
+| 位置 | V6.8.9 | V6.9 |
+| --- | --- | --- |
+| 首层中庭回廊底 | 露出混凝土色楼板 | 补 181 m² 白色底面，与走廊相接。裸露楼板命中 15,009 → 464 条，余下在管井和楼梯间 |
+| 南侧外梯二、三层平台 | 地面和顶面裸露 | 补水磨石和白色顶面，共 128 m² |
+| 三层南平台梯口 | 洞口三面敞开，直落二层 | 补 1.10 m 护栏，净距不大于 0.11 m。三层平面在平台南缘画有斜向双线，样式沿用同一座梯的扶手 |
+| 三、四层斜桥面层 | 斑驳混凝土 | 改为回廊同款地坪，依据四层天窗下实景 |
+| 朝中庭的楼板边 | 灰色 | 白色 |
+| 斜挑厅背墙、三层西内墙 | 无踢脚 | 按同层走廊补齐 |
+
+[漫游](scripts/walk_v6_9.py)从首层中庭上大阶梯，经二层回廊和北梯到三层斜桥，再由西梯到四层斜桥，78 秒。路线逐帧检查了身体宽度内的碰撞和脚下楼面。
+
+### 第 4 阶段：陈设与标识
+
+| 构件 | 数量 | 依据 |
+| --- | ---: | --- |
+| 「读书明理　做人成才」、国旗 | 各 52 | [校区教室正面照片](http://lzimg.vojs.cn/images/20228301661855601806_160.jpg)，尺寸按 5.4 m 白板估读 |
+| 壁挂音箱 / 副屏 / 插座组 / 墙面配电箱 | 102 / 35 / 35 / 47 | 同上 |
+| 「入室即静　入座即学」标语牌 | 13 | 同上，只放在平整无窗的侧墙 |
+| 门牌 | 211 | [四层北廊](https://s.lingganlb.com/db/eda15e5776aab0ea502a0d5cc8f524.jpg)门扇小牌，随门转动 |
+| 门顶 / 低位疏散标志 | 14 / 50 | 同上 |
+| 自动消防水炮 | 2 | 同上，中庭北墙下方 |
+
+- **门牌没有编号。** 照片看不清牌面，文字按平面用途写「专业教室、实验室、阶梯教室、图书馆、辅助用房、卫生间、楼梯间」。
+- **放不下的不硬放。** 18 间白板右侧不足 1.24 m，没有副屏；40 间没有合适侧墙，没有标语牌。逐项见 [fittings.json](previews/V6_9/fittings.json)。
+- **图书馆仍为空室。** 只在走廊侧加了门牌。
+- 公共走廊的展板没有实景，未新增，保留二层原有橱窗。
+
+### 第 4 阶段：命名、贴图、精度
+
+- **命名。** 398 个集合、8,411 个对象、928 个网格、109 种材质去掉版本号，改为 `ST_层_房间或构件_部件`。旧名存在属性「旧名」，[`tidy_v6_9.legacy()`](scripts/tidy_v6_9.py) 可在内存中恢复，所有旧检查脚本不改就能读新文件。清除 23 个空材质槽。
+- **贴图集。** [models/textures/V6_9](models/textures/V6_9/materials.json) 为 110 种材质的基础色、粗糙度和法线图，按 1.6 m 平铺 UV 使用。.blend 仍用原节点材质，外观不变。外墙青灰面砖按物体坐标排砖，清单中只给参数。
+- **精度。** 构件库新增 9 件 LOD2：课椅 3,288 → 410 面，讲台 9,984 → 921 面。母版保留近景网格，共 890 万三角面。`lod_v6_9.py -- light` 另存远景版，降到约 223 万。
+- **交换文件。** [models/export/V6_9](models/export/V6_9/index.json) 有 53 件 glTF 和 8,309 条重复构件的[摆放表](models/export/V6_9/placements.csv)。
+- **细碎网格。** 11.2 万个连通件中有 121 个（726 面）完全埋在实体内，多为闭门器滑块，未删。
+
+### V6.9 构建与验收
+
+基线 V6.8.9（`ccca487`）。前两条覆盖两份 V6.9，须先单体后全校。整楼进程各占约 2.4 GB 内存，16 GB 的机器最多同时跑两个。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+python scripts/labels_v6_9.py
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/tidy_v6_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/audit_v6_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/diff_v6_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','pair') { & $blender @flags scripts/check_v6_9.py -- $k }
+foreach ($f in 1..4) { & $blender @flags scripts/sweep_v6_9.py -- V6_9 $f }
+& $blender @flags scripts/textures_v6_9.py
+foreach ($k in 'build','export','check') { & $blender @flags scripts/kit_v6_9.py -- $k }
+& $blender @flags scripts/walk_v6_9.py -- gpu
+ffmpeg -y -framerate 15 -i ../build/walk69/%04d.png -c:v libx264 -preset slow -pix_fmt yuv420p -crf 20 -movflags +faststart previews/V6_9/Walk.mp4
+& $blender @flags scripts/preview_v6_9.py -- gpu
+python scripts/pending_v6_9.py
+python scripts/verify_images_v6_9.py
+```
+
+## STREAM V6.8.9 · 双跑梯斜底面、栏杆扶手与首层隔墙
+
+[单体](models/blender/STREAM_V6_8_9.blend) · 全校（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[七组滑动对照](previews/V6_8_9/compare.html)** · [楼梯检查](previews/V6_8_9/audit_STREAM.json) · [门缝与柱头](previews/V6_8_9/audit_extras.json) · [版本差异](previews/V6_8_9/diff.json) · [验收记录](previews/V6_8_9/regression.txt)
+
+| 首层梯段底面 · V6.8.8 | 首层梯段底面 · V6.8.9 |
+| --- | --- |
+| ![逐级锯齿形的梯段底面](previews/V6_8_9/Soffit_before.png) | ![改为一个斜面的梯段底面](previews/V6_8_9/Soffit_after.png) |
+
+| 二层与三层之间的平台 | 四层洞口护栏 |
+| --- | --- |
+| ![连续木扶手和立杆在平台转角](previews/V6_8_9/Landing_after.png) | ![四层下行梯段旁的护栏](previews/V6_8_9/Guard_after.png) |
+
+### 楼梯改动
+
+四个梯间、三层共 12 组双跑梯做法相同。踏步数、踏步高宽、梯井宽和梯段先后未改。
+
+| 部位 | V6.8.8 | V6.8.9 |
+| --- | --- | --- |
+| 梯段底面 | 每级一个水平面，呈锯齿形 | 每跑一块整板，坡度与踏步一致，在平台边与平台底面相接。竖向厚 200 mm，取平台厚度 |
+| 梯段、平台与侧墙 | 离墙 49–196 mm | 加宽到墙面饰面。二至四层楼板、地面、板底饰面的洞口边同步收至墙面，踏步不插入楼板 |
+| 楼层处的墙面 | 上层踢脚和楼板边沿墙横过梯段上空 | 洞口范围改为连续墙面 |
+| 梯井 | 无栏杆 | 两侧各一道，木扶手从一层连续到四层。扶手高 0.90 m，杆件净距不大于 96 mm |
+| 靠墙侧 | 无扶手 | 每跑一道墙托扶手，两道扶手间净宽 1.66–1.88 m |
+| 四层洞口 | 无护栏，直落三层 | 护栏高 1.10 m，净距不大于 104 mm |
+| 首层首跑旁隔墙 | 只有西梯，墙顶为阶梯形 | 西梯墙顶改为斜线。北梯两处和东梯按平面补墙。东梯隔墙在平台下向南错开 0.17 m，避让 D167 门扇 |
+| 平台边残留凹槽 | 东、西梯二三层窗框旁共 6 处，宽约 90 mm、深 83 mm，直落 1.22 m。首层 D104、D167 门头上方各有一道 46–47 mm 的缝。北梯墙角有窄缝 | 补平。门头上方用薄板盖缝，高于门框 10 mm，不碰门扇。其余窗洞凹口低 0.19 m（窗框）或 0.44 m（窗台），保留 |
+
+**平面依据。** 四层平面在梯井两侧画栏杆线，靠墙侧画扶手线，四层在下行梯段旁的洞口边画一道横线。一层平面在四个梯间的首跑旁都画实墙，墙内侧另有室外门，并注「下」，应为通往地下层的梯段。地下层没有图纸，下行梯段、西梯和北梯的室外门、平台下的双开门均未建。
+
+**没有实景。** 本轮查看了[有方项目页](https://www.archiposition.com/items/20230106084609)的 61 张图和[启用报道](https://k.sina.cn/article_2188202475_826d51eb01900zk7h.html)的 18 张照片，没有疏散楼梯间的室内照。扶手颜色沿用中庭大阶梯实景的暖木色，立杆、墙托和梯段厚度为推定。高度和净距按《中小学校设计规范》GB 50099 对室内楼梯的要求取值，未逐条核对规范原文。
+
+### 复核后不改的项目
+
+- **11 处门套透光缝。** V6.8.7 的盘点跳过了门套的全部子件，其中包括固定的止口和缝隙填充条。只隐藏门扇和闭门器后按 1 mm 重测，S11–S13、S21–S24、S31、D312A/B 共 10 处透光为 0。D107 的射线从门套外 51.5 mm 起通过，位于转角墙以外，也不是缝。
+- **顶层柱头 (19.68, 20.70) m。** 四层平面中此柱在一排管井内，管井没有吊顶。从四层 863 个可站点看向敞开的三面，视线全部被挡，不是室内断口。
+- **4 段伸出采光井下口的柱顶。** 仍缺屋面构造资料，保留。
+- **首层大阶梯下、东山墙 D167。** 没有新资料，保留。
+
+### V6.8.9 构建与验收
+
+基线 V6.8.8。首条命令会覆盖两份 V6.8.9。整楼回归每个进程约占 2.5 GB 内存，16 GB 内存的机器最多同时跑两个。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_9.py
+foreach ($k in 'STREAM','Zhonghua_Yuhua','extras') { & $blender @flags scripts/audit_v6_8_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/diff_v6_8_9.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','kit','pair') { & $blender @flags scripts/check_v6_8_9.py -- $k }
+& $blender @flags scripts/survey_v6_8_9.py
+& $blender @flags scripts/preview_v6_8_9.py -- gpu
+python scripts/verify_images_v6_8_9.py
+```
+
+## STREAM V6.8.8 · 二层图书馆内部空间
+
+[单体](models/blender/STREAM_V6_8_8.blend) · 全校（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · [空间检查](previews/V6_8_8/audit_STREAM.json) · [版本差异](previews/V6_8_8/diff.json) · [验收记录](previews/V6_8_8/regression.txt)
+
+**图书馆主室在 STREAM 二层东北角**，由架空梯形翼、其南侧一跨和颈部入口组成，约在轴 3-9 至 3-10、K–L 一带。依据为马进等《教育模式与空间类型的突破》（时代建筑 2024 年第 6 期，[转载](https://www.sohu.com/a/887468126_121124716)）：图 10 轴测图把此处标为「资料室」，正文称二层设「封闭的集中藏书和教师阅览区」，各层中庭平台作开放阅览。该文另有一处写「西北角」，与自身图 10 不符，图中西北角为实验室，按笔误处理。二层平面图没有房间名。
+
+| 平面剖切（离地 1.5 m） | 从颈部入口向北 |
+| --- | --- |
+| ![二层东北角图书馆平面剖切](previews/V6_8_8/Plan_after.png) | ![从颈部入口向北看梯形翼](previews/V6_8_8/Entry_after.png) |
+
+本版只建空间：墙、柱、地面、平顶和门窗洞口。没有家具、灯具和设备。
+
+| 项目 | V6.8.7 | V6.8.8 |
+| --- | --- | --- |
+| 房间范围 | 梯形翼与南侧一跨被二层北立面玻璃隔断，翼内无内装 | 连为一室，净面积 522.8 m²，另有内室 48.9 m²，净高 3.491 m |
+| 柱 | 翼内无柱 | 按平面补 8 根 530 mm 方柱，斜墙上两根随墙转向 |
+| 南墙 | 套用教室样板，两侧凹口各一门 | 平直墙，正中一樘双开门（沿用 D35） |
+| 内室 | 无 | 颈部入口东侧，一窗一门（沿用 D36） |
+| 北面 | 不透明旧玻璃 | 透明玻璃窗，按平面外移约 0.2 m，加出阳台的单扇门 |
+| 相邻房间 | 楼梯间 16、辅助房间 23 北侧为窗 | 北侧为实墙，移除窗台板并补齐墙面 |
+
+**推定与待核。** 没有找到图书馆室内照片。平顶高度沿用同层辅助房间，墙地面材质、窗台与门头高度、内室用途为推定。内室门平面为单扇，现用同宽双扇。梯形翼屋面在模型中有 12 条采光带，航拍 `ref_17.jpg` 所见为空调外机，屋面未改，室内按无天窗处理。与平面相比，个别墙线差几厘米，管井内分隔未建。
+
+### V6.8.8 构建与验收
+
+基线 V6.8.7。首条命令会覆盖两份 V6.8.8。三个回归进程可并行，每个约占 3 GB 内存，全部结束后再跑 `pair`。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_8.py
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/audit_v6_8_8.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/diff_v6_8_8.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','kit','pair') { & $blender @flags scripts/check_v6_8_8.py -- $k }
+& $blender @flags scripts/survey_v6_8_8.py
+& $blender @flags scripts/preview_v6_8_8.py -- gpu
+```
+
+## STREAM V6.8.7 · 全楼楼梯、门洞与结构交界
+
+[单体](models/blender/STREAM_V6_8_7.blend) · 全校（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[五组滑动对照](previews/V6_8_7/compare.html)** · [梯段记录](previews/V6_8_7/stairs_6_8_7.csv) · [门洞记录](previews/V6_8_7/doors_6_8_7.csv) · [柱段记录](previews/V6_8_7/columns_6_8_7.csv) · [验收记录](previews/V6_8_7/regression.txt)
+
+**四个梯间、三层共 12 处双跑梯都与平面镜像。** [二层](https://s.lingganlb.com/fa/475c1cb7b9fe417bf7ec98d17554c0.jpg)、[三层](https://s.lingganlb.com/aa/8fef37698f8782b450d5c48add14af.jpg)平面在每个梯间都把「上」标在另一半梯段，[一层平面](https://s.lingganlb.com/98/bdac902d967a42a726fbd88c2d6e34.jpg)只画该梯段，[四层](https://s.lingganlb.com/55/41a727e0718bdc958df67a2ae7d7a0.jpg)只在另一半标「下」。原模型的首跑全部放在另一半，并带出三处连带错误。本版按图互换两跑，修正平台与楼板。
+
+| 二层中间平台 · 修复前 | 二层中间平台 · 修复后 |
+| --- | --- |
+| ![平台上方 1.87 m 处即为上层楼板](previews/V6_8_7/W3_before.png) | ![平台上方开洞，可见上一跑梯段](previews/V6_8_7/W3_after.png) |
+
+### 盘点范围
+
+[盘点脚本](scripts/audit_v6_8_7.py)只读打开两版、两份模型，逐项给出楼层、对象、局部坐标、测量值和结论。单体与全校的全部测量结果逐项比对一致，室外地坪对象两份文件不同，只比对是否在 −0.150 附近。
+
+| 项目 | 数量 | V6.8.6 | V6.8.7 |
+| --- | ---: | --- | --- |
+| 双跑梯（每层每梯间一组，含两跑和中间平台） | 12 | 12 组均为已确认错误 | 0 组错误；12 组待核（扶手未建，侧墙留缝） |
+| 门洞（门套） | 241 | 229 正常，12 待核 | 同左，未改动门洞 |
+| 柱段（1–3 层楼板间 / 顶层） | 159 / 50 | 159 段柱头柱脚接触楼板或埋入平台 | 同左 |
+| 中庭大阶梯梯下、东山墙 D167 | 2 | 待核 | 复测后仍待核，保留原状 |
+| 斜桥面层（三、四层） | 2 | 沿桥面中线 3 条线取样，无落差 | 同左 |
+| 室外转梯、西侧大阶梯 | 2 | 100 mm 网格取样 29 / 45 个踏面，最大踏步高 170 mm，转梯最小净高 2.767 m | 同左 |
+| 电梯厅门（一至四层） | 4 | 继承回归 41 个井道位置、联锁与门槛探测 | 同左 |
+
+### 已修复
+
+| 问题 | 修复前 | 修复后 |
+| --- | --- | --- |
+| 梯段先后 | 12 组首跑均在平面相反的一半 | 绕梯井中线镜像，梯段、平台、踏步数和踏步高不变 |
+| 中间平台离外墙 | 西梯 0.963–0.966 m，东梯 0.831–1.175 m，北梯 0.762–0.824 m，可直落下层 | 外延至墙面。遇柱留 3 mm，窗洞凹口按墙面截止 |
+| 平台上方楼板 | 二、三层平台净高 1.866 m，一层 2.116 m。上层在平台正上方还有一块可走的楼面 | 二至四层楼板、地面、踢脚及下层板底饰面在平台范围开洞。平台净高 3.25–6.05 m |
+| 首层西梯隔墙 | 一层平面的首跑北侧隔墙在模型中通高，横穿中间平台，平台上 9 条横穿射线受阻 | 墙体与两面饰面按平台底和上跑踏步底收成 16 段阶梯形墙顶 |
+| 首层原首跑处地面 | 镜像后四个梯间露出原踏步下的饰面缺口 | 按相邻饰面边线补齐四块地面饰面 |
+| 首层东梯平台与 D167 | — | D167 门扇在本模型向内开。门宽内的外延段底面抬到 6.522 m，比门扇和闭门器高 10 mm，在导轨前 5 mm 收边。继承回归 13 档开合通过 |
+| 全校版西区办公长廊 | 两层桥面板穿过西山墙伸入 STREAM 0.49 m，开洞后在西梯平台上方露出 | 仅全校版：沿西山墙内饰面剖切并封口 |
+
+### 复测后保留
+
+- **首层大阶梯下。** C2 墙面在旧洞中心线 3 个位置 × 4 个高度均先命中 C2 饰面，其后 10 次为 V6.7 补墙封口、2 次为实心梯体。一层平面斜墙上的梯下门约在 (46.2, 33.0) m，该处为大阶梯木座阶下的实体。剖透视无梯下净高，保留封闭。
+- **首层东山墙 D167。** 24 个外侧采样点均命中山墙灰砖或窗框，山墙中有窄窗和窗台构件伸入门洞范围。一层平面门扇向外开，模型向内开以避开外壳。缺东侧近照或门窗详图，保留外壳与开向。
+- **顶层柱头。** 50 段中 45 段柱顶与吊顶齐平，上方为屋面下空腔。4 段柱顶部分伸出天窗采光井下口，仅从上方可见。西侧 (19.68, 20.70) m 一段三面无吊顶，柱顶上方 2.6 m 才到屋面，为室内可见断口。未取得屋面构造详图，未延长柱子。
+- **11 处门套透光缝。** 南入口 S11–S13、S21–S22、S23–S24、S31、三层斜挑厅 D312A/B 和 D107 在门套外缘 60 mm 内有穿透墙体的射线，多为与相邻固定窗框之间的缝。D107 为 V6.8.3 已记录的转角墙。
+- **楼梯细部。** 梯段侧边与墙面之间留缝 49–200 mm，扶手、梯井栏杆和四层洞口护栏均未建模。一层平面中北梯、东梯首跑旁的隔墙和西梯西墙外门在模型中没有。
+
+步数、踏步高宽、梯井宽和墙体位置沿用白模值。本轮只核对模型几何，不代替结构验算或引擎通行测试。
+
+### V6.8.7 构建与验收
+
+基线 V6.8.6（`488ced3`）。在仓库根目录使用 Blender 5.3.1。首条构建命令会覆盖两份 V6.8.7，保留 V6.8.6。已有成品可跳过构建和渲染。无 OptiX 时去掉 `-- gpu`，最后一步需要 Pillow。盘点约 20 分钟，回归约 9 分钟。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_7.py
+& $blender @flags scripts/audit_v6_8_7.py
+& $blender @flags scripts/diff_v6_8_7.py
+& $blender @flags scripts/check_v6_8_7.py
+& $blender @flags scripts/preview_v6_8_7.py -- gpu
+python scripts/verify_images_v6_8_7.py
+```
+
+## STREAM V6.8.6 · 北廊五处板边柱
+
+[单体](models/blender/STREAM_V6_8_6.blend) · 全校（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[七组滑动对照](previews/V6_8_6/compare.html)** · [柱顶覆盖图](previews/V6_8_6/coverage.svg) · [验收记录](previews/V6_8_6/regression.txt)
+
+**五段柱均保留。** 上一版的九点检查只看主楼板，五处各有三点越过板边。[二层](https://s.lingganlb.com/68/a80477ca0f1bddada6c7ad55521c85.jpg)、[三层](https://s.lingganlb.com/aa/8fef37698f8782b450d5c48add14af.jpg)、[四层](https://s.lingganlb.com/55/41a727e0718bdc958df67a2ae7d7a0.jpg)平面可见对应柱位。回读模型后，五处上、下柱轴线一致，主楼板均与柱顶局部相接。本版保留 209 段柱网、主楼板和桥体，修复二层外角缺口和五处栏杆穿柱。
+
+| 二层外角 · 修复前 | 二层外角 · 修复后 |
+| --- | --- |
+| ![旧封边露出柱顶和踢脚](previews/V6_8_6/Corner_before.png) | ![封边及栏座在外角接齐](previews/V6_8_6/Corner_after.png) |
+
+### 五个柱段分别如何处理
+
+每个柱顶按 530 × 530 mm 正方形取 53 × 53 个格心，间距 10 mm。下表由 [Blender 回读结果](previews/V6_8_6/edges.csv)汇总。表中先计主楼板，再计斜桥补充覆盖，最后计白色封边补充覆盖，同一点只计一次。楼层按下方柱段编号，照片机位对准上层栏杆。
+
+| 柱顶位置 | 主板 | 斜桥 | 封边 | 未覆盖 | 修复与近景 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 一层中柱 | 2,205 | 0 | 572 → 604 | 32 → 0 | 延长封边、栏座和下缘两道饰条，补齐外角。[二层两向扶手](previews/V6_8_6/F2_after.png)分别接至柱面 |
+| 二层中柱 | 2,385 | 115 | 309 | 0 | [三层桥头](previews/V6_8_6/F3_after.png)沿斜桥方向收齐端板，去掉柱内短玻璃和夹具 |
+| 三层西柱 | 2,385 | 0 | 424 | 0 | [四层西侧](previews/V6_8_6/F4W_after.png)调整柱边窄分格与端板 |
+| 三层中柱 | 2,385 | 0 | 424 | 0 | [四层中段](previews/V6_8_6/F4C_after.png)移除贴柱的小立柱、底脚和夹具，两边扶手断开收口 |
+| 三层东柱 | 2,385 | 0 | 424 | 0 | [四层东侧](previews/V6_8_6/F4E_after.png)清理埋在柱内的栏杆立柱，玻璃改接柱面 |
+
+**范围与限制**　投影在主楼板底面附近向下覆盖至封边下方，计入斜桥箱梁和封边。封边遮住外角只能说明模型外观连续。实际梁柱连接、钢筋和承载能力无法由外观模型确定。扶手端板和玻璃收边为推定做法，未取得节点详图。
+
+[专项检查](previews/V6_8_6/audit.json)将应用修改器后的栏杆金属、玻璃三角面裁至柱芯内部，排除外侧 1 mm 容差。五处穿入柱芯的三角面计数均降到 0。10 个扶手端及 9 处玻璃边共 37 个测点核对端板位置，最大误差约 0.023 mm，仅反映模型坐标。保留 V6.8.5 东侧回廊地坪与栏杆检查。仅 9 个网格变化，单体与全校版结果一致。
+
+### V6.8.6 构建与验收
+
+基线 `7165ef2`。仓库根目录使用 Blender 5.3.1。首条构建命令会覆盖两份 V6.8.6，保留原版。复查已有模型可跳过构建和渲染。无 OptiX 时去掉 `-- gpu`，最后一步需要 Pillow。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_6.py
+& $blender @flags scripts/audit_v6_8_6.py
+& $blender @flags scripts/check_v6_8_6.py
+& $blender @flags scripts/preview_v6_8_6.py -- gpu
+python scripts/verify_images_v6_8_6.py
+```
+
+## STREAM V6.8.5 · 三层中庭东侧回廊断柱修复
+
+[单体模型](models/blender/STREAM_V6_8_5.blend) · 全校模型（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[三组滑动对照](previews/V6_8_5/compare.html)** · [验收记录](previews/V6_8_5/regression.txt)
+
+| 修复前 | 修复后 |
+| --- | --- |
+| ![旧柱穿过转角栏杆](previews/V6_8_5/Detail_before.png) | ![玻璃栏杆连续转角](previews/V6_8_5/Detail_after.png) |
+
+[三层平面](https://s.lingganlb.com/aa/8fef37698f8782b450d5c48add14af.jpg)东侧回廊转角画有连续的板边，未标黑色方柱。[四层平面](https://s.lingganlb.com/55/41a727e0718bdc958df67a2ae7d7a0.jpg)此处为挑空。旧柱网在三层仍按标准间距生成一段 530 mm 方柱，柱顶止于假定板底，实际建模的四层楼板没有覆盖这里。依据两层平面移除这一段，保留一、二层同轴柱。该判断用于模型复原，未取得竣工结构图。
+
+- **转角修复**　[构建脚本](scripts/stream_v6_8_5.py)只改三层的柱网、走廊饰面和地坪。移除独立柱芯及四侧踢脚、阴缝和白色饰面共 13 个封闭体，净减 78 个四边形。将旧地坪沿两个方向延至栏座，按原比例延展 UV。楼板、扶手、玻璃和栏座保留原网格。
+- **近看**　[三层平视](previews/V6_8_5/Landing_after.png)和上方近景使用正式屋面。[原截图机位](previews/V6_8_5/North_after.png)沿用 V6.8.4 低角度日光和临时西侧试窗，便于复查画面右下角。试窗未写回模型。
+- **验收**　[专项检测](previews/V6_8_5/audit.json)中，横穿旧柱芯和饰面位置的 90 条射线均通过。地坪完成面命中数从 59/483 变为 483/483，两边扶手、玻璃及底座共 78 个检查点保持通过。两份模型各 13 张内嵌图像与上一版一致。
+- **全楼排查**　[210 段柱网记录](previews/V6_8_5/columns.csv)每段取中心及周边共九点。移除的柱段是唯一在普通层间楼板检查中九点全部落空的柱段。剩余 150 段普通层间柱中，145 段九点全中，5 段位于北侧板边，六点命中，保留待复核。另有 9 段伸入南平台。顶层 50 段只检查上方屋面覆盖，未确认柱顶与梁、板的实际连接。
+
+### V6.8.5 构建与验收
+
+基线 V6.8.4（`d35c11d`）。在仓库根目录使用 Blender 5.3.1 后台运行。首条构建命令会覆盖两份 V6.8.5，保留 V6.8.4。已有成品可跳过构建和预览，单独运行审计、回归与图像检查。无 OptiX 时去掉 `-- gpu`，最后一步需要 Pillow。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_5.py
+& $blender @flags scripts/audit_v6_8_5.py
+& $blender @flags scripts/check_v6_8_5.py
+& $blender @flags scripts/preview_v6_8_5.py -- gpu
+python scripts/verify_images_v6_8_5.py
+```
+
+## STREAM V6.8.4 · 四层采光井与西侧高窗
+
+[单体模型](models/blender/STREAM_V6_8_4.blend) · 全校模型（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[九组滑动对照](previews/V6_8_4/compare.html)** · [回读和回归记录](previews/V6_8_4/regression.txt)
+
+**低角度阳光通过西侧试窗后，在北墙形成分段斜光。** 遮住双坡顶窗后，斜光仍在。只改变太阳方向、保留西侧实板时，没有出现同一条光带。正式模型保留 V6.8.3 的屋面和照明，试窗只在脚本运行期间存在。
+
+| 原屋面，低角度阳光 | 试开西侧高窗，同一机位与日照 |
+| --- | --- |
+| ![西侧实板](previews/V6_8_4/North_low_closed_glass.png) | ![试验窗与北墙斜光](previews/V6_8_4/North_low_trial_glass.png) |
+
+### 从照片到模型
+
+[侯博文的四层照片](https://s.lingganlb.com/db/eda15e5776aab0ea502a0d5cc8f524.jpg)左上方可见连续窗格，斜光横过远墙和右侧木格栅。[剖透视 41](https://s.lingganlb.com/8c/609859c4f3087ab89828ad1d76b854.jpg)在左坡下方画有一列窄格。[四层平面 70](https://s.lingganlb.com/55/41a727e0718bdc958df67a2ae7d7a0.jpg)、[分层轴测 46](https://s.lingganlb.com/4a/cfd820b08adbc4f0fdb601c9bd9c16.jpg)和[屋面模型 60](https://s.lingganlb.com/e5/7ca268d48fe3d73d8a629e99cf7392.jpg)用于核对斜桥和折板走向。按从南向北的近似对景，左侧对应建筑局部坐标的西侧。图中未给出侧窗节点，机位和拍摄时间也未标定。
+
+在「整楼」视图层选择 `V6.8.4 | North` 看北廊，`West` 看[井内侧壁](previews/V6_8_4/West_low_closed_glass.png)，`Eaves` 看[外部折板](previews/V6_8_4/Eaves_low_closed_glass.png)。采光槽、折板、井下口和横肋的自定义属性「V6.8.4 采光复查」记录了各自的遮挡关系。三台相机和备注已同步至全校版。
+
+- 西侧 X = 29.25 m 处有 31 段封板。沿 X = 29.10 m 在各段中点向下探测，屋面标高为 24.7358–25.5200 m。试窗下缘取 25.66 m，距最高采样点 140 mm。离散样本不能保证整条窗台净空。
+- [试验窗](previews/V6_8_4/West_low_trial_glass.png)取 16 格、净高 380 mm，使用原天窗玻璃。31 处各取三个窗内高度向西测 1.5 m。原模型 93 条射线先碰到实板，试窗中 90 条先碰到玻璃、3 条碰到窗框。[采样表](previews/V6_8_4/west.csv)另列每处 Z = 25.30 m 的低位对照。
+- 在 Y = 40.07 m 的北侧竖向截面采样。X 从 29.55 到 48.45 m，Z 从 22.05 到 25.95 m，间距 100 mm。向太阳追踪 7,600 条射线，计入折板、采光槽、井下口、斜脊、横肋、吊灯和试窗。仅穿过玻璃且未受实体阻挡的点计入下表。未模拟折射、大气或周边建筑的遮挡。[两份模型统计](previews/V6_8_4/audit.json)相同。
+
+| 指向太阳的局部向量 | 西侧实板，顶窗透光 | 试开侧窗，顶窗透光 | 试开侧窗，顶窗遮光 |
+| --- | --- | --- | --- |
+| (0.073, −0.175, 1)，高度约 79.3° | [1,923 经顶窗](previews/V6_8_4/North_high_closed_glass.png) | [1,923 经顶窗](previews/V6_8_4/North_high_trial_glass.png) | [0](previews/V6_8_4/North_high_trial_cap.png) |
+| (−1, −0.46, 0.365)，高度约 18.3° | [0](previews/V6_8_4/North_low_closed_glass.png) | [277 经侧窗](previews/V6_8_4/North_low_trial_glass.png) | [277 经侧窗](previews/V6_8_4/North_low_trial_cap.png) |
+
+遮光列从光路统计中排除顶窗路径，渲染另用不透光材质替换顶窗。两组太阳的方位和高度都不同。北廊八张图共用 19 mm 镜头、曝光 +1.25 EV，关闭展示补光与全部材质自发光。图像还包含间接光。点数表示所选截面的几何通光范围，不能换算成实际照度或确定真实窗型。
+
+### V6.8.4 构建与验收
+
+基线为 `89fac47`。在仓库根目录使用 Blender 5.3.1 后台执行。首条覆盖两份 V6.8.4，保留 V6.8.3。只读验收已有模型可跳过构建与渲染。审计会更新统计表。无 OptiX 时去掉 `-- gpu`。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+& $blender @flags scripts/stream_v6_8_4.py
+& $blender @flags scripts/audit_v6_8_4.py
+& $blender @flags scripts/check_v6_8_4.py
+& $blender @flags scripts/preview_v6_8_4.py -- gpu
+python scripts/verify_images_v6_8_4.py
+```
+
+最后一步需要 Pillow。系统缩略图缓存写入受限，四份新旧建筑模型均已回读。两份新版各有 13 张内嵌图像，网格、材质分配、UV 和图像内容与各自基线一致。已复跑门窗、四层通行、电梯、漫游、外立面和独立库检查。未运行游戏引擎。西侧带尺寸节点和能定位到房号的设备资料仍待补充。
+
+## STREAM V6.8.3 · 教室实景、采光与门头复核
+
+[单体模型](models/blender/STREAM_V6_8_3.blend) · 全校模型（已删，见 git 历史） · [独立构件库沿用 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[离线滑动对照页](previews/V6_8_3/compare.html)** · [验收记录](previews/V6_8_3/regression.txt)
+
+![从四层南侧看向天窗与北廊，仅自然光](previews/V6_8_3/Sky_day.png)
+
+### 实景和模型的差异
+
+| 资料 | 可以确认的内容 | 本版处理 |
+| --- | --- | --- |
+| 马进、彭妍、叶凯威的[设计分析，见《时代建筑》2024 年第 6 期](https://www.sohu.com/a/887468126_121124716) | 一、二层安排科学实验及合班教学，三层以计算机和多媒体教学为主，四层集中安排艺术教学。专业教室多靠外墙 | 给 53 间教室的墙面对象写入楼层依据和未核实项。房间代码沿用平面编号，不代替现场门牌 |
+| [启用报道拼图下半幅](http://lzimg.vojs.cn/images/20228301661855601806_160.jpg)与[三菱重工案例的教室后墙](https://vkh2020.oss-cn-hangzhou.aliyuncs.com/uploads/20220916/3d6e72253e361ae54008ba3e37b79a83.png) | 白色格栅、深色横档、浅灰色横贴墙砖、长条灯、浅色桌面。照片还有门上亮窗、讲台侧屏等细节 | 保留墙裙和格栅。照片没有 STREAM 房号，未将侧屏、上亮窗、门色和灯列复制到各室 |
+| [设备案例正文](https://www.vkhvacr.com/detail/45305.html)及[实验室照片](https://vkh2020.oss-cn-hangzhou.aliyuncs.com/uploads/20220916/612e8bdaaaa03d254410aeb331116133.jpg) | 案例把普通教室的风管机与实验室的四向嵌顶机分开描述。照片可见格栅上方管道和抽气罩 | 现有模型各室都装了嵌顶机，不能视作实测配置。保留可编辑设备，待取得分室照片或设备图后再分型 |
+| 侯博文摄[四层中庭](https://s.lingganlb.com/db/eda15e5776aab0ea502a0d5cc8f524.jpg)和[天桥](https://s.lingganlb.com/80/3b07f0733566d70946a62d7cf38df7.jpg) | 桥位、黄色门凹口、深色高窗框和钟形吊灯可辨。照片左上方有连续侧向采光带，北侧墙面有斜向亮带 | 取近似朝向复核。模型天窗下的亮区更集中，未复现那条侧光。需核对侧窗剖面和拍摄时段，暂不改屋面 |
+
+[逐间表](previews/V6_8_3/rooms.csv)按模型对象计数。50 间一般教室的砖面竖向跨度为 1.30 m，3 间阶梯教室跨不同地坪的总跨度为 1.78 m。共 845 盏长条灯、105 块嵌顶空调面板。数量仅描述当前模型。
+
+### 采光对照
+
+| 机位 | 仅自然光 | 加入灯具与屏幕发光 | 观察 |
+| --- | --- | --- | --- |
+| 一层 N2 | [62](previews/V6_8_3/1F_N2_day.png) | [172](previews/V6_8_3/1F_N2_lit.png) | 靠窗台面亮，内侧桌沿和白板对补充照明较敏感 |
+| 二层 W1 | [29](previews/V6_8_3/2F_W1_day.png) | [173](previews/V6_8_3/2F_W1_lit.png) | 窗间墙较宽，内排桌面在当前日光条件下偏暗 |
+| 三层 N2 | [95](previews/V6_8_3/3F_N2_day.png) | [207](previews/V6_8_3/3F_N2_lit.png) | 连续窗照亮空室地面，缺少家具遮挡 |
+| 四层 E1 | [39](previews/V6_8_3/4F_E1_day.png) | [175](previews/V6_8_3/4F_E1_lit.png) | 内廊高窗可见亮部，门侧光线较弱 |
+| 四层回廊 | [142](previews/V6_8_3/4F_Atrium_day.png) | [154](previews/V6_8_3/4F_Atrium_lit.png) | 临中庭的一侧较亮，凹口有阴影 |
+| 四层天窗 | [116](previews/V6_8_3/Sky_day.png) | [117](previews/V6_8_3/Sky_lit.png) | 天窗、墙面和桥侧的亮部主要来自日光 |
+
+数字为最终 PNG 横向 20%–80%、纵向从上往下 40%–90% 区域的 8 位灰度中位数。只比较同一行。各行曝光和取景不同，不能用来判断哪层采光最好，也不能换算为照度。两张图共用相机、曝光、太阳方向与世界环境，均关闭展示补光。右图保留材质发光，左图关掉全部自发光。未修改源模型的照明、玻璃或家具布局。
+
+### 门头和饰面
+
+| V6.8.2 | V6.8.3 |
+| --- | --- |
+| ![D03 旧墙裙伸入门洞](previews/V6_8_3/D03_before.png) | ![D03 清理后](previews/V6_8_3/D03_after.png) |
+
+- 首层 D03 的一段旧饰面越过左门框约 307 mm。清除涂层、踢脚、墙裙及收边共 8 个旧实体。第 46 帧全开后按 19 个横向位置、6 个高度检测，原来 24 条射线被挡，现 114 条均通过。
+- 二层修整门头与墙垛，清除重复涂层。可看 D50 [修正前](previews/V6_8_3/D50_before.png)与[修正后](previews/V6_8_3/D50_after.png)。东南退台 S23 和 S24 共用的上亮横框在中柱两侧分段，保留竖框。单体、全校版各改 19 个网格，净减 120 个四边形。
+- [241 组门套明细](previews/V6_8_3/heads.csv)覆盖两侧，按门套宽度向两端各扩 200 mm，检查框顶以上 20–1000 mm、距墙中心 96–140 mm 的同向矩形面。共面及投影搭接阈值为 0.1 mm。27 组门套原有 32 条记录，按面号去重为 31 对，复查降至 0。范围不含隐蔽基层、斜面或整楼任意穿插。
+- 另取框顶以上 60、470 和 960 mm 检查覆盖范围。13 组门套出现 71 段投影疑点，两版输出均未增加。每段抽查三点，[213 次复查](previews/V6_8_3/coverage.csv)中有 180 次命中入口及退台窗组，15 次命中 D116 走廊饰面或 D40 高窗。D107 的 18 个点位于垂直转角墙内部，横向验证两侧墙面间距为 190 mm。未发现新增贯通缝隙。D167 旧外壳和梯下净高仍待核。
+
+### 从 V6.8.2 重建与检查
+
+基线 `c6ed1e4`。在仓库根目录用 Blender 5.3.1 运行。构建和渲染会覆盖同名 V6.8.3 输出。仅验收时从 `audit` 开始，`rooms` 使用 [audit.json](previews/V6_8_3/audit.json)。预览可删去 `gpu` 改用 CPU。最后一项用 Python 和 Pillow 验证本次交付的图片及页面数值。重新渲染后数值可能随显卡和降噪器变化。
+
+```powershell
+$streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+foreach ($job in 'stream','audit','rooms','check','preview gpu details before','preview gpu details','preview gpu') {
+    $task = $job.Split(' ')[0]
+    $options = @($job.Split(' ') | Select-Object -Skip 1)
+    & $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "scripts/${task}_v6_8_3.py" -- @options
+    if ($LASTEXITCODE -ne 0) { throw "$task failed" }
+}
+python scripts/verify_images_v6_8_3.py
+```
+
+## STREAM V6.8.2 · 饰面交界与重合构件复核
+
+[单体模型](models/blender/STREAM_V6_8_2.blend) · 全校模型（已删，见 git 历史） · [沿用的 V6.8.1 构件库](models/blender/STREAM_Modules_V6_8_1.blend) · [离线滑动对照](previews/V6_8_2/compare.html)
+
+二层北廊 D22 东侧原有的竖缝已在 V6.3.2 补齐。这次发现另一处问题。右侧双扇门左上方的涂层向西多伸了约 45 mm，与原墙面叠合。将门头涂层西端收至原墙面端点，同时调整两层 UV。门洞、门套和开向保持原状。
+
+![二层北廊 D22 与相邻双扇门](previews/V6_8_2/D22_after.png)
+
+[墙脚近景](previews/V6_8_2/Trim_after.png) · [修正前同机位](previews/V6_8_2/D22_before.png) · [测量和网格统计](previews/V6_8_2/audit.json) · [逐对接触面索引](previews/V6_8_2/contacts.csv) · [验收记录](previews/V6_8_2/regression.txt)
+
+### 哪些面需要处理
+
+| 位置 | V6.8.1 中的现象 | V6.8.2 处理 |
+| --- | --- | --- |
+| [南侧转梯](previews/V6_8_2/South_after.png) | 两段栏杆在转角各建了一根相同的立柱，六对面同向重合 | 保留一根 37 × 37 mm、高 1.17 m 的立柱 |
+| [北面挑窗](previews/V6_8_2/North_after.png) | 短百叶完全包含在长百叶中，顶面重合，侧面局部相叠 | 只保留通长百叶 |
+| 三、四层白模外缘 | 每层两段长边内各含一个短段，四对端面重合 | 移除四个短段。整楼视图原本就不显示这些核图线 |
+| D22 东邻门头 | 不同网格的两层涂料局部重叠 | 重叠宽度从 44.998 mm 降至 0。两版各扫描六个高度、726 个点，另测接边两侧共六点 |
+
+两个文件各少了 6 个封闭体、36 个四边形。检查覆盖 STREAM 源网格，同网格内相同顶点坐标集合的同向面由 11 对降至 0。剩余 3,595 对分布在 367 个网格中，逐对确认边界绕序相反、分属两个封闭且有正体积的连通分量。其中 459 对的材质槽不同。保留这些接触面以维持各组件封闭。CSV 中的面、连通分量首面与材质槽均按新版网格从 0 编号。此项检查不排除任意局部穿插或跨网格重叠。
+
+核对单体与全校版的 STREAM 数据、保留面的坐标和 UV、材质及内嵌图像。1,345,256 条面边通过米制 UV 检查。独立构件未改，复测 V6.8.1 库的缩略图、驱动、滑动书写板和消火栓追加。两版文件用 Blender 自带压缩保存，未做 V6.8.1 的额外重压。
+
+### 两处仍待实景或详图
+
+- **首层东山墙**。D167 门洞范围的 24 次外侧探测有 20 次命中灰砖、4 次命中窗框。旧窗台也伸入门洞范围。需用东立面近照或门窗详图确定洞口与窄窗如何衔接。
+- **首层大阶梯下方**。C2 墙面封闭旧洞。单独探测后方梯体，三个横向位置、四个高度均命中实心几何。现有剖透视没有给出这里的梯下净高。两处均保留原结构，暂不计为通道。
+
+### 从 V6.8.1 重建与检查
+
+基线 `2282735`，Blender 5.3.1。在仓库根目录执行会覆盖同名 V6.8.2 输出。只做验收时运行 `audit` 和 `check`。预览使用临时相机，单组前后保持相机、太阳方向与曝光一致。CPU 渲染可删去 `-- gpu`。
+
+```powershell
+$streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+foreach ($task in 'stream','audit','check','preview') {
+    & $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "scripts/${task}_v6_8_2.py" -- gpu
+    if ($LASTEXITCODE -ne 0) { throw "$task failed" }
+}
+```
+
+## STREAM V6.8.1 · 全楼材质与资产优化
+
+[单体模型](models/blender/STREAM_V6_8_1.blend) · 全校模型（已删，见 git 历史） · [独立构件库](models/blender/STREAM_Modules_V6_8_1.blend) · [材质、图像与网格检查明细](previews/V6_8_1/audit.json)
+
+### 自然光对照
+
+[打开离线滑动对比页](previews/V6_8_1/compare.html)（本地打开，保留同目录十张 PNG）。
+
+同一行使用同一相机、焦距、曝光和太阳方向。Cycles 每张 1440 × 900，48 采样，关闭所有非太阳灯及材质自发光。每行曝光单独设定，便于观察不同采光条件下的室内。保存的建筑模型关闭了展示补光，保留设备与灯具发光功能。天窗改用透射玻璃。
+
+| 机位 | V6.8 | V6.8.1 |
+| --- | --- | --- |
+| 中庭与大阶梯 | ![中庭与大阶梯原版](previews/V6_8_1/Forum_before.png) | ![中庭与大阶梯新版](previews/V6_8_1/Forum_after.png) |
+| 座板与踏步 | ![座板与踏步原版](previews/V6_8_1/Seat_before.png) | ![座板与踏步新版](previews/V6_8_1/Seat_after.png) |
+| 首层实验教室 | ![首层实验教室原版](previews/V6_8_1/1F_N2_before.png) | ![首层实验教室新版](previews/V6_8_1/1F_N2_after.png) |
+| 四层回廊 | ![四层回廊原版](previews/V6_8_1/4F_Atrium_before.png) | ![四层回廊新版](previews/V6_8_1/4F_Atrium_after.png) |
+| 二层电梯厅 | ![二层电梯厅原版](previews/V6_8_1/Lift_before.png) | ![二层电梯厅新版](previews/V6_8_1/Lift_after.png) |
+
+### 饰面依据与编辑
+
+对照下文 V6.4 的侯博文中庭照片及 V6.7 的校区教室、天桥、回廊参考。色值、折射率、表面起伏及材料种类为视觉估计。照片看不清的楼板和桥梯基层暂用混凝土，地坪沿用细粒水磨石假设。未据此改变楼层、构件轮廓或其他楼栋。
+
+| 类别 | 处理 |
+| --- | --- |
+| 木饰面 | 区分灰褐长纹座板、浅蜜色竖格栅和暖木扶手。保留顺纹方向，扶手增加薄清漆反射 |
+| 涂料 | 矿物墙面和门凹口采用较散的反射，喷粉、氟碳板、烤漆按非金属表层处理 |
+| 石材与墙砖 | 浅色踏面、踢脚与墙砖保留各自色调。墙砖按亮缝反向凹凸，估算规格 300 × 100 mm |
+| 水磨石 | 中庭和室内地面以 0.44 为基准粗糙度，用骨料明度调制高光和微小起伏 |
+| 金属 | 裸金属采用金属度 1，拉丝板用定向细纹调节粗糙度和法线 |
+| 玻璃 | 透明面折射率 1.52，保留青灰端面和雾面差异。阴影光线采用简化透过，便于室内采光 |
+| 混凝土 | 基准粗糙度 0.83，低对比斑驳与细微凹凸 |
+
+建筑饰面共用 `V64_Surface`，每 UV 单位 1.6 m。墙砖节点换算成 1.2 m 重复。统一的是实际尺度，原图分辨率不变，1024 像素木纹和 1536 像素骨料分别为 640 和 960 px/m。保留原 UV、键帽、屏显、椅壳孔纹及外墙砖缝的专用映射。平铺层允许复用，不能直接当烘焙光照 UV。
+
+构件库保留 27 个集合资产与 22 种材质资产。查看库内文本「V6.8.1 | 材质索引」和材质属性「V681 类别」「映射说明」。开合方法见 V6.8 和 V6.6。网格数据共享时，若只改一件，请先将该件网格设为单用户。
+
+### 优化统计
+
+| 文件 | 对象展开面数（前后相同） | 存储面数 | 网格数 | 材质数据块 | 文件字节 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 单体 | 3,918,574 | 346,588 → 311,944 | 1,305 → 907 | 116 → 111 | 24,382,013 → 23,710,328 |
+| 全校 | 4,041,619 | 375,553 → 340,909 | 1,331 → 933 | 126 → 126 | 24,780,180 → 24,275,258 |
+| 构件库 | 29,677 | 29,677 → 29,521 | 70 → 66 | 59 → 59 | 12,747,499 → 12,655,555 |
+
+面数按修改器前的多边形计。存储面数对每个网格只计一次。材质数据块含随构件使用的辅助材质。合并相同几何、面序、材质分配与 UV 的网格，统一两种阴缝和一组拉丝金属的引用，清理无用户旧材质。全校版有五种材质与校内其他模型共用，先拆分 STREAM 的引用再调参。文件大小包含无损重压结果，常规另存会有差异。未测帧率。
+
+逐网格检查只覆盖 STREAM 建筑与构件库，不含摄影台和其他楼栋。单体 1,345,400 条面边、构件库 122,030 条面边均通过米制 UV 检查，允许误差取 0.025 mm 与边长 0.4% 中较大者。非平面四边形按实际三角划分展开。未发现零面积面、松边、相邻双面边绕序冲突、整体负体积网格、完全重复的网格数据或同形同位重复放置。消火栓两组单面丝印共 4,408 条边界边。
+
+单体同网格内有 3,606 对顶点坐标集合完全相同的面，其中 3,595 对法线相反，可能为封闭组件接触面。其余 11 对在北面挑窗、三四层外缘剖切线和南侧转梯，V6.8 已有。为保留封闭构件、开合与分层显示，未直接删面。可在 audit.json 的 review_faces 查零起始面编号。保留 21 个未赋面的历史材质槽。静态重叠检查不覆盖任意部分交叠，活动构件另外执行扫掠和通行回归。
+
+### 从 V6.8 重建与检查
+
+基线 `1ec027f`。在仓库根目录执行，生成并覆盖同名 V6.8.1 文件。使用 Blender 5.3.1，重压另用 Python 3.14 标准库。可跳过重压，CPU 渲染可删去 `-- gpu`。
+
+```powershell
+$streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+foreach ($task in 'stream','thumbs','pack','audit','check','preview') {
+    $script = "scripts/${task}_v6_8_1.py"
+    if ($task -eq 'pack') {
+        python $script
+    } else {
+        & $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P $script -- gpu
+    }
+    if ($LASTEXITCODE -ne 0) { throw "$task failed" }
+}
+```
+
+[构建](scripts/stream_v6_8_1.py) · [材质规则](scripts/surfaces_v6_8_1.py) · [资产缩略图](scripts/thumbs_v6_8_1.py) · [无损重压](scripts/pack_v6_8_1.py) · [盘点](scripts/audit_v6_8_1.py) · [完整回归](scripts/check_v6_8_1.py) · [同机位渲染](scripts/preview_v6_8_1.py)
+
+2026-12-20 使用 Blender 5.3.1 后台回读。[回归与相机记录](previews/V6_8_1/regression.txt) 覆盖两版四层家具、饰面、通行、门扇 13 档和 120 帧动画、6,480 条门头射线、41 个电梯位置、400 个漫游点及 25,960 次外立面探测。另检查构件库索引、驱动、D21 连杆、滑动书写板及消火栓独立追加。系统缩略图缓存写入受限，库内 49 个资产预览已刷新并回读。
+
+## STREAM V6.8 · 可复用构件与通用室内消火栓箱
+
+[独立构件库](models/blender/STREAM_Modules_V6_8.blend) · [单体模型](models/blender/STREAM_V6_8.blend) · 全校模型（已删，见 git 历史）
+
+| 关闭 | 开启 | 建筑内自然光 |
+| --- | --- | --- |
+| ![箱门与标识](previews/V6_8/Cabinet.png) | ![箱内器具](previews/V6_8/Interior.png) | ![梯侧安装效果](previews/V6_8/Installed.png) |
+
+在 Blender 资产浏览器中打开构件库，选择「当前文件」，搜索「消火栓」或「消防栓」。集合原点为背面底边中点，正面朝局部 −Y。需要编辑时用追加方式并关闭集合实例化。选中 `SM_V68_消火栓箱体`，在自定义属性里调节「开度」从 0 到 1，箱门从关闭到外开 90°，文字和五金随门移动。
+
+单体和全校模型沿用首层原箱体的锚点和 560 × 924 mm 正面轮廓，替换旧的浅箱体。白框红芯来自此前的照片判断，箱深、玻璃门、中英标识、手轮、阀体、卷带、水枪、开向与安装细节均为通用造型推定。仅作建筑可视化，未增加其他布点。
+
+构件库保留 V6.4 的 11 个集合和 10 种材质，新增 16 个集合和 12 种材质。所有集合和材质均有内嵌预览。
+
+| 类别 | 新增资产 |
+| --- | --- |
+| 门窗与设备 | D31 双扇门、E02 电梯厅门、深框高窗、室内消火栓箱 |
+| 教室与实验室 | 双人实验台、水槽柜、阶梯教室联排椅、万向抽气罩 |
+| 顶面 | 回廊筒灯、长条平板吊灯、黑板灯、四向嵌顶空调面板、平板灯、深色方形风口、嵌装小筒灯、钟形灯 |
+| 材质 | 消防红烤漆、瓷白粉末涂层、石墨橡胶、阀体黄铜、米白织物水带、白色丝印、灰色横贴墙砖、青蓝与黄色涂料、厅门拉丝板、深灰铝型材、密封条 |
+
+新集合保留原始 UV，并提供每 1.6 m 重复的 `V64_Surface` 投影层供既有饰面复用。墙砖沿用活动 UV 每 1.2 m 重复的原规格。库内文本「V6.8 | 材质索引」列出粗糙度、金属度及映射方式。本次整理限于复用库和新增箱体，未重写全楼既有材质。
+
+### 重建与验收
+
+使用 Blender 5.3.1，在仓库根目录执行。构建读取 V6.7 模型对和 V6.4 构件库，覆盖同名 V6.8 产物。生成字形时需要 Windows 微软雅黑粗体，打开成品无需加载该字体。渲染可在命令末尾加 `-- gpu` 使用 OptiX。
+
+```powershell
+$streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+foreach ($task in 'stream_v6_8','modules_v6_8','preview_v6_8','check_modules_v6_8','check_v6_8') {
+    & $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "scripts/$task.py"
+    if ($LASTEXITCODE -ne 0) { throw "$task failed" }
+}
+```
+
+构件库检查覆盖缩略图、贴图、资产尺寸和本地驱动。模型检查对比两份箱体及其 UV，抽查 13 档开合，检查与阶梯的相交情况，并执行 V6.7 的全楼回归。仅检查箱体和两份模型中对应的箱体数据时，在 `check_v6_8.py` 后加 `-- quick`。
+
+2026-12-20 在 Blender 5.3.1 回读通过。已在空场景单独追加消火栓箱，验证 19 个对象和 13 档开度。单体与全校版通过四层抽查、门动画 120 帧、电梯联动、连续镜头 400 点及两份模型对比。系统缩略图缓存目录写入受限，库内 27 个集合和 22 种材质的预览均已单独回读确认。
+
+## STREAM V6.7 · 全楼教室内景、墙面与吊顶
+
+[单体模型](models/blender/STREAM_V6_7.blend) · 全校模型（已删，见 git 历史）
+
+![一层实验教室](previews/V6_7/1F_N2.png)
+
+四层平面逐间完成墙面、地面、吊顶、灯具和房门。做法先对照校区实景，照片没有覆盖的部分标为推定。默认相机为 `V6.7 | 1F_N2`，在「整楼」视图层可切换同前缀的其他机位。
+
+### 实景依据与处理
+
+| 照片或文字 | 可辨特征 | 处理 |
+| --- | --- | --- |
+| [启用报道的教室正面](http://lzimg.vojs.cn/images/20228301661855601806_160.jpg)、[空调案例的教室后墙](https://www.vkhvacr.com/detail/45305.html) | 白色片状格栅、黑色龙骨，1.3 米高灰色横贴墙砖，长条平板吊灯，三盏黑板灯 | 全部教室采用。片距按墙砖比例估为 250 毫米 |
+| [同一案例的实验室顶面](https://www.vkhvacr.com/detail/45305.html)，正文写明实验室为格栅吊顶，配四向嵌顶空调 | 嵌顶空调、方管立柱和万向抽气罩 | 全部教室配嵌顶空调。一层六间图上画有水槽的教室加抽气罩与水槽柜 |
+| 侯博文摄[四层天窗下](https://s.lingganlb.com/db/eda15e5776aab0ea502a0d5cc8f524.jpg)、[天桥](https://s.lingganlb.com/80/3b07f0733566d70946a62d7cf38df7.jpg) | 四层教室门凹口为黄色，高窗为黑框五扇，廊下有钟形灯和深色方形风口 | [四层回廊](previews/V6_7/4F_Atrium.png)按此处理 |
+| 侯博文摄[中庭侧望](https://s.lingganlb.com/af/6d9fb69e978ba05c1027287c4da432.jpg)、[大阶梯对景](https://s.lingganlb.com/f9/24071acb80e4c776c9c5d7193f9243.jpg) | 二层北楼梯西侧门凹口为青蓝色，二、三层高窗为两组“窄、宽、窄” | 只在照片可见处刷青蓝色。V6.5、V6.6 的八等分高窗改为六扇 |
+| 四张平面图 | 高窗、桌位、讲台、门位 | 走廊高窗按图上符号开设，桌椅行列逐间按图录入 |
+
+V6.3 和 V6.5 的两间二层样板教室原为平板吊顶和木饰面墙，与上述照片不符，已改为同一做法。外窗由外观占位的深蓝色块换成透明玻璃。
+
+### 教室
+
+- [一层](previews/V6_7/1F_S3.png)十三间教室、两间[阶梯教室](previews/V6_7/1F_Hall_E.png)，[二层](previews/V6_7/2F_W1.png)十一间教室、一间阶梯教室，均按图布置桌椅。
+- 三层画有桌椅的五间（[W2](previews/V6_7/3F_W2.png)、S1、S2、[S3](previews/V6_7/3F_S3.png)、S4）和四层两间（[E1](previews/V6_7/4F_E1.png)、E2）已布置。
+- 其余教室图上没有家具，只做装修、讲台和白板，[保持空室](previews/V6_7/3F_N2.png)。
+
+### 待核实
+
+- 校区教室照片没有标注楼栋和房间号。STREAM 楼内各教室是否统一采用这套墙砖和格栅，需要现场照片确认。
+- 实验台、水槽柜、阶梯教室座椅、卫生间和辅助房间没有实景，样式为推定。卫生间只做墙地面与吊顶，未做隔间和洁具。
+- 三层门凹口的颜色在照片中无法辨认，保持白色。四层东、西、南侧的黄色由北侧类推。
+- 二层平面在 1175–1234 × 785–823 像素处画有小间门，旧模型在该处为实墙，本轮未改。
+- 一层大阶梯下的门洞仍被实心梯体占满。本轮封住 C2 教室一侧，梯侧保持原样。东侧楼梯间的室外门已补，山墙砖面没有开洞。
+
+### 图纸校正
+
+补齐 787、918、1177、1307 轴的短墙和四层西南教室隔墙。改正卫生间门位、三层东北大房间、一层 694 轴多余隔墙等旧白模误读。南立面墙角与山墙之间约 0.29 米的空洞已封闭。
+
+以 V6.6 的 `5a5efde` 为基线。[构建脚本](scripts/stream_v6_7.py)从 V6.6 生成两份模型和预览，[房间识别](scripts/interior_plan.py)由墙体盒体自动划分房间并找出未装修面，[座席表](scripts/classroom_layouts.py)记录逐间行列。各层吊顶与灯具放在独立集合，分层白模视图不显示，便于俯视室内。[检查脚本](scripts/check_v6_7.py)回读两份文件，核对网格、依据、每间教室的墙顶地、家具与墙柱、房门 13 个开启角度、门洞与走廊通行，并复核此前的门、电梯、路线和立面。V6.3.1 与 V6.5 中针对旧吊顶的断言随旧构件一并停用。
+
+```powershell
+$streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+& $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_7.py
+& $streamBlender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_7.py
+```
+
+## STREAM V6.6 · 二层回廊、门窗与内侧电梯
+
+[单体模型](models/blender/STREAM_V6_6.blend) · 全校模型（已删，见 git 历史） · [大阶梯经北廊进入电梯的连续漫游](previews/V6_6/Walk.mp4)
+
+![二层北廊及内侧电梯](previews/V6_6/Arcade.png)
+
+### 查看电梯
+
+电梯在中庭西北侧，厅门朝北廊。切到「整楼」视图层，选择相机 `V6.6 | Lift` 或 `V6.6 | Cab`。[厅门与呼梯面板](previews/V6_6/Lift.png) · [轿厢内部](previews/V6_6/Cab.png)
+
+1. 在第 1 帧选中 `GEO-V6.6 E02 电梯门套与厅外面板`，打开对象自定义属性。
+2. 调整「二层位置」。0 和 1 分别停靠一层和二层。中间值移动同一个轿厢，两层厅门均关闭。
+3. 停靠后调整对应楼层门套的「开度」，或播放原有 120 帧演示。第 46 帧可看到停靠层开门。恢复默认时把开度和二层位置都调回 0。
+
+井道位置依据内嵌首层和二层平面。厅门、轿厢及按钮沿用一层示意，按钮只做外观，升降和开门由模型属性控制。本次只演示一、二层。
+
+### 本轮范围与依据
+
+| 部位 | 对照与处理 | 仍待核实 |
+| --- | --- | --- |
+| [大阶梯对景](previews/V6_6/Landing.png)、[北楼梯间](previews/V6_6/Stairs.png) | 据侯博文摄[中庭侧望](https://s.lingganlb.com/af/6d9fb69e978ba05c1027287c4da432.jpg)和[大阶梯对景](https://s.lingganlb.com/f9/24071acb80e4c776c9c5d7193f9243.jpg)，移除旧展示橱窗和示意文字，改为深框高窗，补楼梯间双门和门顶指示 | 窗台标高、分格和门型细部，西段高窗按相邻开间推定 |
+| [西廊](previews/V6_6/West.png)、[南廊](previews/V6_6/South.png)、[东廊](previews/V6_6/East.png) | 据二层平面 `stream_68.jpg` 校正门位和墙段。东侧旧门洞与柱子冲突，改至图示侧墙。延伸灰色地面、墙脚、平顶和筒灯 | 各翼材料、开向、五金和灯位属推定。既有教室保持原样，本轮未添加课桌椅或教学设备 |
+| [东南退台](previews/V6_6/Corner.png)、[平台门](previews/V6_6/Platform.png) | 接通窗墙末端与东山墙，按平面在原窗墙中补两组玻璃双门。保留室外平台 | [外梯实景](https://s.lingganlb.com/f0/e161c1041d864ac28e1e42564191b1.jpg)有遮挡，窗框和门型沿用南入口做法 |
+
+以 V6.5 的 `fb008ff` 为基线。[构建脚本](scripts/stream_v6_6.py) 输出两份模型和静帧。[检查脚本](scripts/check_v6_6.py) 从磁盘回读，核对四翼环路、46 组新平开门、井道与门槛、高窗、顶灯和四面外墙，并运行 V6.5 检查。[漫游脚本](scripts/walk_v6_6.py) 生成 20 秒、每秒 20 帧的连续镜头，预览补光和镜头开门动作不写回源文件。通行检查针对 Blender 场景。
+
+## STREAM V6.5 · 二层北侧空教室与首层西北转角
+
+[单体模型](models/blender/STREAM_V6_5.blend) · 全校模型（已删，见 git 历史） · [两扇门与走廊高窗](previews/V6_5/Doors.png) · [吊顶](previews/V6_5/Ceiling.png) · [窗台](previews/V6_5/Sill.png) · [门套](previews/V6_5/Entry.png) · [室内全景](previews/V6_5/Classroom.png)
+
+![北窗、地面与吊顶](previews/V6_5/Windows.png)
+
+二层只处理北侧楼梯间西邻的一间教室。单体默认相机为 `V6.5 | Classroom`，新增构件在集合 `V6.5 | 2F 北侧教室内装` 中。室内留空，不放桌椅、讲台和教学设备。V6.4 已有的另一间样板教室保持原样。
+
+| 依据 | 模型处理 | 待核实 |
+| --- | --- | --- |
+| 内嵌二层平面 `stream_68.jpg` 横向 658 至 787 像素开间及原有柱网 | 保留东侧柱角和北面窗框分格，补齐两扇门、墙面、踢脚、窗台和窗头。第 1 帧可单独调节 D27、D28 的开度 | 门型、开启方向、五金和窗台高度 |
+| 侯博文摄[北廊远景](https://s.lingganlb.com/af/6d9fb69e978ba05c1027287c4da432.jpg)及[大阶梯对景](https://s.lingganlb.com/f9/24071acb80e4c776c9c5d7193f9243.jpg) | 参考照片可见的深框高窗，在两扇门间的凹位开窗 | 远景不能确认本开间分格、窗宽和标高 |
+| 同层既有样板做法，缺少该室近照 | 米灰地面、浅色墙面、分格吊顶、悬吊线灯及风口均标注推定 | 实际材质、颜色、吊顶高度、灯具与风口位置 |
+
+### 首层西北转角
+
+![首层窗下墙、窗间墙和西山墙转角](previews/V6_5/Northwest.png)
+
+原模型的首层北窗下方和西端转角敞开。按内嵌首层平面 `zhzx_yuhua_stream.jpg` 和[北侧实景 40](https://s.lingganlb.com/41/12e097cb224f7071ac49c06dc53312.jpg)，把窗下墙、窗间墙和西山墙转角连成一体，按三间教室分窗。原有上层百叶和入口保留。照片下沿有遮挡，窗台高度沿用原模型，窗框分格和墙厚为估算。切到「整楼」视图层，选择相机 `V6.5 | Northwest` 可复查。
+
+[构建脚本](scripts/stream_v6_5.py) 读取 V6.4 两份源文件。预览补光只在保存后使用。[检查脚本](scripts/check_v6_5.py) 重新打开单体和全校模型，核对室内 306 个位置的地面和顶部净空、门扇开合、窗洞、灯位、网格和材质，并复查 V6.4 已有内容。首层从北面和西面检查外墙连续性，从室内外双向核对 36 块玻璃。
+
+## STREAM V6.4 · 中庭材质样板与构件库
+
+[单体模型](models/blender/STREAM_V6_4.blend) · 全校模型（已删，见 git 历史） · [独立构件与材质库](models/blender/STREAM_Modules_V6_4.blend)
+
+![大阶梯灰褐色座板、浅色踏步与竖格栅](previews/V6_4/Steps.png)
+
+[天窗与中庭全景](previews/V6_4/Skylight.png) · [首层日光](previews/V6_4/Daylight.png) · [回廊栏板](previews/V6_4/Gallery.png) · [格栅](previews/V6_4/Screen.png) · [扶手](previews/V6_4/Rail.png)
+
+基线为 V6.3.2（`0d5fb03`）。本批按[灵感 LAB 项目图库](https://lingganlb.com/index/index/detail.html?code=A7727274874615664247)中侯博文拍摄的六张实景，处理首层中庭、大阶梯及中庭可见的桥侧、格栅和栏杆。照片仅供比对，未用作贴图。单体默认相机为 `V6.4 | Steps`，全校版保留总览。打开「整楼」视图层可切换同名相机。
+
+| 照片和可辨特征 | 本批处理 | 仍需核实 |
+| --- | --- | --- |
+| [33 大阶梯](https://s.lingganlb.com/f9/24071acb80e4c776c9c5d7193f9243.jpg)和[29 中庭](https://s.lingganlb.com/af/6d9fb69e978ba05c1027287c4da432.jpg)可辨灰褐座板、板后浅色窄带与暖木色扶手 | 10 级共 40 片座板顺长边排纹。缩短板后缘，保留标高、前沿、梯体和扶手 | 座板覆盖原进深的 60% 为视觉估计。树种、饰面基材和接缝尺寸未知 |
+| [31 通高中庭](https://s.lingganlb.com/29/218b03b37d0e25b8d8d6a3989e80e3.jpg)及 33 显示灰色连续地坪、浅色踏面和均匀浅色墙柱 | 首层主铺装、回廊与旧分带改用同一细粒表面。墙裙和柱脚与墙柱同色，保留旧网格、边线和名称 | 照片不足以区分水磨石、混凝土或其他做法。未增加孔洞、破损或污渍 |
+| [30 仰视](https://s.lingganlb.com/ce/bb03f3cdaca2291da77f561d70e610.jpg)及 29、31 显示偏暖的竖格栅、微反光的白色桥侧与细缝 | 四层中庭竖片共用同一材质，纹理沿高度。大块桥侧用着色器表现细竖缝，桥底沿用旧分缝 | 桥侧分缝周期暂按 1.2 m，实际模数及板材未知 |
+| [34 天窗下](https://s.lingganlb.com/db/eda15e5776aab0ea502a0d5cc8f524.jpg)与[35 天桥](https://s.lingganlb.com/80/3b07f0733566d70946a62d7cf38df7.jpg)可见通透栏板、略青的端面及银色扶手夹具 | 玻璃、端面、金属分别着色，栏板透射使用 Principled BSDF，阴影采用简化透光 | 折射率 1.50、粗糙度和色值为渲染参数，未实测 |
+
+原照片未覆盖样板教室和全部楼层。既有北廊展板、教室陈设、梯侧箱体和部分开口仍有推定内容。上部桥位、柱网和天窗的几何差异留待结合剖面复核。本批未将中庭做法推广至其他房间或楼栋。
+
+### 材质与预览
+
+10 种 `MAT_V64_` 材质均记录原图链接、可见特征和估算说明。41 个网格新增 `V64_Surface` 平铺 UV，1 UV 单位对应 1.6 m，旧 UV 保留。座板、扶手、格栅和踏面为 640 px/m，地坪为 960 px/m。平铺坐标允许越界和重复，未制作引擎烘焙用光照 UV。
+
+| 同一机位 | 弱展示补光 | 关闭全部非太阳灯光对象 |
+| --- | --- | --- |
+| 首层中庭 | [Forum](previews/V6_4/Forum.png) | [Forum_NoFill](previews/V6_4/Forum_NoFill.png) |
+| 阶梯 | [Steps](previews/V6_4/Steps.png) | [Steps_NoFill](previews/V6_4/Steps_NoFill.png) |
+| 座板近景 | [Seat](previews/V6_4/Seat.png) | [Seat_NoFill](previews/V6_4/Seat_NoFill.png) |
+
+三组对照图采用相同太阳方向、强度和曝光。弱补光档为原面光功率的 3.5%。无补光档保留太阳、环境光及自发光表面。日照方向按 33 的光影效果拟合，未做具体日期的日照模拟。两份模型保存原灯光，直接按 F12 与上述预览有差别。
+
+### 独立构件库
+
+在 Blender 5.3 资产浏览器选择「当前文件」。库内有 11 个集合资产和 10 种材质，均有内嵌缩略图。集合属性记录包围盒尺寸、来源及插入点。需要编辑零件时使用追加并取消集合实例化。
+
+| 构件 | 插入与操作 |
+| --- | --- |
+| D21 平开门、W02 固定玻璃与上亮 | 门洞底中、入口中轴楼面。门套或门扇的「开度」取 0–1，保留闭门器联动，已解除对整楼演示的依赖 |
+| 梯中扶手、灰褐座板 | 包围盒底中。沿用样板坡度和首级梯形板，换梯段后需复核 |
+| 明装筒灯、条形风口、吊顶单板 | 灯具风口取安装面中心，吊顶板取可见面中心。板型来自推定教室吊顶 |
+| 课桌、课椅、多媒体讲台、组合白板 | 桌椅和讲台取落地中心，白板取贴墙底中。横移书写板沿局部 X 从 0 移至 −2.13 m |
+
+### 重建与验证
+
+在仓库根目录执行。构建脚本读取 V6.3.2，重写 V6.4 模型和 11 张预览。改用 `-- draft gpu` 只出草图，`-- saveonly` 只保存模型。构件脚本读取 V6.4 单体，重新生成并回读独立库。无 OptiX 时去掉 `gpu`。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_4.py -- gpu
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_4.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/modules_v6_4.py -- gpu
+```
+
+Blender 5.3.1 回读结果通过。每份模型检查 53,054 条 UV 边、80 个座板与后部台面采样点，并重跑 V6.3.2 的门控、踏步、桌椅、白板及 440 个漫游机位检查。两份模型的材质节点、打包贴图和新增 UV 一致。独立库另验 13 个门扇及白板位置、闭门器、贴图与 21 个内嵌预览。未运行游戏引擎测试。
+
+## STREAM V6.3.2 · 首层中庭与二层排座教室
+
+[单体模型](models/blender/STREAM_V6_3_2.blend) · 全校模型（已删，见 git 历史） · [22 秒第一人称漫游](previews/V6_3_2/Walk.mp4)
+
+![二层教室望向东侧教学墙](previews/V6_3_2/Classroom.png)
+
+[首层中庭](previews/V6_3_2/Atrium.png) · [回廊底面](previews/V6_3_2/Soffit.png) · [梯侧箱体](previews/V6_3_2/Cabinet.png) · [D22 东侧](previews/V6_3_2/D22.png) · [教学墙](previews/V6_3_2/Teaching.png) · [讲台操作面](previews/V6_3_2/Console.png)
+
+从 V6.3.1 两份模型及独立教室资产包派生，保留基线。单体默认机位为 `V6.3.2 | Classroom`，全校版保留总览，在「整楼」视图层切换同名机位。两份文件均可独立打开。
+
+| 区域 | 已完成 | 依据与待核项 |
+| --- | --- | --- |
+| 中庭回廊底 | 三段板底共 17 盏明装筒灯、14 个条形风口。灯具沿用二层网格，百叶风口共用一个网格 | [灵感LAB 项目照片](https://lingganlb.com/index/index/detail.html?code=A7727274874615664247) 30、31、33 可见相似构件。排位、尺寸和间距为估算 |
+| 首级座阶旁 | 白框红芯箱体置于木格栅空段，避开座阶 | 照片 29、31 中可见箱体。可能为消防箱，具体类型和位置待核，仅制作外观 |
+| 梯下 | 在旧洞中心线 Y=32.50 m，从东侧分别在 Z=4.60、5.80、6.30 m 向西检查，均命中实心梯体 | 一层平面门位在斜墙。剖透视 `stream_41.jpg` 未标明该处净高，保留原结构，暂不可通行 |
+| D22 | 向东延伸涂层、踢脚和金属收边至相邻洞口，消除 X=48.22 m 处竖向错台 | 沿用原面层厚度及 V4 洞口边线 |
+| 北侧教室 | 改为面向东墙的 4 排座位，每排 3 组，每组 4 席。48 张课桌和 48 把课椅使用共享 LOD1 网格。保留窗下柜和木饰面，装入 LOD0 讲台和组合白板 | 二层平面 `stream_68.jpg` 的 3-8 至 3-9 轴间可数出 48 个座位。按校区款式用单人课桌拼组，实际桌型、排距、设备配置及房间用途待核 |
+
+在 Blender 中选中「横移书写板」，局部 X 从 0 移至 −2.13 m 可遮住屏幕。门控仍为第 1 帧关闭、第 46 帧全开。漫游另用脚本临时创建相机，保持第 46 帧开门状态，从首层中庭上大阶梯，经二层北廊和 D21 进入教室。视高约 1.62 m，960 × 540，20 fps。该预览使用 Blender 展示补光，未测试游戏引擎。
+
+### 构建与验收
+
+在仓库根目录执行。第一条命令会重写 V6.3.2 双模型及七张正式预览。用 `-- draft gpu` 只生成草图，用 `-- saveonly` 只保存模型。无 OptiX 时可去掉 `gpu` 参数。漫游的中间帧位于工作区 `build/walk632`。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_3_2.py -- gpu
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_3_2.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/walk_v6_3_2.py -- gpu
+ffmpeg -y -framerate 20 -i ../build/walk632/%04d.png -frames:v 440 -c:v libx264 -preset medium -pix_fmt yuv420p -crf 16 -movflags +faststart previews/V6_3_2/Walk.mp4
+```
+
+Blender 5.3.1 已回读两份模型。通过 40 处踏步与座阶、6480 条门头射线、120 帧门控、13 个门扇扫掠角、楼面与留空、二层顶部及成对几何、变换、UV、材质分配和打包贴图检查。旧脚本默认仍验证六组实验桌和 36 把座椅。V6.3.2 调用时切换到新布局，逐席核对桌椅朝向、间距及高度。另通过 31 个板底构件、箱体与阶梯、24 处 D22 饰面、13 个白板位置和 440 个漫游机位检查。
+
+## STREAM V6.3.1 · 样板区顶部与可见设备
+
+[单体模型](models/blender/STREAM_V6_3_1.blend) · 全校模型（已删，见 git 历史） · [梯顶仰视](previews/V6_3_1/Soffit.png) · [教室顶部](previews/V6_3_1/Ceiling.png) · [吊顶与窗头近景](previews/V6_3_1/Junction.png) · [D22 门头](previews/V6_3_1/Doorhead.png) · [关闭展示补光](previews/V6_3_1/Corridor_NoFill.png)
+
+![二层北廊向东，明装筒灯、吊挂疏散指示与墙顶阴缝](previews/V6_3_1/Corridor.png)
+
+V6.3.1 只处理 V6.3 样板区的顶部，范围包括梯顶回廊、二层北廊和北侧教室。新增构件放在「V6.3.1 | 2F 顶部与可见设备」集合，教室吊顶仍在「V6.3 | 北侧教室样板」。每个对象的自定义属性都记录了依据、可信度和未核实项。单体默认相机为 `V6.3.1 | Corridor`，两份模型都可以切换到 Soffit、Ceiling、Junction 和 Doorhead。
+
+| 构件 | 数量与做法 | 依据与可信度 |
+| --- | --- | --- |
+| 明装筒灯 | 24 盏，直径 0.11 m，高 0.12 m，共用一个网格。北廊沿 V6.3 线灯原列位布置，梯顶回廊补两排 | [灵感LAB 中庭照片](https://lingganlb.com/index/index/detail.html?code=A7727274874615664247) 30、31、33、35（侯博文摄）中，回廊底面可以直接看到同类灯具。北廊没有实景照片，位置和间距为推定 |
+| V6.3 北廊线灯 | 18 条全部移除，墙裙保留。对象改名为「GEO-V6.3 北廊 \| 墙裙」 | 照片中找不到依据 |
+| 喷淋头、感烟探测器 | 22 个、9 个，分别共用网格，装在 3F 板底和教室吊顶上 | 照片无法辨认。属于通用占位，没有按规范布置，型号和系统均未核实 |
+| 疏散指示、应急照明 | 教室两门内各一块，北廊吊挂两块，壁装应急灯两盏 | 灵感LAB 29 的远处走廊可以看到绿色疏散指示，样式沿用 V6.2 W01。应急灯为通用占位 |
+| 墙顶阴缝 | 沿北廊、教室南墙走廊面和梯顶东侧隔墙设置，宽 12 mm，高 20 mm | 沿用 V6.1 首层做法，属于推定 |
+| 斜桥底分块缝 | 3F 和 4F 斜桥底，模数 1.2 m | 灵感LAB 29 中斜桥底分块可以直接看到。模数为推定 |
+| 教室吊顶 | 沿用 V6.3 分格。吊灯移到分格缝上，4 个风口移到板中，补三面边角线和北窗窗头封板 | 教室没有实景，与 V6.3 一样为推定 |
+| D21、D22 门头 | 补齐门洞上方的 3 mm 涂料面层，消除竖向错台 | 与 V6.3 门侧墙面同厚、同标高 |
+
+照片核对和逐项可信度另有记录，在工作区的 `build/v63x_baseline/REFERENCES.md`。1F 中庭顶面的筒灯、风口以及梯侧疑似消火栓箱留到下一批。教室的桌椅布置与二层平面中的成排课桌不一致，暂保留 V6.3 的做法，待核实用途。D22 东侧 x 48.22 处，V6.3 墙面面层与 V4 墙之间仍有一条竖缝。
+
+### V6.3.1 构建与复核
+
+在仓库根目录用 Blender 5.3 执行。构建读取 V6.3，写出两份 V6.3.1 模型和六张预览，不覆盖 V6.3。命令末尾可加 `-- draft` 只出草图，`-- saveonly` 只保存模型，`-- gpu` 使用 OptiX。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_3_1.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_3_1.py
+```
+
+复核脚本在新文件上重跑 V6.3 的全部检查，包括门头射线、楼面、留空、北窗、通行路线、120 帧开合和 13 个扫掠角。之后逐项检查新增内容：
+
+- 新增对象的流形、UV、依据属性和视图层，以及两份模型逐对象一致。
+- 重复构件共用网格，每个顶部设备都贴合安装面。
+- 新增构件都不低于楼面以上 2.4 m。
+- 教室吊灯落在分格缝上，风口不跨缝，窗头已封闭。
+- 两处门头面层连续。
+- 展示补光未被改动。
+
+预览中的 `Corridor_NoFill` 关闭了 V6.3 的展示补光，用来检查材质。以上检查只在 Blender 场景内进行。
+
+## STREAM V6.3 · 二层回廊与北侧教室样板
+
+[单体模型](models/blender/STREAM_V6_3.blend) · 全校模型（已删，见 git 历史） · [桌椅近景](previews/V6_3/Desk.png) · [教学墙](previews/V6_3/Board.png)
+
+![二层北侧教室，从西南入口望向讲台和北窗](previews/V6_3/Studio.png)
+
+从[大阶梯顶](previews/V6_3/Landing.png)走上[二层北廊](previews/V6_3/Gallery.png)，沿地面嵌条找到[展示橱窗](previews/V6_3/Arrival.png)。左右两侧分别是 D21 和 [D22](previews/V6_3/Entry.png)。单体默认相机为 `V6.3 | Studio`，全校保留总览相机。两版都可以在「整楼」视图层切换同名相机。第 1 帧关门，第 46 帧全开，手调方法见 V6.2。现有 18 组门，共 27 扇平开门和 2 扇电梯门。
+
+| 区域 | 依据与建模范围 |
+| --- | --- |
+| 回廊 | 沿 V4 楼板洞口、V5 栏座铺设水磨石，梯顶斜切收边。结构面 Z 为 9.150 米，铺装面为 9.162 米。补充北廊墙裙、线灯和展示橱窗。西、南、东侧以地面为主，其他房间仍保留白模。 |
+| 教室 | 参照[二层平面](https://s.lingganlb.com/fa/475c1cb7b9fe417bf7ec98d17554c0.jpg)中北楼梯间以东、正对大阶梯的一间教室，沿用两个门洞和北侧窗框、百叶。样板设置六张共用桌、36 把椅子、三联黑板、讲台、矮柜和吊灯。桌椅共用网格，可分别移动。房间用途、标识、人数、门向、材质及照明均为推定。 |
+| 首层待核 | [一层平面](https://s.lingganlb.com/98/bdac902d967a42a726fbd88c2d6e34.jpg)的梯下双扇门位于斜墙。V4 在东侧直墙留洞，梯体仍为实心。保留原几何，在「GEO-V4 1F \| 东侧及东内区隔墙」中记录差异。该处暂不可通行。 |
+
+### V6.3 构建与复核
+
+在仓库根目录用 Blender 5.3 执行。构建读取 V6.2.1，覆盖两份 V6.3 和七张预览。手动编辑过的 V6.3 请先另存。构建命令末尾可加 `-- draft` 只输出草图、`-- saveonly` 只保存模型，或 `-- gpu` 使用 OptiX。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_3.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_3.py
+```
+
+复核脚本重新打开单体与全校模型，比较新增集合的网格、位置、源 UV 和材质分配。检查 14 处地面、两处填缝、四处留空、北窗与六张桌面，沿梯顶至两门和教室内通道分高度发射射线。检查 120 帧开合和 13 个角度的门扇相交情况，并复跑前版门头与大阶梯检查。范围限于 Blender 场景抽样。
+
+## STREAM V6.2.1 · 南侧外梯平台门与门顶修正
+
+[单体模型](models/blender/STREAM_V6_2_1.blend) · 全校模型（已删，见 git 历史） · [平台关门](previews/V6_2_1/Landing1.png) · [平台开门](previews/V6_2_1/Landing36.png) · [门头近景](previews/V6_2_1/Header1.png)
+
+![沿南侧外梯上行望向三层双扇门](previews/V6_2_1/Ascent1.png)
+
+打开单体时，默认相机对准三层平台 S31。第 1 帧关闭，第 46 帧全开。可在物体属性中调整门扇或门套的「开度」，控制方式同 V6.2。两份模型共有 16 组可开合门，包含 25 扇平开门和 2 扇电梯门。
+
+| 位置 | 核对依据与改动 |
+| --- | --- |
+| 三层 S31 | [二层平面](https://s.lingganlb.com/fa/475c1cb7b9fe417bf7ec98d17554c0.jpg)与[三层平面](https://s.lingganlb.com/aa/8fef37698f8782b450d5c48add14af.jpg)可见红色折返梯及上下平台。三层图下方中部、标高 9.485 的平台右上角有双扇门开启弧线。沿 V4 既有洞口安门，面向楼内时在右手边，向南侧平台开启。楼面模型 Z 为 13.65 米，沿用约 1.55 米的描图洞宽。 |
+| [首层 S11–13](previews/V6_2_1/South1.png) 与[二层 S21–22](previews/V6_2_1/Platform26.png) | 参照[南立面](https://s.lingganlb.com/96/3d0dd899831774cf23ae0a8af5408d.jpg)和[入口实景](https://s.lingganlb.com/f0/e161c1041d864ac28e1e42564191b1.jpg)的深色框、透光玻璃。沿用旧门位和固定窗，将静态扇替换为独立平开扇。三层门被挑窗和外墙遮挡，暂按同楼入口做法推定。 |
+| [中庭楼梯间](previews/V6_2_1/Stair1.png)与[西廊](previews/V6_2_1/West1.png) | [侯博文实景图集](https://www.archiposition.com/items/20230106084609)中，从中庭可辨认深色平整门扇，无法确认木纹和门芯。移除明显的橡木纹，按灰褐色哑光面处理。电梯金属饰面仍为估算。 |
+
+平开门顶活动间隙由 17 毫米改为 3 毫米，增加 16 毫米搭接的门挡和密封条，抬高闭门器连杆和导轨。电梯门原有 34 毫米搭接。以上均为建模尺寸，未经实测。
+
+### V6.2.1 构建与复核
+
+使用 Blender 5.3 在仓库根目录运行。构建从 V6.2 读取并覆盖两份 V6.2.1 文件和八张预览。追加 `-- saveonly` 跳过渲染，`-- draft` 只生成草图，`-- gpu` 使用 OptiX。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_2_1.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_2_1.py
+```
+
+检查每份模型的 6,480 条门头射线、外梯平台地面与开向、120 帧开合、13 个角度的相交情况及几何与 UV 一致性。检查范围限 Blender 场景。
+
+## STREAM V6.2 · 首层可开合门与北入口窗墙
+
+[单体模型](models/blender/STREAM_V6_2.blend) · 全校模型（已删，见 git 历史） · [12 秒演示](previews/V6_2/Doors.mp4) · [关闭](previews/V6_2/Closed.png) · [全开](previews/V6_2/Open.png) · [西廊](previews/V6_2/West.png) · [执手](previews/V6_2/Handle.png) · [闭门器](previews/V6_2/Closer.png) · [电梯](previews/V6_2/Lift.png)
+
+![北入口三组玻璃双门](previews/V6_2/Entrance.png)
+
+打开单体文件，默认相机对准 D05。按空格播放 4 秒循环，或拖动时间线到第 1、28、46、120 帧查看关闭、半开、全开和回位。全校版保留全景相机，可切换至 `V6.2 | Stair`。演示视频用三个机位分段展示，关门部分用开门画面倒放。
+
+在第 1 帧选中门扇，展开 **物体属性 → 自定义属性 → 开度**。0 为关闭，1 为全开，选中门套可联动整组。门扇、门套和演示取最大值。要在任意帧手调，先取消 `CTRL-V6.2 | 开合演示` 的「启用」。恢复默认时将手调值归零。无需加载插件或启用 Python 自动执行。
+
+| 编号 | 位置与动作 | 参考及限制 |
+| --- | --- | --- |
+| D01–D03 | 西廊三扇单门 | 按一层平面布置，窄观察窗参考上层回廊远景 |
+| D04 | 东侧单门 | 暂沿用 V6.1 东侧通道门洞，位置待核。梯后另一处开口保持原状 |
+| D05、D06 | 北楼梯间双门和转角单门 | 正面改为一樘深褐双门、浅墙和深色踢脚。补回两处多余开口的墙面，侧门按平面开在东侧 |
+| N01–N03 | 北入口三组玻璃双门 | 首层中段窗墙断开，设置固定侧窗、上亮、铝框及双面拉手 |
+| E01 | 西侧电梯中分门 | 井道位置按平面，门与轿厢内装为示意，轿厢不升降 |
+
+10 组共 15 扇，位于「V6.2 | 1F 中庭门窗」。13 扇平开门以合页中心为局部 Z 轴，最大转角 90°，闭门器连杆与滑块联动。电梯两扇沿局部 X 轴反向平移。游戏按键、碰撞和导航留待引擎分支。
+
+外观参考[有方项目图集](https://www.archiposition.com/items/20230106084609)中侯博文拍摄的通高中庭、中庭与大阶梯实景。位置依据[东南大学建筑设计研究院一层平面](https://s.lingganlb.com/98/bdac902d967a42a726fbd88c2d6e34.jpg)，原图也内嵌在模型中。近距离木纹、玻璃分格、五金规格、开度和照明均按可见信息估算。首层其他区域和上层门窗尚未批量改造。
+
+### V6.2 构建与复核
+
+在仓库根目录使用 Blender 5.3。构建会从 V6.1 覆盖两份 V6.2 和七张静帧，手工修改后请先另存。追加 `-- saveonly` 可跳过渲染，`-- draft` 只渲染草图，`-- gpu` 使用 OptiX。视频独立制作。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_2.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_2.py
+```
+
+复核脚本重新打开两份文件，检查 120 帧运动、独立调节、连杆长度、开关状态下的通道和 13 个开门角度下门扇与相邻门扇、墙柱及窗框的相交情况。对比新增网格、UV、材质分配及贴图，抽查 8 处铺装和 40 处踏步与座阶。
+
+## STREAM V6.1 · 首层中庭铺装与墙面
+
+[单体模型](models/blender/STREAM_V6_1.blend) · 全校模型（已删，见 git 历史） · [西侧通道](previews/V6_1/West.png) · [墙脚与过门石](previews/V6_1/Plinth.png) · [地坪嵌条](previews/V6_1/Joint.png) · [楼梯交界](previews/V6_1/Paving.png)
+
+![首层中庭望向大阶梯](previews/V6_1/Forum.png)
+
+保留 V6 的墙线、柱网、楼梯和结构楼面。首层中庭采用 800 毫米方形水磨石铺装，沿斜梯裁切，以深色石带与金属条区分通道。结构面标高为 4.150 米，铺装面为 4.162 米。暖白墙面搭配石材墙裙、炭灰踢脚线和金属压条，柱脚、格栅转角、梯脚和 8 处门洞分别收边。
+
+首层新增网格位于「V6.1 | 1F 中庭饰面」，回廊下缘位于「V6.1 | 2F 回廊下缘」。原有首层木格栅增加 UV，复用内嵌橡木贴图。水磨石贴图已打包。材料、拼缝、尺寸与节点做法是设计推测。东侧梯后的原有开口位置待核，维持原状。门扇、室内家具和其他楼层装修留待后续版本。
+
+### V6.1 构建与复核
+
+在仓库根目录用 Blender 5.3 执行。第一条命令读取仓库内的 V6，重新生成并覆盖两份 V6.1 和五张正式预览。手工修改后请先另存。追加 `-- draft` 可只渲染草图。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6_1.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6_1.py
+```
+
+复核脚本对比两份模型的新增网格、UV、材质分配和内嵌贴图，抽查铺装、砖缝与墙脚，并在 8 个门洞中心的三个高度检查遮挡。另复用 V6 检查，核对 40 处踏步与座阶高度。检查范围为 Blender 场景。
+
+## STREAM V6 · 中庭大阶梯
+
+[单体模型](models/blender/STREAM_V6.blend) · 全校模型（已删，见 git 历史） · [扶手近景](previews/V6/Rail.png) · [面层近景](previews/V6/Detail.png)
+
+![首层视角](previews/V6/Steps.png)
+
+V6 保留 V5 梯体，替换踏面和座面，增加平台拼缝、防滑条、金属收边与扶手五金。木纹和石材贴图已打包。分格、材料和构件尺寸属于近景设计，未做现场测绘。三处相机使用 Blender 展示光。其余区域保留 V5 进度。
+
+### V6 构建与复核
+
+在仓库根目录用 Blender 5.3 执行。第一条命令会从仓库内的 V5 重新生成并覆盖两份 V6 和正式预览。手工修改后请先另存。只需渲染草图时在第一条命令末尾追加 `-- draft`。
+
+```powershell
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/stream_v6.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_v6.py
+```
+
+复核覆盖本次大阶梯的 40 处面层高度、8 个对象的网格和 UV，以及两张内嵌贴图。游戏碰撞、光照与运行性能待引擎分支验证。
+
+## 旧首页摘要与后续迭代
+
+以下两段原在 README，已被替换，只作留档。现在的安排见 [交接计划](AGENT_HANDOFF_PLAN.md)。
+
+### 首页进度摘要（至 V6.9.3 和全校 0.2.0）
+
+**当前进度**　第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已完成。V6.9 补齐四层饰面交界，按实景加教室陈设、门牌和疏散标志，统一全楼命名，并提供构件库、贴图集、LOD 和交换文件。V6.9.1 加宽偏窄的双开门，修正阶梯教室后门地面和混凝土纹理，补建一层西侧阶梯教室后门。V6.9.2 按实景和南立面图校正外立面，把三层红框改为开敞露台。V6.9.3 按图把南平台降到 34.60，重做两座室外楼梯，补齐花槽、栏杆和柱子。行政楼单体 0.1.0 和全校 0.2.0 建成 31.05 平台、STREAM 前广场和食堂前走道。待核的 43 项见[待核清单](previews/V6_9_3/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+
+### 后续迭代
+
+1. 补充二层北廊和教室实景，再核定饰面、陈设及房间用途。用可靠剖面核对首层梯下门位、天窗及桥侧关系。继续整理可复用模块。
+2. 优先复核全楼饰面交界、重复面候选和缺少实景的节点，同步单体与全校版。
+3. 在主要空间、开口和楼梯稳定，材质依赖完整，近景和几何复核通过后，选定一个模型提交作为分支起点。
+
+模型成熟后，再从 `main` 上选定的提交创建 `cs2` 分支，在其中维护 Hammer、Source 2 材质、碰撞、导航和编译配置。独立游戏需要引擎工程时可以从相同模型版本另建分支。通用模型的修正在 `main` 上进行，引擎专用调整留在对应分支。

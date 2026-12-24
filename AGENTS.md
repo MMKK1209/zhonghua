@@ -1,6 +1,6 @@
 # 中华中学雨花校区三维模型 · Agent 工作准则
 
-本文件写长期有效的目标和规则。当前版本、待办和验收命令在 [AGENT_HANDOFF_PLAN.md](AGENT_HANDOFF_PLAN.md)，每次接手都要读。文中路径以仓库根目录 `D:\zhzx\CS2-Map` 为准。用中文与用户沟通、写文档和提交说明。
+本文件写长期有效的目标和规则。当前版本、待办和验收命令在 [AGENT_HANDOFF_PLAN.md](AGENT_HANDOFF_PLAN.md)，每次接手都要读。[README](README.md) 只写现行版本。查找以前版本的说明时，看仓库根目录的 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)（`D:\zhzx\CS2-Map\PREVIOUS_VERSIONS.md`）。文中路径以仓库根目录 `D:\zhzx\CS2-Map` 为准。用中文与用户沟通、写文档和提交说明。
 
 ## 目标
 
@@ -25,7 +25,7 @@
 
 **一切以实景照片或图纸为准。**
 
-- 动手前先核对 `D:\zhzx\references\`、[README](README.md) 各版列出的照片和图纸来源，不够再搜索新的。
+- 动手前先核对 `D:\zhzx\references\`、[README](README.md) 和 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md) 各版列出的照片和图纸来源，不够再搜索新的。
 - 旧模型里的推定做法与照片或图纸不符时，改旧模型，不要沿用。
 - 照片与图纸互相矛盾，或看不清、没覆盖到时，先问用户，不要自行猜测。
 - 用户同意按推定处理的部分，在对象属性里写明“依据”“可信度”“未核实”，并在汇报中说清。
@@ -52,7 +52,26 @@
 1. 重新打开成品，跑差异检查和回归，生成同机位的前后对照图。
 2. 更新 **[AGENT_HANDOFF_PLAN.md](AGENT_HANDOFF_PLAN.md)**，每个版本都必须写：版本号和文件、改动内容、依据、推定项、检查结果（含失败和未运行的）、新增或已解决的待核项、下一步。
 3. 同步更新 [README.md](README.md) 和 [NEXT_AGENT_PROMPT.md](NEXT_AGENT_PROMPT.md) 中受影响的内容。
+   - README 只保留现行版本的说明，即最新的单体模型、全校模型和它们引用的资产。
+   - 写入新版本时，自动把被取代的上一版说明原文移到 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md) 顶部（目录之后的第一节），并在目录加一行。不删减，不必另问用户。
+   - 移动后，把指向旧说明的链接改到 PREVIOUS_VERSIONS.md。
 4. 向用户汇报结果，如实说明没做、没测和不确定的部分。
+
+## 迁移到新环境
+
+只换会话时不用迁移，在原工作区读交接材料即可。换电脑或换目录时按下面做。
+
+- **先记录现状。** 记下 `git rev-parse HEAD`、`git status --short --branch` 和 `git ls-files --others --exclude-standard`。未提交的改动单独保存。
+- **仓库要完整。** 保留 git 历史、全部分支、旧模型和旧脚本。新版检查脚本会导入旧版脚本，差异检查要读上一版模型。
+- **克隆带不走的，另外复制：**
+  - `D:\zhzx\references\` 整个文件夹。照片和图纸只在这里，新位置也要放在仓库的同级目录。
+  - `maps/`、`materials/`、`models/stream_test/` 里的旧试验资产。
+  - `D:\zhzx` 下的 `AGENTS.md`、`CLAUDE.md`、V1–V5 模型、`scripts/`、`previews/`、`build/`。后三个文件夹不要和仓库里的同名目录混放。
+  - `cs2/content/`、`cs2/logs/` 和 `cs2/previews/*.png` 是本地生成的文件，不在 git 里。需要保留就一起复制。
+- **核对。** 另外复制的文件，按相对路径、大小和 SHA-256 与原件比对。
+- **换路径。** 沿用同一版 Blender，把文档命令里的仓库目录和 Blender 路径改成新机器的。
+- **验收。** 在单独的副本里做，因为检查会改写报告。打开现行的单体、全校和构件库，确认没有缺失文件，再跑 README 里现行版本的检查命令，与原验收记录比较。不要运行会覆盖成品的构建脚本。原有的待核项不算迁移损失。
+- **切换和退回。** 全部通过才切换。有缺件、检查失败或说不清的差异，就留在旧工作区继续，补齐后用最新版本重新验收。旧工作区保留完整副本，任何时候只在一处编辑。
 
 ## Git
 
