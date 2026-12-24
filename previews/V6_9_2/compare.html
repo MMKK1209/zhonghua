@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · V6.9.2 · 外立面与南门厅平顶</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:12%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM V6.9.2 · 外立面与南门厅平顶</h1><small>V6.9.1　/　Cycles　1440 × 900　160 采样</small></header>
+<nav aria-label="选择机位"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="12" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看</div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<hr>
+<footer><div>同一组保持相机、日光、天空和曝光一致，临时灯不写入模型。实景照片见 <a href="https://www.archiposition.com/items/20230106084609">有方项目页</a>（侯博文摄）。</div>
+<div><a href="changes_STREAM.json">改动清单</a>　<a href="audit_terrace_STREAM.json">露台检查</a>　<a href="audit_compare_STREAM.json">版本差异</a>　<a href="pending.csv">待核清单</a>　<a href="regression.txt">回归记录</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const views=[
+ ["Front","南面正视","露台、檐口、竖片一起校正","机位参照实景「STREAM学习中心夜景」。三层红框由玻璃厅改为开敞露台，竖片按照片分组，檐口补成有分缝的白板。","5 处","南面同时改动的部位","照片与三层平面的竖片排法不同，按用户决定以照片为准。"],
+ ["Corner","西南角","灰砖有了砖缝，檐下补白板","机位参照实景「STREAM学习中心」。西、东山墙和北面底层原为纯色，补 245 × 67 mm 砖格。西山墙檐下白板和百叶带随屋面起伏。","0.85 → 1.10 m","檐口总高","单砖尺寸、白板深度为推定。"],
+ ["Box","三层露台","玻璃厅改为开敞露台","三、四层平面和南立面图都画了后退的栏板与双开门。穿孔铝板栏板高 1.2 m，圆柱立在栏板线上，下部为方柱。","1.2 m","三、四层栏板高度","孔径 12 mm、筒灯位置和铺地为推定。"],
+ ["Bay","遮阳竖片","三细一粗的节奏","机位参照实景「STREAM学习中心立面细节」。原为等距细片，改为每三片细片夹一根粗方柱，挑板和层间白板重做。","0.81 → 0.67 m","中间一跨的竖片间距","东侧两跨照片被树遮挡，片数为推定。"],
+ ["Eave","檐口与侧墙","双层挑边和拼色侧墙","机位参照实景「STREAM学习中心立面细节」。上下两道挑边之间为凹进的白板，挑出体块侧墙改为灰白、米灰竖板拼色。","1.2 m","檐口板缝间距","东、北两面没有立面图，沿用同一断面。"],
+ ["Gable","西山墙","砖墙、檐下白板与百叶带","百叶带原为平顶矩形，改为顶边随屋面起伏，四周加白框。窗洞未动。","0.95 m","檐下白板深度","白板深度和百叶间距由照片目测。"],
+ ["Terrace","三层露台内","可以走出去","从东端向西看。左侧为圆柱和穿孔栏板，右侧为整面窗墙和两樘双开门。","2 樘","通往露台的双开门，位置未变","照片看不到地面，铺地按二层平台推定。"],
+ ["Upper","四层露台","补两樘门和 1.2 m 栏板","旧版四层只有整面玻璃，走不到露台。按四层平面和南立面图补两樘双开门，窗墙加深灰板带。","0 → 2 樘","四层通往露台的双开门","五金和门型照三层同位置的门。"],
+ ["Room","三层走廊端","实墙改为窗墙","从三层走廊看向露台。原背墙为实墙加门，南立面图为整面窗墙。","3.4 m","窗墙高度，从地面到顶","型材断面和开启方式未核实。"],
+ ["Lobby","南门厅","补上露底的顶面","前段约 5 m 深原来直接露出二层平台的铺地底面，补成走廊同款白色平顶。","48 m²","新增平顶面积","没有南门厅照片，做法全部为推定。"]
+];
+for(const [key,label,title,note,measure,unit,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   el("#label1").textContent="V6.9.1";
+   el("#label2").textContent="V6.9.2";
+   el("#old").src=el("#left").href=key+"_before.png";
+   el("#fresh").src=el("#right").href=key+"_after.png";
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent="同机位对照　/　"+label;
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=unit;
+   el("#limit").textContent=limit;
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>

@@ -2,7 +2,51 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已完成。V6.9 补齐四层饰面交界，按实景加教室陈设、门牌和疏散标志，统一全楼命名，并提供构件库、贴图集、LOD 和交换文件。V6.9.1 加宽偏窄的双开门，修正阶梯教室后门地面和混凝土纹理，补建一层西侧阶梯教室后门。缺资料的 27 项见[待核清单](previews/V6_9/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已完成。V6.9 补齐四层饰面交界，按实景加教室陈设、门牌和疏散标志，统一全楼命名，并提供构件库、贴图集、LOD 和交换文件。V6.9.1 加宽偏窄的双开门，修正阶梯教室后门地面和混凝土纹理，补建一层西侧阶梯教室后门。V6.9.2 按实景和南立面图校正外立面，把三层红框改为开敞露台。待核的 35 项见[待核清单](previews/V6_9_2/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+
+## STREAM V6.9.2 · 外立面校正与南门厅平顶
+
+[单体](models/blender/STREAM_V6_9_2.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_9_2.blend) · **[十组滑动对照](previews/V6_9_2/compare.html)** · [待核清单](previews/V6_9_2/pending.csv) · [露台检查](previews/V6_9_2/audit_terrace_STREAM.json) · [验收记录](previews/V6_9_2/regression.txt)
+
+| 南面 · V6.9.1 | 南面 · V6.9.2 |
+| --- | --- |
+| ![三层红框为封闭玻璃厅](previews/V6_9_2/Front_before.png) | ![三层红框为开敞露台，竖片三细一粗](previews/V6_9_2/Front_after.png) |
+
+| 西南角 · V6.9.1 | 西南角 · V6.9.2 |
+| --- | --- |
+| ![山墙为纯色](previews/V6_9_2/Corner_before.png) | ![山墙有砖缝，檐下有白板](previews/V6_9_2/Corner_after.png) |
+
+| 位置 | V6.9.1 | V6.9.2 | 依据 |
+| --- | --- | --- | --- |
+| 三层红框 | 封闭玻璃厅，后墙为实墙 | 开敞露台，穿孔铝板栏板高 1.2 m，后墙为窗墙，两樘双开门位置不变 | [南立面图](https://s.lingganlb.com/96/3d0dd899831774cf23ae0a8af5408d.jpg)、三层平面、[实景](https://www.archiposition.com/items/20230106084609) |
+| 四层露台 | 只有玻璃，没有门 | 补 D457A、D457B 两樘双开门、深灰板带和 1.2 m 栏板 | 南立面图、四层平面、实景 |
+| 三层 S1 教室东南角 | 伸进红框内 | 沿红框斜墙切去 | 三层平面 |
+| 屋檐 | 两道 0.12 m 细边夹金属板，总高 0.85 m | 两道 0.15 m 挑边夹凹进白板，总高 1.10 m，板缝约 1.2 m | 南立面图、实景 |
+| 东、西山墙和北面底层 | 纯色 | 245 × 67 mm 砖格，南面西端墙由白改砖 | 南立面图、实景 |
+| 南面竖片 | 等距细片 | 每三片细片夹一根粗方柱，最西一跨为 2、3、4、1 | 实景。三层平面排法不同，用户决定以照片为准 |
+| 挑出体块侧墙 | 单一浅色，宽 0.24 m | 灰白、米灰竖板拼色，宽 0.4 m | 实景、三层平面 |
+| 西山墙檐下 | 平顶百叶带 | 白板和随屋面起伏的百叶带，带白框 | 实景 |
+| 一层南门厅前段 | 露出二层平台铺地的底面 | 走廊同款白色平顶，48 m² | 推定，没有照片 |
+
+- **推定。** 单砖尺寸、栏板孔径（12 mm）、露台铺地、筒灯位置、东侧两跨竖片的片数、东北两面檐口断面、南门厅平顶。逐项写在对象的「未核实」和[待核清单](previews/V6_9_2/pending.csv) P28–P35。
+- **没有改的。** 一层 D112、D113 门洞约 1.00 m，与一层平面量得的 1.03 m 相符，不加宽。阶梯教室和 N1、N2 天花里的黑色短条是格栅上方的龙骨，[教室实景](http://lzimg.vojs.cn/images/20228301661855601806_160.jpg)即为黑色，不改。
+- **已知出入，留待下一批。** 北面二至四层的窗墙和斜向竖片、中庭木格栅和天窗横梁。藕红色铝板比照片更红更深，用户决定保持现状。
+- **引擎贴图。** [models/textures/V6_9_2](models/textures/V6_9_2/materials.json) 只存灰砖和穿孔板，其余指向 `../V6_9` 和 `../V6_9_1`。灰砖的横、竖重复尺寸不同，用 `scale` 和 `scale_v`。穿孔板的孔在 alpha 通道。
+- **不变的。** 构件库、glTF 和 LOD 仍为 V6.9。
+
+### V6.9.2 构建与验收
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P')
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/stream_v6_9_2.py -- $k }
+foreach ($k in 'STREAM','Zhonghua_Yuhua') { & $blender @flags scripts/audit_v6_9_2.py -- $k compare }
+foreach ($p in 'faces','terrace') { & $blender @flags scripts/audit_v6_9_2.py -- STREAM $p }
+foreach ($k in 'STREAM','Zhonghua_Yuhua','pair') { & $blender @flags scripts/check_v6_9_2.py -- $k }
+& $blender @flags scripts/textures_v6_9_2.py
+& $blender @flags scripts/preview_v6_9_2.py -- gpu
+python scripts/pending_v6_9_2.py
+```
 
 ## STREAM V6.9.1 · 双开门、后门台阶与混凝土
 

@@ -2,7 +2,7 @@
 
 请接手中华中学雨花校区 STREAM 学习中心的 Blender 模型。第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已在 V6.9 完成。**下一步方向须先向用户确认，不要自行开工。** 用中文汇报。
 
-**最新模型是 V6.9.1**，在 V6.9 上加宽双开门、修正阶梯教室后门地面和混凝土纹理、补建一层西侧阶梯教室后门，见 [README](README.md) 和 [回归记录](previews/V6_9_1/regression.txt)。下文的 V6.9 说明仍适用，打开模型时用 `V6_9_1` 两份文件。CS2 方向已由用户改定为直接导入 STREAM 整楼，在 `cs2` 分支进行。
+**最新模型是 V6.9.2**，在 V6.9.1 上按实景和南立面图校正外立面，见 [README](README.md) 和 [回归记录](previews/V6_9_2/regression.txt)。下文的 V6.9 说明仍适用，打开模型时用 `V6_9_2` 两份文件。开工前先读 [AGENTS.md](AGENTS.md)。CS2 方向已由用户改定为直接导入 STREAM 整楼，在 `cs2` 分支进行。
 
 ## 从这里开始
 
@@ -19,9 +19,11 @@ Get-Content -Encoding UTF8 previews/V6_9/regression.txt
 
 ## 可选方向
 
-1. **CS2 灰盒。** 布局用虚构平面，不照搬真实校区。CS2 与 Workshop Tools 在 `C:/Steam/steamapps/common/Counter-Strike Global Offensive`，插件目录为 `after_the_bell`。通用构件从 `models/export/V6_9` 取，先用一件已知尺寸的核对单位和轴向。
-2. **校园其他楼栋。** 由用户选一栋试作。
-3. **补证后修改。** [27 项待核](previews/V6_9/pending.csv)都写明了需要的照片或图纸，没有新资料时保留现状。
+1. **南广场。** 用户提出的扩图方向，具体计划尚未批准：STREAM 南门到食堂门前，在 `main` 按 STREAM 精度建模，再导入 CS2。
+2. **STREAM 其余出入。** 中庭木格栅与天窗横梁、卫生间隔间、北面二至四层窗墙，依据见待核清单。藕红色铝板的颜色由用户决定保持现状，不要改。
+3. **CS2。** 直接导入整楼，在 `cs2` 分支进行，原“虚构布局灰盒”已作废。CS2 与 Workshop Tools 在 `C:/Steam/steamapps/common/Counter-Strike Global Offensive`，插件目录为 `after_the_bell`。通用构件从 `models/export/V6_9` 取，先用一件已知尺寸的核对单位和轴向。
+4. **校园其他楼栋。** 由用户选一栋试作。
+5. **补证后修改。** [35 项待核](previews/V6_9_2/pending.csv)都写明了需要的照片或图纸，没有新资料时保留现状。
 
 ## 保留已有成果
 

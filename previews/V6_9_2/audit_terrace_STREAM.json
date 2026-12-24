@@ -1,0 +1,107 @@
+{
+ "doors_before": {
+  "ST_3F_D312A": {
+   "opening": 1.2488,
+   "clear": 1.2188,
+   "leak": 10,
+   "swing_hits": []
+  },
+  "ST_3F_D312B": {
+   "opening": 1.2488,
+   "clear": 1.2188,
+   "leak": 10,
+   "swing_hits": []
+  }
+ },
+ "doors": {
+  "ST_3F_D312A": {
+   "opening": 1.2488,
+   "clear": 1.2188,
+   "leak": 5,
+   "swing_hits": []
+  },
+  "ST_3F_D312B": {
+   "opening": 1.2488,
+   "clear": 1.2188,
+   "leak": 10,
+   "swing_hits": []
+  },
+  "ST_4F_D457A": {
+   "opening": 1.2488,
+   "clear": 1.2188,
+   "leak": 10,
+   "swing_hits": []
+  },
+  "ST_4F_D457B": {
+   "opening": 1.2488,
+   "clear": 1.2188,
+   "leak": 5,
+   "swing_hits": []
+  }
+ },
+ "3F floor": {
+  "heights": {
+   "13.655": 2351,
+   "13.625": 27,
+   "13.654": 19
+  },
+  "holes": 0
+ },
+ "4F floor": {
+  "heights": {
+   "18.15": 2335,
+   "18.11": 26,
+   "18.149": 9
+  },
+  "holes": 0
+ },
+ "3F threshold x=14.44": 0.03,
+ "3F threshold x=15.89": 0.03,
+ "4F threshold x=12.69": 0.035,
+ "4F threshold x=14.14": 0.035,
+ "3F railing": {
+  "length": 13.85,
+  "rays": 1615,
+  "gaps": [
+   [
+    10.6,
+    0.1
+   ],
+   [
+    10.6,
+    0.35
+   ],
+   [
+    10.6,
+    0.6
+   ],
+   [
+    10.6,
+    0.9
+   ],
+   [
+    10.6,
+    1.17
+   ]
+  ],
+  "top": [
+   1.2
+  ]
+ },
+ "4F front railing": {
+  "length": 12.71,
+  "rays": 1465,
+  "gaps": [],
+  "top": [
+   1.2
+  ]
+ },
+ "4F side railing": {
+  "length": 9.4,
+  "rays": 1175,
+  "gaps": [],
+  "top": [
+   1.2
+  ]
+ }
+}
