@@ -2,7 +2,9 @@
 
 请接手中华中学雨花校区 STREAM 学习中心的 Blender 模型。第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已在 V6.9 完成。**下一步方向须先向用户确认，不要自行开工。** 用中文汇报。
 
-**最新模型是 V6.9.2**，在 V6.9.1 上按实景和南立面图校正外立面，见 [README](README.md) 和 [回归记录](previews/V6_9_2/regression.txt)。下文的 V6.9 说明仍适用，打开模型时用 `V6_9_2` 两份文件。开工前先读 [AGENTS.md](AGENTS.md)。CS2 方向已由用户改定为直接导入 STREAM 整楼，在 `cs2` 分支进行。
+**全校模型是 0.1.0**，从零建了地面、台阶、挡墙和各楼预留位置，放入 STREAM V6.9.2，旧全校模型已删，见 [README](README.md) 和 [待核清单](previews/Campus_0_1_0/pending.csv)。没有改动 STREAM 时不更新单体。
+
+**STREAM 单体最新是 V6.9.2**，在 V6.9.1 上按实景和南立面图校正外立面，见 [README](README.md) 和 [回归记录](previews/V6_9_2/regression.txt)。下文的 V6.9 说明仍适用，打开单体时用 `V6_9_2`。开工前先读 [AGENTS.md](AGENTS.md)。CS2 方向已由用户改定为直接导入 STREAM 整楼，在 `cs2` 分支进行。
 
 ## 从这里开始
 
@@ -15,11 +17,11 @@ Get-Content -Encoding UTF8 AGENT_HANDOFF_PLAN.md
 Get-Content -Encoding UTF8 previews/V6_9/regression.txt
 ```
 
-再读 [README 的 V6.9 记录](README.md)，看 [四层漫游](previews/V6_9/Walk.mp4) 和 [滑动对照](previews/V6_9/compare.html)。只读打开 [单体](models/blender/STREAM_V6_9.blend)、[全校](models/blender/Zhonghua_Yuhua_V6_9.blend) 和 [构件库](models/blender/STREAM_Modules_V6_9.blend)。不要运行旧构建脚本或覆盖旧模型与报告。
+再读 [README 的 V6.9 记录](README.md)，看 [四层漫游](previews/V6_9/Walk.mp4) 和 [滑动对照](previews/V6_9/compare.html)。只读打开 [单体](models/blender/STREAM_V6_9.blend)、全校（已删，见 git 历史） 和 [构件库](models/blender/STREAM_Modules_V6_9.blend)。不要运行旧构建脚本或覆盖旧模型与报告。
 
 ## 可选方向
 
-1. **南广场。** 用户提出的扩图方向，具体计划尚未批准：STREAM 南门到食堂门前，在 `main` 按 STREAM 精度建模，再导入 CS2。
+1. **南广场。** 用户提出的扩图方向，具体计划尚未批准：STREAM 南门到食堂门前，地面标高已在全校 0.1.0 建好，还缺铺装、栏杆和小品，在 `main` 按 STREAM 精度建模，再导入 CS2。
 2. **STREAM 其余出入。** 中庭木格栅与天窗横梁、卫生间隔间、北面二至四层窗墙，依据见待核清单。藕红色铝板的颜色由用户决定保持现状，不要改。
 3. **CS2。** 直接导入整楼，在 `cs2` 分支进行，原“虚构布局灰盒”已作废。CS2 与 Workshop Tools 在 `C:/Steam/steamapps/common/Counter-Strike Global Offensive`，插件目录为 `after_the_bell`。通用构件从 `models/export/V6_9` 取，先用一件已知尺寸的核对单位和轴向。
 4. **校园其他楼栋。** 由用户选一栋试作。
@@ -37,5 +39,5 @@ Get-Content -Encoding UTF8 previews/V6_9/regression.txt
 - 本机 Blender 5.3.1 位于 `D:/SteamLibrary/steamapps/common/Blender/blender.exe`，命令见 [交接计划](AGENT_HANDOFF_PLAN.md) 末节。内存 16 GB，整楼进程最多同时跑两个。
 - 查看得见的问题先用 [交界扫描](scripts/sweep_v6_9.py)，每层约 1 分钟。放置贴墙构件用 [stream_v6_9.py](scripts/stream_v6_9.py) 的 `Place`，切盒体用 V6.8.8 的 `Edit`，建圆管和封闭体用 V6.8.9 的 `Parts`。
 - 使用「整楼」视图层、第 1 帧、米制，建筑绕 Z 轴旋转 −15°。平面像素换算见 `audit_v6_8_7.px()`，资料在 `D:/zhzx/references/`。
-- 增量生成单体和全校两份模型，改动对象写复核属性，用差异脚本确认只有这些对象变化，再跑继承回归和图片校验。
+- 改动对象写复核属性，用差异脚本确认只有这些对象变化，再跑继承回归和图片校验。
 - 保留 `maps/`、`materials/`、`models/stream_test/` 下已有未跟踪试验文件。按路径暂存，勿用 `git add .`。用户要求时再提交和推送。

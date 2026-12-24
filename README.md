@@ -1,12 +1,45 @@
 # 中华中学雨花校区 · 三维模型
 
-地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。单体与全校模型中的同一区域应保持一致。推测构件在对象属性中标注依据和未核实项。
+地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。全校模型从 0.1.0 起独立编号，引用最新的 STREAM 单体；没有改动 STREAM 时不出新单体。推测构件在对象属性中标注依据和未核实项。
 
 **当前进度**　第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已完成。V6.9 补齐四层饰面交界，按实景加教室陈设、门牌和疏散标志，统一全楼命名，并提供构件库、贴图集、LOD 和交换文件。V6.9.1 加宽偏窄的双开门，修正阶梯教室后门地面和混凝土纹理，补建一层西侧阶梯教室后门。V6.9.2 按实景和南立面图校正外立面，把三层红框改为开敞露台。待核的 35 项见[待核清单](previews/V6_9_2/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
 
+## 全校 0.1.0 · 从零建地面
+
+[全校模型](models/blender/Zhonghua_Yuhua_0_1_0.blend) · **[十组新旧对照](previews/Campus_0_1_0/compare.html)** · [标高对照表](previews/Campus_0_1_0/marks.csv) · [待核清单](previews/Campus_0_1_0/pending.csv) · [验收记录](previews/Campus_0_1_0/regression.txt)
+
+| 旧全校 V6.9.2 | 全校 0.1.0 |
+| --- | --- |
+| ![旧全校模型，占位楼和两三级台地](previews/Campus_0_1_0/before_Aerial.jpg) | ![新地面，橙色为各楼预留位置](previews/Campus_0_1_0/after_Aerial.jpg) |
+
+文件里只有四样：地面、地面上的台阶和挡墙、各楼预留位置、STREAM V6.9.2。旧占位楼、天桥、树和场地小品都不带入，V5 至 V6.9.2 的 25 个旧全校模型已从仓库删除，可从 git 历史取回。
+
+| 集合 | 内容 |
+| --- | --- |
+| `场地_地面` | 校园内的道路、广场、院子、运动场、坡地，以及育德路。Z=0 对应绝对标高 25.60 m |
+| `场地_台阶` | 27 段台阶及平台，单步不超过 0.157 m |
+| `场地_挡墙` | 相邻地面标高不同处的立面 |
+| `场地_各楼预留位置` | 14 处，顶面在图纸的首层 ±0.00，属性里写有总高和层数 |
+| `场地_标高点` | 总平面上的 46 个标高，空物体，供核对 |
+
+- **依据。** 总平面的绝对标高和轮廓，全校剖面，STREAM、教学楼、行政楼、国际部、礼堂的一层平面，食堂体育馆二层平面，STREAM 南立面。每个对象都写了「依据」「可信度」「未核实」。
+- **配准。** 各楼在总平面上转角一致，为 15.55°。比例 0.4525 m/px，由教学楼 80.0 m、足球场 105 m 和 STREAM 校准，图纸本身约有 0.5 m 的读数误差。
+- **推定。** 标高点之间的坡度、车库坡道、宿舍挡墙的中间各级、国际部内院看台、红线外 3 m 边带、钟塔位置。
+- **没有改 STREAM。** 南平台图纸为 34.60、模型为 34.75；西侧大楼梯应从 31.05 起步，模型做到了 29.62。留到下次改单体时处理。
+- **没做。** 铺装分缝、栏杆、植被、地库内部、天桥、CS2 导入。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1')
+$model = 'models/blender/Zhonghua_Yuhua_0_1_0.blend'
+& $blender @flags -P scripts/campus_0_1_0.py
+foreach ($k in 'ground','stream') { & $blender @flags $model -P scripts/audit_campus_0_1_0.py -- $k }
+& $blender @flags $model -P scripts/preview_campus_0_1_0.py -- after
+```
+
 ## STREAM V6.9.2 · 外立面校正与南门厅平顶
 
-[单体](models/blender/STREAM_V6_9_2.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_9_2.blend) · **[十组滑动对照](previews/V6_9_2/compare.html)** · [待核清单](previews/V6_9_2/pending.csv) · [露台检查](previews/V6_9_2/audit_terrace_STREAM.json) · [验收记录](previews/V6_9_2/regression.txt)
+[单体](models/blender/STREAM_V6_9_2.blend) · 全校（已删，见 git 历史） · **[十组滑动对照](previews/V6_9_2/compare.html)** · [待核清单](previews/V6_9_2/pending.csv) · [露台检查](previews/V6_9_2/audit_terrace_STREAM.json) · [验收记录](previews/V6_9_2/regression.txt)
 
 | 南面 · V6.9.1 | 南面 · V6.9.2 |
 | --- | --- |
@@ -50,7 +83,7 @@ python scripts/pending_v6_9_2.py
 
 ## STREAM V6.9.1 · 双开门、后门台阶与混凝土
 
-[单体](models/blender/STREAM_V6_9_1.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_9_1.blend) · **[五组滑动对照](previews/V6_9_1/compare.html)** · [逐门清单](previews/V6_9_1/changes_STREAM.json) · [门与台阶复测](previews/V6_9_1/audit_doors_STREAM.json) · [验收记录](previews/V6_9_1/regression.txt)
+[单体](models/blender/STREAM_V6_9_1.blend) · 全校（已删，见 git 历史） · **[五组滑动对照](previews/V6_9_1/compare.html)** · [逐门清单](previews/V6_9_1/changes_STREAM.json) · [门与台阶复测](previews/V6_9_1/audit_doors_STREAM.json) · [验收记录](previews/V6_9_1/regression.txt)
 
 | 阶梯教室后门 · V6.9 | 阶梯教室后门 · V6.9.1 |
 | --- | --- |
@@ -87,7 +120,7 @@ foreach ($k in 'STREAM','Zhonghua_Yuhua','pair') { & $blender @flags scripts/che
 
 ## STREAM V6.9 · 四层交界收尾、实景陈设与通用资产
 
-[单体](models/blender/STREAM_V6_9.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_9.blend) · [构件库](models/blender/STREAM_Modules_V6_9.blend) · **[四层连续漫游](previews/V6_9/Walk.mp4)** · **[八组滑动对照](previews/V6_9/compare.html)** · [待核清单](previews/V6_9/pending.csv) · [命名对照表](previews/V6_9/names.csv) · [验收记录](previews/V6_9/regression.txt)
+[单体](models/blender/STREAM_V6_9.blend) · 全校（已删，见 git 历史） · [构件库](models/blender/STREAM_Modules_V6_9.blend) · **[四层连续漫游](previews/V6_9/Walk.mp4)** · **[八组滑动对照](previews/V6_9/compare.html)** · [待核清单](previews/V6_9/pending.csv) · [命名对照表](previews/V6_9/names.csv) · [验收记录](previews/V6_9/regression.txt)
 
 | 二层教室正面 | 三层教室侧墙标语牌 |
 | --- | --- |
@@ -160,7 +193,7 @@ python scripts/verify_images_v6_9.py
 
 ## STREAM V6.8.9 · 双跑梯斜底面、栏杆扶手与首层隔墙
 
-[单体](models/blender/STREAM_V6_8_9.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_8_9.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[七组滑动对照](previews/V6_8_9/compare.html)** · [楼梯检查](previews/V6_8_9/audit_STREAM.json) · [门缝与柱头](previews/V6_8_9/audit_extras.json) · [版本差异](previews/V6_8_9/diff.json) · [验收记录](previews/V6_8_9/regression.txt)
+[单体](models/blender/STREAM_V6_8_9.blend) · 全校（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[七组滑动对照](previews/V6_8_9/compare.html)** · [楼梯检查](previews/V6_8_9/audit_STREAM.json) · [门缝与柱头](previews/V6_8_9/audit_extras.json) · [版本差异](previews/V6_8_9/diff.json) · [验收记录](previews/V6_8_9/regression.txt)
 
 | 首层梯段底面 · V6.8.8 | 首层梯段底面 · V6.8.9 |
 | --- | --- |
@@ -214,7 +247,7 @@ python scripts/verify_images_v6_8_9.py
 
 ## STREAM V6.8.8 · 二层图书馆内部空间
 
-[单体](models/blender/STREAM_V6_8_8.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_8_8.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · [空间检查](previews/V6_8_8/audit_STREAM.json) · [版本差异](previews/V6_8_8/diff.json) · [验收记录](previews/V6_8_8/regression.txt)
+[单体](models/blender/STREAM_V6_8_8.blend) · 全校（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · [空间检查](previews/V6_8_8/audit_STREAM.json) · [版本差异](previews/V6_8_8/diff.json) · [验收记录](previews/V6_8_8/regression.txt)
 
 **图书馆主室在 STREAM 二层东北角**，由架空梯形翼、其南侧一跨和颈部入口组成，约在轴 3-9 至 3-10、K–L 一带。依据为马进等《教育模式与空间类型的突破》（时代建筑 2024 年第 6 期，[转载](https://www.sohu.com/a/887468126_121124716)）：图 10 轴测图把此处标为「资料室」，正文称二层设「封闭的集中藏书和教师阅览区」，各层中庭平台作开放阅览。该文另有一处写「西北角」，与自身图 10 不符，图中西北角为实验室，按笔误处理。二层平面图没有房间名。
 
@@ -252,7 +285,7 @@ foreach ($k in 'STREAM','Zhonghua_Yuhua','kit','pair') { & $blender @flags scrip
 
 ## STREAM V6.8.7 · 全楼楼梯、门洞与结构交界
 
-[单体](models/blender/STREAM_V6_8_7.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_8_7.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[五组滑动对照](previews/V6_8_7/compare.html)** · [梯段记录](previews/V6_8_7/stairs_6_8_7.csv) · [门洞记录](previews/V6_8_7/doors_6_8_7.csv) · [柱段记录](previews/V6_8_7/columns_6_8_7.csv) · [验收记录](previews/V6_8_7/regression.txt)
+[单体](models/blender/STREAM_V6_8_7.blend) · 全校（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[五组滑动对照](previews/V6_8_7/compare.html)** · [梯段记录](previews/V6_8_7/stairs_6_8_7.csv) · [门洞记录](previews/V6_8_7/doors_6_8_7.csv) · [柱段记录](previews/V6_8_7/columns_6_8_7.csv) · [验收记录](previews/V6_8_7/regression.txt)
 
 **四个梯间、三层共 12 处双跑梯都与平面镜像。** [二层](https://s.lingganlb.com/fa/475c1cb7b9fe417bf7ec98d17554c0.jpg)、[三层](https://s.lingganlb.com/aa/8fef37698f8782b450d5c48add14af.jpg)平面在每个梯间都把「上」标在另一半梯段，[一层平面](https://s.lingganlb.com/98/bdac902d967a42a726fbd88c2d6e34.jpg)只画该梯段，[四层](https://s.lingganlb.com/55/41a727e0718bdc958df67a2ae7d7a0.jpg)只在另一半标「下」。原模型的首跑全部放在另一半，并带出三处连带错误。本版按图互换两跑，修正平台与楼板。
 
@@ -313,7 +346,7 @@ python scripts/verify_images_v6_8_7.py
 
 ## STREAM V6.8.6 · 北廊五处板边柱
 
-[单体](models/blender/STREAM_V6_8_6.blend) · [全校](models/blender/Zhonghua_Yuhua_V6_8_6.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[七组滑动对照](previews/V6_8_6/compare.html)** · [柱顶覆盖图](previews/V6_8_6/coverage.svg) · [验收记录](previews/V6_8_6/regression.txt)
+[单体](models/blender/STREAM_V6_8_6.blend) · 全校（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[七组滑动对照](previews/V6_8_6/compare.html)** · [柱顶覆盖图](previews/V6_8_6/coverage.svg) · [验收记录](previews/V6_8_6/regression.txt)
 
 **五段柱均保留。** 上一版的九点检查只看主楼板，五处各有三点越过板边。[二层](https://s.lingganlb.com/68/a80477ca0f1bddada6c7ad55521c85.jpg)、[三层](https://s.lingganlb.com/aa/8fef37698f8782b450d5c48add14af.jpg)、[四层](https://s.lingganlb.com/55/41a727e0718bdc958df67a2ae7d7a0.jpg)平面可见对应柱位。回读模型后，五处上、下柱轴线一致，主楼板均与柱顶局部相接。本版保留 209 段柱网、主楼板和桥体，修复二层外角缺口和五处栏杆穿柱。
 
@@ -353,7 +386,7 @@ python scripts/verify_images_v6_8_6.py
 
 ## STREAM V6.8.5 · 三层中庭东侧回廊断柱修复
 
-[单体模型](models/blender/STREAM_V6_8_5.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_5.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[三组滑动对照](previews/V6_8_5/compare.html)** · [验收记录](previews/V6_8_5/regression.txt)
+[单体模型](models/blender/STREAM_V6_8_5.blend) · 全校模型（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[三组滑动对照](previews/V6_8_5/compare.html)** · [验收记录](previews/V6_8_5/regression.txt)
 
 | 修复前 | 修复后 |
 | --- | --- |
@@ -382,7 +415,7 @@ python scripts/verify_images_v6_8_5.py
 
 ## STREAM V6.8.4 · 四层采光井与西侧高窗
 
-[单体模型](models/blender/STREAM_V6_8_4.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_4.blend) · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[九组滑动对照](previews/V6_8_4/compare.html)** · [回读和回归记录](previews/V6_8_4/regression.txt)
+[单体模型](models/blender/STREAM_V6_8_4.blend) · 全校模型（已删，见 git 历史） · [构件库 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[九组滑动对照](previews/V6_8_4/compare.html)** · [回读和回归记录](previews/V6_8_4/regression.txt)
 
 **低角度阳光通过西侧试窗后，在北墙形成分段斜光。** 遮住双坡顶窗后，斜光仍在。只改变太阳方向、保留西侧实板时，没有出现同一条光带。正式模型保留 V6.8.3 的屋面和照明，试窗只在脚本运行期间存在。
 
@@ -425,7 +458,7 @@ python scripts/verify_images_v6_8_4.py
 
 ## STREAM V6.8.3 · 教室实景、采光与门头复核
 
-[单体模型](models/blender/STREAM_V6_8_3.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_3.blend) · [独立构件库沿用 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[离线滑动对照页](previews/V6_8_3/compare.html)** · [验收记录](previews/V6_8_3/regression.txt)
+[单体模型](models/blender/STREAM_V6_8_3.blend) · 全校模型（已删，见 git 历史） · [独立构件库沿用 V6.8.1](models/blender/STREAM_Modules_V6_8_1.blend) · **[离线滑动对照页](previews/V6_8_3/compare.html)** · [验收记录](previews/V6_8_3/regression.txt)
 
 ![从四层南侧看向天窗与北廊，仅自然光](previews/V6_8_3/Sky_day.png)
 
@@ -481,7 +514,7 @@ python scripts/verify_images_v6_8_3.py
 
 ## STREAM V6.8.2 · 饰面交界与重合构件复核
 
-[单体模型](models/blender/STREAM_V6_8_2.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_2.blend) · [沿用的 V6.8.1 构件库](models/blender/STREAM_Modules_V6_8_1.blend) · [离线滑动对照](previews/V6_8_2/compare.html)
+[单体模型](models/blender/STREAM_V6_8_2.blend) · 全校模型（已删，见 git 历史） · [沿用的 V6.8.1 构件库](models/blender/STREAM_Modules_V6_8_1.blend) · [离线滑动对照](previews/V6_8_2/compare.html)
 
 二层北廊 D22 东侧原有的竖缝已在 V6.3.2 补齐。这次发现另一处问题。右侧双扇门左上方的涂层向西多伸了约 45 mm，与原墙面叠合。将门头涂层西端收至原墙面端点，同时调整两层 UV。门洞、门套和开向保持原状。
 
@@ -521,7 +554,7 @@ foreach ($task in 'stream','audit','check','preview') {
 
 ## STREAM V6.8.1 · 全楼材质与资产优化
 
-[单体模型](models/blender/STREAM_V6_8_1.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8_1.blend) · [独立构件库](models/blender/STREAM_Modules_V6_8_1.blend) · [材质、图像与网格检查明细](previews/V6_8_1/audit.json)
+[单体模型](models/blender/STREAM_V6_8_1.blend) · 全校模型（已删，见 git 历史） · [独立构件库](models/blender/STREAM_Modules_V6_8_1.blend) · [材质、图像与网格检查明细](previews/V6_8_1/audit.json)
 
 ### 自然光对照
 
@@ -592,7 +625,7 @@ foreach ($task in 'stream','thumbs','pack','audit','check','preview') {
 
 ## STREAM V6.8 · 可复用构件与通用室内消火栓箱
 
-[独立构件库](models/blender/STREAM_Modules_V6_8.blend) · [单体模型](models/blender/STREAM_V6_8.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_8.blend)
+[独立构件库](models/blender/STREAM_Modules_V6_8.blend) · [单体模型](models/blender/STREAM_V6_8.blend) · 全校模型（已删，见 git 历史）
 
 | 关闭 | 开启 | 建筑内自然光 |
 | --- | --- | --- |
@@ -631,7 +664,7 @@ foreach ($task in 'stream_v6_8','modules_v6_8','preview_v6_8','check_modules_v6_
 
 ## STREAM V6.7 · 全楼教室内景、墙面与吊顶
 
-[单体模型](models/blender/STREAM_V6_7.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_7.blend)
+[单体模型](models/blender/STREAM_V6_7.blend) · 全校模型（已删，见 git 历史）
 
 ![一层实验教室](previews/V6_7/1F_N2.png)
 
@@ -677,7 +710,7 @@ $streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
 
 ## STREAM V6.6 · 二层回廊、门窗与内侧电梯
 
-[单体模型](models/blender/STREAM_V6_6.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_6.blend) · [大阶梯经北廊进入电梯的连续漫游](previews/V6_6/Walk.mp4)
+[单体模型](models/blender/STREAM_V6_6.blend) · 全校模型（已删，见 git 历史） · [大阶梯经北廊进入电梯的连续漫游](previews/V6_6/Walk.mp4)
 
 ![二层北廊及内侧电梯](previews/V6_6/Arcade.png)
 
@@ -703,7 +736,7 @@ $streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
 
 ## STREAM V6.5 · 二层北侧空教室与首层西北转角
 
-[单体模型](models/blender/STREAM_V6_5.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_5.blend) · [两扇门与走廊高窗](previews/V6_5/Doors.png) · [吊顶](previews/V6_5/Ceiling.png) · [窗台](previews/V6_5/Sill.png) · [门套](previews/V6_5/Entry.png) · [室内全景](previews/V6_5/Classroom.png)
+[单体模型](models/blender/STREAM_V6_5.blend) · 全校模型（已删，见 git 历史） · [两扇门与走廊高窗](previews/V6_5/Doors.png) · [吊顶](previews/V6_5/Ceiling.png) · [窗台](previews/V6_5/Sill.png) · [门套](previews/V6_5/Entry.png) · [室内全景](previews/V6_5/Classroom.png)
 
 ![北窗、地面与吊顶](previews/V6_5/Windows.png)
 
@@ -725,7 +758,7 @@ $streamBlender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
 
 ## STREAM V6.4 · 中庭材质样板与构件库
 
-[单体模型](models/blender/STREAM_V6_4.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_4.blend) · [独立构件与材质库](models/blender/STREAM_Modules_V6_4.blend)
+[单体模型](models/blender/STREAM_V6_4.blend) · 全校模型（已删，见 git 历史） · [独立构件与材质库](models/blender/STREAM_Modules_V6_4.blend)
 
 ![大阶梯灰褐色座板、浅色踏步与竖格栅](previews/V6_4/Steps.png)
 
@@ -779,7 +812,7 @@ Blender 5.3.1 回读结果通过。每份模型检查 53,054 条 UV 边、80 个
 
 ## STREAM V6.3.2 · 首层中庭与二层排座教室
 
-[单体模型](models/blender/STREAM_V6_3_2.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_3_2.blend) · [22 秒第一人称漫游](previews/V6_3_2/Walk.mp4)
+[单体模型](models/blender/STREAM_V6_3_2.blend) · 全校模型（已删，见 git 历史） · [22 秒第一人称漫游](previews/V6_3_2/Walk.mp4)
 
 ![二层教室望向东侧教学墙](previews/V6_3_2/Classroom.png)
 
@@ -851,7 +884,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 ## STREAM V6.3.1 · 样板区顶部与可见设备
 
-[单体模型](models/blender/STREAM_V6_3_1.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_3_1.blend) · [梯顶仰视](previews/V6_3_1/Soffit.png) · [教室顶部](previews/V6_3_1/Ceiling.png) · [吊顶与窗头近景](previews/V6_3_1/Junction.png) · [D22 门头](previews/V6_3_1/Doorhead.png) · [关闭展示补光](previews/V6_3_1/Corridor_NoFill.png)
+[单体模型](models/blender/STREAM_V6_3_1.blend) · 全校模型（已删，见 git 历史） · [梯顶仰视](previews/V6_3_1/Soffit.png) · [教室顶部](previews/V6_3_1/Ceiling.png) · [吊顶与窗头近景](previews/V6_3_1/Junction.png) · [D22 门头](previews/V6_3_1/Doorhead.png) · [关闭展示补光](previews/V6_3_1/Corridor_NoFill.png)
 
 ![二层北廊向东，明装筒灯、吊挂疏散指示与墙顶阴缝](previews/V6_3_1/Corridor.png)
 
@@ -892,7 +925,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 ## STREAM V6.3 · 二层回廊与北侧教室样板
 
-[单体模型](models/blender/STREAM_V6_3.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_3.blend) · [桌椅近景](previews/V6_3/Desk.png) · [教学墙](previews/V6_3/Board.png)
+[单体模型](models/blender/STREAM_V6_3.blend) · 全校模型（已删，见 git 历史） · [桌椅近景](previews/V6_3/Desk.png) · [教学墙](previews/V6_3/Board.png)
 
 ![二层北侧教室，从西南入口望向讲台和北窗](previews/V6_3/Studio.png)
 
@@ -917,7 +950,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 ## STREAM V6.2.1 · 南侧外梯平台门与门顶修正
 
-[单体模型](models/blender/STREAM_V6_2_1.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_2_1.blend) · [平台关门](previews/V6_2_1/Landing1.png) · [平台开门](previews/V6_2_1/Landing36.png) · [门头近景](previews/V6_2_1/Header1.png)
+[单体模型](models/blender/STREAM_V6_2_1.blend) · 全校模型（已删，见 git 历史） · [平台关门](previews/V6_2_1/Landing1.png) · [平台开门](previews/V6_2_1/Landing36.png) · [门头近景](previews/V6_2_1/Header1.png)
 
 ![沿南侧外梯上行望向三层双扇门](previews/V6_2_1/Ascent1.png)
 
@@ -944,7 +977,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 ## STREAM V6.2 · 首层可开合门与北入口窗墙
 
-[单体模型](models/blender/STREAM_V6_2.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_2.blend) · [12 秒演示](previews/V6_2/Doors.mp4) · [关闭](previews/V6_2/Closed.png) · [全开](previews/V6_2/Open.png) · [西廊](previews/V6_2/West.png) · [执手](previews/V6_2/Handle.png) · [闭门器](previews/V6_2/Closer.png) · [电梯](previews/V6_2/Lift.png)
+[单体模型](models/blender/STREAM_V6_2.blend) · 全校模型（已删，见 git 历史） · [12 秒演示](previews/V6_2/Doors.mp4) · [关闭](previews/V6_2/Closed.png) · [全开](previews/V6_2/Open.png) · [西廊](previews/V6_2/West.png) · [执手](previews/V6_2/Handle.png) · [闭门器](previews/V6_2/Closer.png) · [电梯](previews/V6_2/Lift.png)
 
 ![北入口三组玻璃双门](previews/V6_2/Entrance.png)
 
@@ -977,7 +1010,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 ## STREAM V6.1 · 首层中庭铺装与墙面
 
-[单体模型](models/blender/STREAM_V6_1.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6_1.blend) · [西侧通道](previews/V6_1/West.png) · [墙脚与过门石](previews/V6_1/Plinth.png) · [地坪嵌条](previews/V6_1/Joint.png) · [楼梯交界](previews/V6_1/Paving.png)
+[单体模型](models/blender/STREAM_V6_1.blend) · 全校模型（已删，见 git 历史） · [西侧通道](previews/V6_1/West.png) · [墙脚与过门石](previews/V6_1/Plinth.png) · [地坪嵌条](previews/V6_1/Joint.png) · [楼梯交界](previews/V6_1/Paving.png)
 
 ![首层中庭望向大阶梯](previews/V6_1/Forum.png)
 
@@ -987,7 +1020,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 ## STREAM V6 · 中庭大阶梯
 
-[单体模型](models/blender/STREAM_V6.blend) · [全校模型](models/blender/Zhonghua_Yuhua_V6.blend) · [扶手近景](previews/V6/Rail.png) · [面层近景](previews/V6/Detail.png)
+[单体模型](models/blender/STREAM_V6.blend) · 全校模型（已删，见 git 历史） · [扶手近景](previews/V6/Rail.png) · [面层近景](previews/V6/Detail.png)
 
 ![首层视角](previews/V6/Steps.png)
 
