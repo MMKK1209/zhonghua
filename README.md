@@ -2,7 +2,52 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。全校模型从 0.1.0 起独立编号，引用最新的 STREAM 单体；没有改动 STREAM 时不出新单体。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已完成。V6.9 补齐四层饰面交界，按实景加教室陈设、门牌和疏散标志，统一全楼命名，并提供构件库、贴图集、LOD 和交换文件。V6.9.1 加宽偏窄的双开门，修正阶梯教室后门地面和混凝土纹理，补建一层西侧阶梯教室后门。V6.9.2 按实景和南立面图校正外立面，把三层红框改为开敞露台。待核的 35 项见[待核清单](previews/V6_9_2/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已完成。V6.9 补齐四层饰面交界，按实景加教室陈设、门牌和疏散标志，统一全楼命名，并提供构件库、贴图集、LOD 和交换文件。V6.9.1 加宽偏窄的双开门，修正阶梯教室后门地面和混凝土纹理，补建一层西侧阶梯教室后门。V6.9.2 按实景和南立面图校正外立面，把三层红框改为开敞露台。V6.9.3 按图把南平台降到 34.60，重做两座室外楼梯，补齐花槽、栏杆和柱子。待核的 43 项见[待核清单](previews/V6_9_3/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+
+## STREAM V6.9.3 · 南平台与两座楼梯
+
+[单体](models/blender/STREAM_V6_9_3.blend) · **[九组滑动对照](previews/V6_9_3/compare.html)** · [待核清单](previews/V6_9_3/pending.csv) · [平台检查](previews/V6_9_3/audit_platform_STREAM.json) · [验收记录](previews/V6_9_3/regression.txt)
+
+| 西南角 · V6.9.2 | 西南角 · V6.9.3 |
+| --- | --- |
+| ![大楼梯没有花槽，平台边有缺口](previews/V6_9_3/Corner_before.png) | ![大楼梯两侧有花槽和栏杆，平台边补齐](previews/V6_9_3/Corner_after.png) |
+
+| 位置 | V6.9.2 | V6.9.3 | 依据 |
+| --- | --- | --- | --- |
+| 南平台面 | 34.75，与室内齐平 | 34.60，比室内低 0.15 m，两处门前凹进的地面同高 | 二层平面、南立面 |
+| 平台边 | 南边 x 7–12 m 和西段北边没有护栏 | 挡板 33.60–35.48、花槽、不锈钢栏杆顶 35.80，连续 | 二层平面、南立面、实景 |
+| 西侧大楼梯 | 从 29.62 起步，宽 6.10 m | 31.05 起步，中间平台 32.902，12+11 级，每级 0.154 m，净宽 5.13 m，两侧花槽 | 二层平面的踏步线和标高、实景 |
+| 南入口楼梯 | 32 级，每级 0.161 m，宽 2.85 m | 32 级，每级 0.156 m，净宽 1.91 m，平台缺口同步收窄 | 一、二层平面，实景 |
+| 柱子 | 平台西端下面和台上靠教室一排都没有 | 台下补 4 根，台上补 7 根 | 一、二层平面，实景 |
+| 四樘双开门、转梯底部 | 门内外齐平 | 门外下一级 0.15 m，转梯底部加一级 | 推定，图上没有画过渡 |
+
+- **推定。** 三处 0.15 m 的过渡、花槽内沿高 0.45 m 和土面、栏杆间距、平台铺地、台上柱断面 0.90 m、板缝。逐项写在对象的「未核实」和[待核清单](previews/V6_9_3/pending.csv) P36–P43。
+- **东端没有护栏。** 图上接天桥，用户 2026-12-24 决定保持原样，约 10 m 宽的一边敞开。导入 CS2 时要留意。
+- **没做。** 绿篱（按植被规则）、花槽内侧的排水带、花槽在 31.05 平台上的南段、CS2 导入。构件库、glTF、LOD 仍为 V6.9，引擎贴图清单仍为 V6.9.2，新材质 `ST_专项_花槽种植土` 是单色，没有贴图。
+
+### V6.9.3 构建与验收
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('-b','--factory-startup','--disable-autoexec','--python-exit-code','1')
+& $blender @flags -P scripts/stream_v6_9_3.py
+foreach ($p in 'platform','compare','faces') { & $blender @flags -P scripts/audit_v6_9_3.py -- $p }
+& $blender @flags -P scripts/check_v6_9_3.py -- STREAM
+& $blender @flags -P scripts/preview_v6_9_3.py -- gpu
+python scripts/pending_v6_9_3.py
+```
+
+## 全校 0.1.1 · 换入 STREAM V6.9.3
+
+[全校模型](models/blender/Zhonghua_Yuhua_0_1_1.blend) · [三组对照](previews/Campus_0_1_1/compare.html) · [待核清单](previews/Campus_0_1_1/pending.csv) · [验收记录](previews/Campus_0_1_1/regression.txt)
+
+地面、台阶、挡墙和预留位置与 0.1.0 完全相同，只把 STREAM 换成 V6.9.3。西侧大楼梯现在从 31.05 平台走到 34.60，G12、G13 已解决。31.05 平台四边仍敞开，记为 G15。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_1_1.blend'
+& $blender @flags -P scripts/campus_0_1_1.py
+foreach ($k in 'join','ground','stream') { & $blender @flags $model -P scripts/audit_campus_0_1_1.py -- $k }
+```
 
 ## 全校 0.1.0 · 从零建地面
 
@@ -25,7 +70,7 @@
 - **依据。** 总平面的绝对标高和轮廓，全校剖面，STREAM、教学楼、行政楼、国际部、礼堂的一层平面，食堂体育馆二层平面，STREAM 南立面。每个对象都写了「依据」「可信度」「未核实」。
 - **配准。** 各楼在总平面上转角一致，为 15.55°。比例 0.4525 m/px，由教学楼 80.0 m、足球场 105 m 和 STREAM 校准，图纸本身约有 0.5 m 的读数误差。
 - **推定。** 标高点之间的坡度、车库坡道、宿舍挡墙的中间各级、国际部内院看台、红线外 3 m 边带、钟塔位置。
-- **没有改 STREAM。** 南平台图纸为 34.60、模型为 34.75；西侧大楼梯应从 31.05 起步，模型做到了 29.62。留到下次改单体时处理。
+- **没有改 STREAM。** 南平台图纸为 34.60、模型为 34.75；西侧大楼梯应从 31.05 起步，模型做到了 29.62。两处已在 V6.9.3 改正。
 - **没做。** 铺装分缝、栏杆、植被、地库内部、天桥、CS2 导入。
 
 ```powershell

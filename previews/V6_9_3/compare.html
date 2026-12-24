@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREAM · V6.9.3 · 南平台与两座楼梯</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151a1c;color:#f1f1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:24px 4vw}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+h1{font-size:23px;letter-spacing:.03em;margin:0;font-weight:550}
+small,footer{font-size:13px;color:#b9c4c8}
+nav{justify-content:flex-start;gap:6px;margin:16px 0}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid #4b5558;border-radius:4px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:#f3d09c}
+button[aria-pressed=true]{background:#f3d09c;border-color:#f3d09c;color:#17242a}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,24%);gap:24px}
+figure{position:relative;aspect-ratio:8/5;overflow:hidden;margin:0;--cut:12%;background:#252d31}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.tag{position:absolute;top:12px;font-size:13px;background:#141b20d9;padding:4px 10px;border-radius:3px}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #333)}
+#divider::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;text-align:center;font:24px/36px system-ui;color:#151718;background:white}
+input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+figure:focus-within{outline:2px solid #eed5ac;outline-offset:3px}
+footer{margin-top:9px}a{color:#f3d09c;text-underline-offset:4px}
+h2{font-size:22px;font-weight:550;margin:6px 0 14px}p{margin:10px 0;color:#c9d1d4}
+aside{padding-top:8px}#measure{font-size:23px;color:#a4d6d7;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid #39474b;margin:20px 0}
+@media(max-width:900px){article{grid-template-columns:1fr;gap:8px}main{padding:14px}button{font-size:13px;padding:4px 8px}h1{font-size:20px}}
+</style>
+<main>
+<header><h1>STREAM V6.9.3 · 南平台与两座楼梯</h1><small>V6.9.2　/　Cycles　1440 × 900　160 采样</small></header>
+<nav aria-label="选择机位"></nav>
+<article>
+<div>
+<figure>
+<img id="fresh" alt="右图"><img id="old" alt="左图">
+<span class="tag" id="label1" style="left:12px"></span><span class="tag" id="label2" style="right:12px"></span>
+<div id="divider"></div>
+<input type="range" min="0" max="100" value="12" aria-label="调整左图显示比例">
+</figure>
+<footer><div>拖动分界线或按方向键查看</div><div><a id="left">左图原图</a>　<a id="right">右图原图</a></div></footer>
+</div>
+<aside aria-live="polite"><small id="index"></small><h2 id="title"></h2>
+<p id="note"></p><hr><div id="measure"></div><small id="unit"></small><p id="limit"></p>
+</aside>
+</article>
+<hr>
+<footer><div>同一组保持相机、日光、天空和曝光一致，临时灯不写入模型。依据为一、二层平面、南立面和实景照片。</div>
+<div><a href="changes_STREAM.json">改动清单</a>　<a href="audit_platform_STREAM.json">平台检查</a>　<a href="audit_compare_STREAM.json">版本差异</a>　<a href="pending.csv">待核清单</a>　<a href="regression.txt">回归记录</a></div></footer>
+</main>
+<script>
+const el=q=>document.querySelector(q);
+const views=[
+ ["Corner","西南角","花槽、栏杆和补齐的平台边","机位参照实景 stream_39。西侧大楼梯两侧各加约 1 m 宽花槽，平台边的 5 m 缺口补齐，平台下补四根柱。","34.75 → 34.60 m","南平台面标高","花槽深度、内沿高度和板缝为推定，绿篱未建。"],
+ ["WestStair","西侧大楼梯","从 31.05 起步，分两跑","按二层平面重做：下跑 12 级、上跑 11 级，中间平台 32.902 m。图示为单体，31.05 平台在全校模型里。","6.10 → 5.13 m","梯段净宽","扶手高度和石材分块为推定。"],
+ ["Edge","平台西段","补上缺口和台上柱","原来 x 7–12 m 一段没有护栏，北边也敞开。台上七根柱按二层平面补，并用照片核对外观。","35.80 m","栏杆顶标高","柱断面 0.90 m、铺地分格为推定。"],
+ ["Entry","南入口楼梯","收窄到图纸宽度","机位参照实景 stream_53。仍为 32 级，每级由 0.161 m 改为 0.156 m，平台缺口跟着收窄。","2.85 → 1.91 m","梯段净宽","挡板厚度和扶手支座为推定。"],
+ ["Deck","平台上","花槽内沿与栏杆","从西端向东看。栏杆立在花槽内沿上，花槽只留土面。","1.20 m","栏杆高出平台","平面上花槽内侧的排水带未建。"],
+ ["Doors","门厅门口","门外下一级","室内仍为 34.75 m，平台为 34.60 m。门口一级石材踢面，转梯底部补一级。","0.15 m","门内外高差","图上没有画过渡，做法为推定。"],
+ ["EastDoors","东侧门口","凹进处一起降低","门前原为露底的楼板，改为与平台同高的石材铺地。","0.15 m","门内外高差","铺地材料为推定。"],
+ ["EastEnd","平台东端","保持敞开","图上这里接天桥。按用户 2026-12-24 决定不加临时护栏，只随平台降低。","约 10 m","敞开的边长","建天桥时一并处理。"],
+ ["Under","平台下","补四根柱","柱位按一层平面，柱脚落在 25.60 m，断面沿用原有柱。","4 根","平台下新增柱","单体里地面为 29.60 m，西侧实际低 4 m，见全校模型。"]
+];
+for(const [key,label,title,note,measure,unit,limit] of views){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.onclick=()=>{
+   for(const item of el("nav").children)item.setAttribute("aria-pressed",String(item===b));
+   el("#label1").textContent="V6.9.2";
+   el("#label2").textContent="V6.9.3";
+   el("#old").src=el("#left").href=key+"_before.png";
+   el("#fresh").src=el("#right").href=key+"_after.png";
+   el("#old").alt=title+" · "+el("#label1").textContent;
+   el("#fresh").alt=title+" · "+el("#label2").textContent;
+   el("#index").textContent="同机位对照　/　"+label;
+   el("#title").textContent=title;
+   el("#note").textContent=note;
+   el("#measure").textContent=measure;
+   el("#unit").textContent=unit;
+   el("#limit").textContent=limit;
+ };
+ el("nav").append(b);
+}
+el("input").oninput=e=>el("figure").style.setProperty("--cut",e.target.value+"%");
+el("button").click();
+</script>
+</html>
