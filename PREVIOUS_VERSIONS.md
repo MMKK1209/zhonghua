@@ -10,6 +10,8 @@
 
 ## 目录
 
+- [行政楼 0.1.1 与全校 0.2.1 · 按实拍修正行政楼外观](#行政楼-011-与全校-021--按实拍修正行政楼外观)
+- [行政楼 0.1.0 与全校 0.2.0 · 平台、前广场和食堂前走道](#行政楼-010-与全校-020--平台前广场和食堂前走道)
 - [全校 0.1.1 · 换入 STREAM V6.9.3](#全校-011--换入-stream-v693)
 - [全校 0.1.0 · 从零建地面](#全校-010--从零建地面)
 - [STREAM V6.9.2 · 外立面校正与南门厅平顶](#stream-v692--外立面校正与南门厅平顶)
@@ -37,6 +39,99 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 行政楼 0.1.1 与全校 0.2.1 · 按实拍修正行政楼外观
+
+> 移入时加注：这一版西面的 y 值偏北约 0.7 m，敞口的量测比对不能再用；“镂空砖后有窗”的做法也不成立，见 README 中 0.1.2 的说明。以下为原文。
+
+[行政楼单体](models/blender/Admin_0_1_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_1.blend) · **[行政楼前后对照](previews/Admin_0_1_1/compare.html)** · [全校对照](previews/Campus_0_2_1/compare.html) · 待核清单 [行政楼](previews/Admin_0_1_1/pending.csv)、[全校](previews/Campus_0_2_1/pending.csv) · [与照片的量测比对](previews/Admin_0_1_1/measure.csv) · [验收记录](previews/Campus_0_2_1/regression.txt)
+
+| 南面和西面 · 0.1.0 | 南面和西面 · 0.1.1 |
+| --- | --- |
+| ![二层每跨一扇窗，西面是实墙](previews/Admin_0_1_1/before_PhotoDay.jpg) | ![二层每跨三扇窗，西面有敞口和镂空砖](previews/Admin_0_1_1/after_PhotoDay.jpg) |
+
+| 文件 | 内容 |
+| --- | --- |
+| `Admin_0_1_1.blend` | 行政楼外观、屋顶、楼板、柱、楼梯和电梯井；31.05 平台和架空层；报告厅外壳；南端 36 级下行楼梯。对象前缀 `XZ_`，共 33 个 |
+| `Zhonghua_Yuhua_0_2_1.blend` | 从 0.2.0 换上这个单体。地面、STREAM 前广场、食堂前楼梯和走道、STREAM V6.9.3 都与 0.2.0 相同 |
+
+| 部位 | 0.1.0 | 0.1.1 | 依据 |
+| --- | --- | --- | --- |
+| 挑出处白色带 | z 9.15–9.95 | 8.20–9.20，底板和两端砖墙随之降低 | 白天、夜景 |
+| 南面竖片 | 航拍反算，西端 8 根续排 | 26 根重新定位，高 9.20–15.90 | 夜景，白天复核 21 根 |
+| 三、四层窗 | 每个竖片间隔一扇 | 每跨两扇约 3.5 m 宽的三联窗，三层 9.30–12.20，四层 13.20–15.80 | 白天、夜景 |
+| 二层南窗 | 每跨一扇，共 5 扇 | 每跨宽、窄、中三扇，共 15 扇，5.60–8.18 | 航拍、白天、夜景 |
+| 一层南面 | 窗下沿 0.75，最西一樘门的洞顶 3.90 | 窗下沿 0.20，门洞顶 2.80 | 白天 |
+| 西面两道凹槽之间 | 实墙 | 二层是凹进的敞口；三、四层是镂空砖真孔，砖后每层两扇窗 | 航拍、白天 |
+| 南端下行楼梯 | 8、10、10、8 级 | 8、10、9、9 级；侧板上沿高 0.24 m、下沿高 0.15 m，栏杆高 0.22 m，花槽内沿 1.04 m | 航拍、一层平面、架空层实景 |
+| 架空层柱 | 浅灰石材，深色柱脚 | 中深灰石材，没有深色柱脚 | 架空层实景 |
+
+- **量法。** 四张照片的相机写在 `photo_cameras.py`，可以由像素量尺寸，也可以渲染同机位图。比对 86 项，84 项相差不超过 0.3 m。另两项是第 2 跨宽窗的东边（与夜景差 0.33 m，与白天差 0.11 m）和镂空砖下沿（与航拍差 0.48 m，与白天差 0.03 m）。
+- **夜景照片是左右镜像的自拍**，量之前要先翻正。
+- **推定。** 二层最西一跨的窗位（可信度低），西面敞口的深度和后墙，镂空砖的孔型和砖厚，多数窗的分格，下行楼梯第二跑的 10 级，柱面石材的颜色。北面二至四层的窗、各层标高、大屏幕尺寸、报告厅外墙等 0.1.0 的推定不变。逐项写在对象的「未核实」和待核清单。
+- **没做。** 南墙白色标识，砖墙的竖向分块和横缝，下行楼梯底面封板，室内隔墙和装修，报告厅室内，树和绿篱，CS2 导入。新材质是单色，没有引擎贴图。
+- **已知问题。** 机房西侧屋面有一道约 1 m 宽的露空，0.1.0 就有，本版没有改，见待核项 A22。
+- **敞开的边。** 平台北端、食堂前走道南侧和东端没有护栏，与 0.2.0 相同。
+
+本版用到的照片都在仓库外的 `D:/zhzx/references/`：
+
+| 文件 | 用途 | 来源 |
+| --- | --- | --- |
+| `xhs_回忆录2_07.jpg` | 白天，从操场西南看南面和西面 | [小红书](https://www.xiaohongshu.com/explore/6816ce87000000000900d786) 第 7 张 |
+| `xhs_雨花奇妙夜_05.jpg` | 夜景南面。有学生正脸，只在本地用 | [小红书](https://www.xiaohongshu.com/explore/69ecd36b00000000350315ff) 第 5 张 |
+| `微信图片_20261224174537_90_16.jpg` | 西校区局部半鸟瞰 | 同 0.1.0 |
+| `微信图片_20261224174535_89_16.jpg` | 场地的高差，架空层和下行楼梯 | 同 0.1.0 |
+
+其余照片和图纸的来源、平台和广场的做法见 [0.1.0 与 0.2.0 的说明](PREVIOUS_VERSIONS.md#行政楼-010-与全校-020--平台前广场和食堂前走道)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$model = 'models/blender/Zhonghua_Yuhua_0_2_1.blend'
+& $blender -b @flags -P scripts/admin_0_1_1.py
+& $blender -b @flags -P scripts/campus_0_2_1.py
+foreach ($k in 'keep','ground','stream','admin','walk','faces','diff') { & $blender -b $model @flags -P scripts/audit_campus_0_2_1.py -- $k }
+& $blender -b @flags -P scripts/measure_admin_0_1_1.py
+& $blender -b $model @flags -P scripts/photo_cameras.py -- previews/Admin_0_1_1 after
+& $blender -b $model @flags -P scripts/preview_campus_0_2_1.py -- previews/Admin_0_1_1 after South West WestNear SouthNear StairSide Undercroft Screen SouthWindows
+```
+
+两个构建都是增量的，读 `Admin_0_1_0.blend` 和 `Zhonghua_Yuhua_0_2_0.blend`，合计约 10 秒。七项检查两个进程并行约 1 分钟。
+
+## 行政楼 0.1.0 与全校 0.2.0 · 平台、前广场和食堂前走道
+
+[行政楼单体](models/blender/Admin_0_1_0.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_0.blend) · **[前后对照](previews/Campus_0_2_0/compare.html)** · [行政楼图册](previews/Admin_0_1_0/compare.html) · 待核清单 [行政楼](previews/Admin_0_1_0/pending.csv)、[全校](previews/Campus_0_2_0/pending.csv) · [验收记录](previews/Campus_0_2_0/regression.txt)
+
+| 西南鸟瞰 · 0.1.1 | 西南鸟瞰 · 0.2.0 |
+| --- | --- |
+| ![行政楼和报告厅为橙色预留位置](previews/Campus_0_2_0/before_Aerial.jpg) | ![行政楼、平台、广场和食堂前走道](previews/Campus_0_2_0/after_Aerial.jpg) |
+
+| 文件 | 内容 |
+| --- | --- |
+| `Admin_0_1_0.blend` | 行政楼外观、屋顶、楼板、柱、楼梯和电梯井；31.05 平台和架空层；报告厅外壳；南端 36 级下行楼梯。对象前缀 `XZ_` |
+| `Zhonghua_Yuhua_0_2_0.blend` | 放入上面的单体和 STREAM V6.9.3；新建 STREAM 前广场、食堂前楼梯和 34.60 走道，集合 `场地_广场小品`、`场地_食堂前走道` |
+
+- **依据。** 行政楼一层平面、食堂体育馆二层平面、全校剖面、STREAM 一二层平面，以及九张实景。行政楼平面上有四根柱与 STREAM 共用，用来配准，误差在 0.1 m 内。只有航拍可依的位置由照片反算相机求得，误差约 0.5 至 1 m。
+- **按现状改的。** 水池现为草坪（2025 年 5 月以后的照片），行政楼东面装了大屏幕（2023 年 11 月以后的航拍）。红色雕塑按用户决定暂不做。
+- **行政楼。** 一层 53.0 × 26.1 m，向东伸到平台下 7.6 m；三、四层 45.5 × 29.0 m，南北各挑出约 1.5 m。旧的预留位置只有 45 m 长，已改正。
+- **食堂前。** 走道下有两处通到 25.60 的挑空，旧地面做成了实地，已按食堂二层平面改正。
+- **推定。** 行政楼北面二至四层的窗、各层标高、南面后墙和窗、大屏幕尺寸、报告厅外墙、平台梁高、坐凳和灯柱的数量、石板尺寸。逐项写在对象的「未核实」和待核清单。
+- **敞开的边。** 平台北端（接教学楼）、食堂前走道南侧（接食堂）和东端（接天桥）没有护栏，导入 CS2 时要留意。
+- **没做。** 室内隔墙和装修、报告厅室内、树和绿篱、西大门、天桥、CS2 导入。新材质是程序纹理或单色，没有引擎贴图。
+
+新照片在仓库外的 `D:/zhzx/references/`，文件名开头为 `微信图片_20261224`，按末尾编号对应：83 “知识之环”围合的中央公园，84 STREAM中心楼梯处望向体育馆，85 食堂体育馆二层平面，86 行政楼一层平面，87 STREAM学习中心夜景，88 广场夜景（原页无图名），89 场地的高差，90 西校区局部半鸟瞰，91 食堂体育馆建筑外观，92 食堂体育馆半鸟瞰。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$model = 'models/blender/Zhonghua_Yuhua_0_2_0.blend'
+& $blender -b @flags -P scripts/admin_0_1_0.py
+& $blender -b @flags -P scripts/campus_0_2_0.py
+foreach ($k in 'ground','stream','admin','walk','faces','diff') { & $blender -b $model @flags -P scripts/audit_campus_0_2_0.py -- $k }
+& $blender -b $model @flags -P scripts/preview_campus_0_2_0.py -- previews/Campus_0_2_0 after
+```
+
+地面分区仍写在 `campus_0_1_0.py`，`campus_0_2_0.py` 的 `change()` 在它上面增删，不改旧脚本。两个构建合计约 15 秒，每项检查不到 1 分钟，可两个进程并行。
 
 ## 全校 0.1.1 · 换入 STREAM V6.9.3
 
