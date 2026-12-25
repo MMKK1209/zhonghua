@@ -10,6 +10,7 @@
 
 ## 目录
 
+- [教学楼 0.1.0 与全校 0.3.0 · 三栋楼、长廊、电梯和五座连桥](#教学楼-010-与全校-030--三栋楼长廊电梯和五座连桥)
 - [行政楼 0.2.1 与全校 0.2.4 · 北面按南面的外观重做](#行政楼-021-与全校-024--北面按南面的外观重做)
 - [STREAM V6.9.3 · 南平台与两座楼梯](#stream-v693--南平台与两座楼梯)
 - [行政楼 0.2.0 与全校 0.2.3 · 一层隔墙和装修](#行政楼-020-与全校-023--一层隔墙和装修)
@@ -43,6 +44,57 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 教学楼 0.1.0 与全校 0.3.0 · 三栋楼、长廊、电梯和五座连桥
+
+[教学楼单体](models/blender/Teaching_0_1_0.blend) · [全校](models/blender/Zhonghua_Yuhua_0_3_0.blend) · **[教学楼图册](previews/Teaching_0_1_0/compare.html)** · [全校对照](previews/Campus_0_3_0/compare.html) · 待核清单 [教学楼](previews/Teaching_0_1_0/pending.csv)、[全校](previews/Campus_0_3_0/pending.csv) · 量测比对 [照片](previews/Teaching_0_1_0/measure.csv)、[平面](previews/Teaching_0_1_0/plan.csv) · 验收记录 [教学楼](previews/Teaching_0_1_0/regression.txt)、[全校](previews/Campus_0_3_0/regression.txt)
+
+| 全校 · 0.2.4 | 全校 · 0.3.0 |
+| --- | --- |
+| ![教学楼只有预留位置](previews/Campus_0_3_0/before_Aerial.jpg) | ![三栋教学楼和长廊，连桥接到 STREAM](previews/Campus_0_3_0/after_Aerial.jpg) |
+
+| 文件 | 内容 |
+| --- | --- |
+| `Teaching_0_1_0.blend` | 南楼、中楼、北楼和东侧长廊，五层；楼梯、大台阶、三处二层平台、三部加装电梯、五座连桥、屋顶。对象前缀 `JX_`，共 958 个 |
+| `Zhonghua_Yuhua_0_3_0.blend` | 从 0.2.4 放入教学楼，STREAM 换成 V6.9.4。行政楼、广场、走道不变，地面只在教学楼四周修边 |
+
+| 项目 | 做法 | 依据 |
+| --- | --- | --- |
+| 标高 | 一层 26.75，二层 31.05，三至五层 34.95、38.85、42.75，屋面 46.65 | 前两个有图；层高 3.90 m 由航拍反算（3.92），用户 2026-12-25 定 |
+| 外廊 | 分层边梁、1.2 m 穿孔栏板、穿孔吊顶、筒灯；南面白框宽 8.95 m、挑出 0.85 m | 西南角、庭院照片和航拍 |
+| 隔墙和门窗 | 一层按平面，二至五层照搬；北楼一层按照片做教室 | 平面，用户同意 |
+| 东墙 | 灰砖、五块镂空砖、藕红阳台、四层到三层的室外斜梯 | 东侧照片，误差约 0.3 m |
+| 电梯 | 北院两部、南院一部，蓝玻璃井，一到五层都停，轿厢静止 | 用户说明，2026 年照片 |
+| 连桥 | 桥面与 STREAM 楼面同高、水平，靠教学楼约 1.5 m 用台阶接：二、三、四层桥各 2、3、6 级 | STREAM 平面、东侧照片，用户同意 |
+| 地面 | 预留块换成 26.60 的楼下地面；北楼北侧散水推到 y = 103.8 | 平面 |
+
+- **旧的 4.05 m 层高作废。** 那次反推的脚本预先写了 4.05 的先验，不是独立结果。西南角照片做过竖向校正，不能直接量高度。
+- **比对结果。** 照片 110 项，103 项在 0.3 m 内；平面 114 道墙，103 道在 0.10 m 内。超出的逐项写在验收记录，最大的是大台阶平台西北角，差 0.67 m，模型按平面。
+- **与平面不同。** 大台阶平面没留顶部平台，照片上有，因此第二跑连续做 16 级，留出 1.45 m。通往地下的梯段没有做，一层用墙和关闭的门隔开。
+- **推定很多。** 二至五层平面、北楼东段和北面、北楼南侧平台外形、南侧两座斜桥、电梯井顶和内部、颜色分界、栏杆样式，见待核清单 J01–J32。
+- **门的用法。** 选中门框，改自定义属性“开度”，0 关、1 开 85 度。
+- **没做。** 家具、洁具、装修、标牌、消火栓箱、管线、地下层、院子铺装和水池、植物、屋顶温室、CS2 导入。新材质没有烘焙引擎贴图。
+- **敞开的边。** 平台北端已接上。食堂前走道南侧、东端仍没有护栏；北楼散水外侧的挡墙顶没有护栏（G25）。
+
+照片和截图的来源、楼栋认定在仓库外的 `D:\zhzx\references\教学楼\来源索引.md`，机位和误差写在 [photo_cameras_teaching_0_1_0.py](scripts/photo_cameras_teaching_0_1_0.py)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$teach = 'models/blender/Teaching_0_1_0.blend'
+$model = 'models/blender/Zhonghua_Yuhua_0_3_0.blend'
+& $blender -b @flags -P scripts/teaching_0_1_0.py
+& $blender -b @flags -P scripts/campus_0_3_0.py
+foreach ($f in $teach, $model) { foreach ($k in 'mesh','walk','rail','doors','faces') { & $blender -b $f @flags -P scripts/audit_teaching_0_1_0.py -- $k } }
+foreach ($k in 'ground','stream','admin','walk','diff','keep','teaching') { & $blender -b $model @flags -P scripts/audit_campus_0_3_0.py -- $k }
+python scripts/measure_teaching_0_1_0.py
+python scripts/pending_teaching_0_1_0.py
+& $blender -b $teach @flags -P scripts/photo_cameras_teaching_0_1_0.py -- previews/Teaching_0_1_0 after
+& $blender -b $teach @flags -P scripts/preview_teaching_0_1_0.py -- previews/Teaching_0_1_0 after
+& $blender -b $model @flags -P scripts/preview_campus_0_3_0.py -- previews/Campus_0_3_0 after Aerial AerialNorth Platform Lane
+```
+
+教学楼从零构建，读 `STREAM_V6_9_3.blend` 和 `Admin_0_2_1.blend` 取材质。全校是增量的，读 `Zhonghua_Yuhua_0_2_4.blend`、`STREAM_V6_9_4.blend` 和教学楼单体。平面数据在 [teaching_plan.py](scripts/teaching_plan.py)，按图上像素记录。
 
 ## 行政楼 0.2.1 与全校 0.2.4 · 北面按南面的外观重做
 
