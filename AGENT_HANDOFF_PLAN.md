@@ -8,9 +8,23 @@
 
 接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件（README 只写现行版本，以前版本的说明在 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)），核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
 
-## 最新增量（行政楼 0.2.0 与全校 0.2.3）
+## 最新增量（行政楼 0.2.1 与全校 0.2.4）
 
-[行政楼单体](models/blender/Admin_0_2_0.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_3.blend) · [行政楼对照](previews/Admin_0_2_0/compare.html) · [全校对照](previews/Campus_0_2_3/compare.html) · [量测比对](previews/Admin_0_2_0/measure.csv) · 待核清单 [行政楼](previews/Admin_0_2_0/pending.csv)、[全校](previews/Campus_0_2_3/pending.csv) · [验收记录](previews/Campus_0_2_3/regression.txt)。做法表和命令见 [README](README.md)。
+[行政楼单体](models/blender/Admin_0_2_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_4.blend) · [行政楼对照](previews/Admin_0_2_1/compare.html) · [全校对照](previews/Campus_0_2_4/compare.html) · [量测比对](previews/Admin_0_2_1/measure.csv) · 待核清单 [行政楼](previews/Admin_0_2_1/pending.csv)、[全校](previews/Campus_0_2_4/pending.csv) · [验收记录](previews/Campus_0_2_4/regression.txt)。改动表、来源和命令见 [README](README.md)。
+
+- **用户决定（2026-12-25）。** 行政楼北面先按南面的外观做，一至四层都做；竖片和窗的 x 坐标与南面相同，不做镜像；一层窗台一起降到 0.20。
+- **改动。** 从 0.2.0 增量构建，重做 7 个对象（北面一二层、挑出底边、东西面三四层、楼板、一层白墙面、踢脚线），新增 1 个、移除 1 个（北面三四层换名重做），其余 118 个不变。没有新材质。全校只换行政楼单体。
+- **依据。** 西北角鸟瞰 `ref_17.jpg`，东北角 `ref_15.jpg`，一层平面。两张照片的机位写在 `photo_cameras_0_2_1.py`。
+- **照片的坑。** 以前写北面没有照片，是漏看了 `ref_17.jpg`。说“没有照片”之前，把 references 里的鸟瞰图逐张放大看一遍。
+- **推定。** 竖片、二至四层的窗、一层平板、横缝和窗台高度，可信度低。
+- **检查结果。** 八项在最终文件上都通过。与照片比对 9 项，8 项在 0.3 m 内，超出的一项写在 README。
+- **没做、没测。** 没有导入 CS2，没有引擎测试，没有结构和消防验算。
+- **待核项。** A01、A30 更新；新增 A35–A37。A35 是新发现：机房和天窗比模型偏南约 1 至 2 m，改了以后中部楼梯出屋面一段可能不用缩窄。
+- **下一步。** 由用户选：按 A35 改机房和天窗，或食堂体育馆，或导入 CS2。导入前先烘焙新材质，并封住敞开的边。
+
+## 上一增量（行政楼 0.2.0 与全校 0.2.3）
+
+[行政楼单体](models/blender/Admin_0_2_0.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_3.blend) · [行政楼对照](previews/Admin_0_2_0/compare.html) · [全校对照](previews/Campus_0_2_3/compare.html) · [量测比对](previews/Admin_0_2_0/measure.csv) · 待核清单 [行政楼](previews/Admin_0_2_0/pending.csv)、[全校](previews/Campus_0_2_3/pending.csv) · [验收记录](previews/Campus_0_2_3/regression.txt)。做法表和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
 - **用户决定（2026-12-25）。** 白墙，黑色踢脚线高先做 10 cm。平面没画的设备、会议室椅子、厕所设施都先不做。不编房间名。装修按 STREAM 推定，有照片再改。
 - **改动。** 从 0.1.2 增量构建，重做 2 个对象（梯井电梯井与通高栏板、楼梯），新增 92 个，其余 32 个不变，没有移除。新材质 1 种，单色。全校只换行政楼单体。
@@ -23,7 +37,7 @@
 - **待核项。** A03、A04、A16 更新；新增 A28–A34。A33 是 0.1.0 就有的：机房里电梯井口没有顶板，从外面看不到。
 - **下一步。** 由用户选：食堂体育馆（食堂前走道的南侧等它来接），或补一层的厕所设施和座椅，或导入 CS2。导入前先烘焙新材质，并封住敞开的边。
 
-## 上一增量（行政楼 0.1.2 与全校 0.2.2）
+## 更早增量（行政楼 0.1.2 与全校 0.2.2）
 
 [行政楼单体](models/blender/Admin_0_1_2.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_2.blend) · [行政楼对照](previews/Admin_0_1_2/compare.html) · [全校对照](previews/Campus_0_2_2/compare.html) · [量测比对](previews/Admin_0_1_2/measure.csv) · 待核清单 [行政楼](previews/Admin_0_1_2/pending.csv)、[全校](previews/Campus_0_2_2/pending.csv) · [验收记录](previews/Campus_0_2_2/regression.txt)。改动表、来源和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 

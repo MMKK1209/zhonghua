@@ -2,7 +2,7 @@
 
 请接手中华中学雨花校区 STREAM 学习中心的 Blender 模型。第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已在 V6.9 完成。**下一步方向须先向用户确认，不要自行开工。** 用中文汇报。
 
-**全校模型是 0.2.3**，有从零建的地面和各楼预留位置，放入 STREAM V6.9.3 和行政楼 0.2.0（含一层室内、31.05 平台、报告厅外壳），并建了 STREAM 前广场和食堂前走道。V5 至 V6.9.2 的旧全校模型已删，见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md) 和 [待核清单](previews/Campus_0_2_3/pending.csv)。**行政楼单体是 [Admin_0_2_0.blend](models/blender/Admin_0_2_0.blend)**，对象前缀 `XZ_`，待核项见 [清单](previews/Admin_0_2_0/pending.csv)。没有改动 STREAM 时不更新单体。
+**全校模型是 0.2.4**，有从零建的地面和各楼预留位置，放入 STREAM V6.9.3 和行政楼 0.2.1（含一层室内、31.05 平台、报告厅外壳），并建了 STREAM 前广场和食堂前走道。V5 至 V6.9.2 的旧全校模型已删，见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md) 和 [待核清单](previews/Campus_0_2_4/pending.csv)。**行政楼单体是 [Admin_0_2_1.blend](models/blender/Admin_0_2_1.blend)**，对象前缀 `XZ_`，待核项见 [清单](previews/Admin_0_2_1/pending.csv)。没有改动 STREAM 时不更新单体。
 
 **STREAM 单体最新是 V6.9.3**，在 V6.9.2 上按图把南平台降到 34.60，重做西侧大楼梯和南入口楼梯，补花槽、栏杆和柱子，见 [README](README.md) 和 [回归记录](previews/V6_9_3/regression.txt)。平台东端按用户决定没有护栏。下文的 V6.9 说明仍适用，打开单体时用 `V6_9_3`。开工前先读 [AGENTS.md](AGENTS.md)。CS2 方向已由用户改定为直接导入 STREAM 整楼，在 `cs2` 分支进行。
 

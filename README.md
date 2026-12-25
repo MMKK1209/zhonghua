@@ -2,7 +2,7 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。全校模型从 0.1.0 起独立编号，引用最新的 STREAM 单体；没有改动 STREAM 时不出新单体。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　STREAM 单体是 V6.9.3，行政楼单体是 0.2.0，全校是 0.2.3。STREAM 四层和通用资产已完成，全校已建好地面、行政楼外观和一层室内、31.05 平台、STREAM 前广场和食堂前走道。STREAM 待核的 43 项见[待核清单](previews/V6_9_3/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　STREAM 单体是 V6.9.3，行政楼单体是 0.2.1，全校是 0.2.4。STREAM 四层和通用资产已完成，全校已建好地面、行政楼外观和一层室内、31.05 平台、STREAM 前广场和食堂前走道。STREAM 待核的 43 项见[待核清单](previews/V6_9_3/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
 
 本文件只写现行版本。以前版本的改动、照片和图纸来源、构建命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
@@ -11,65 +11,69 @@
 | 类别 | 文件 | 版本 |
 | --- | --- | --- |
 | 单体模型 | [STREAM 学习中心](models/blender/STREAM_V6_9_3.blend) | V6.9.3 |
-| 单体模型 | [行政楼](models/blender/Admin_0_2_0.blend) | 0.2.0 |
-| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_2_3.blend) | 0.2.3 |
+| 单体模型 | [行政楼](models/blender/Admin_0_2_1.blend) | 0.2.1 |
+| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_2_4.blend) | 0.2.4 |
 | 引用的资产 | [教室资产包](models/blender/Classroom_Assets.blend)、[通用课桌椅](models/blender/Classroom_Set.blend) | 不编号 |
 | 配套资产 | [构件库](models/blender/STREAM_Modules_V6_9.blend)、[glTF](models/export/V6_9/index.json)、[摆放表](models/export/V6_9/placements.csv) | V6.9 |
 | 配套资产 | [引擎贴图清单](models/textures/V6_9_2/materials.json)，部分贴图指向 `V6_9` 和 `V6_9_1` | V6.9.2 |
 
 三个模型的贴图都已内嵌，不链接外部 `.blend`。配套资产没有更新的版本，仍在使用，制作说明见旧版文档的 [V6.9](PREVIOUS_VERSIONS.md#stream-v69--四层交界收尾实景陈设与通用资产) 和 [V6.9.2](PREVIOUS_VERSIONS.md#stream-v692--外立面校正与南门厅平顶) 两节。
 
-## 行政楼 0.2.0 与全校 0.2.3 · 一层隔墙和装修
+## 行政楼 0.2.1 与全校 0.2.4 · 北面按南面的外观重做
 
-[行政楼单体](models/blender/Admin_0_2_0.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_3.blend) · **[行政楼前后对照](previews/Admin_0_2_0/compare.html)** · [全校对照](previews/Campus_0_2_3/compare.html) · [一层剖切图](previews/Admin_0_2_0/plan_section.png) · 待核清单 [行政楼](previews/Admin_0_2_0/pending.csv)、[全校](previews/Campus_0_2_3/pending.csv) · [与平面的量测比对](previews/Admin_0_2_0/measure.csv) · [验收记录](previews/Campus_0_2_3/regression.txt)
+[行政楼单体](models/blender/Admin_0_2_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_4.blend) · **[行政楼前后对照](previews/Admin_0_2_1/compare.html)** · [全校对照](previews/Campus_0_2_4/compare.html) · 待核清单 [行政楼](previews/Admin_0_2_1/pending.csv)、[全校](previews/Campus_0_2_4/pending.csv) · [与照片的量测比对](previews/Admin_0_2_1/measure.csv) · [验收记录](previews/Campus_0_2_4/regression.txt)
 
-| 电梯厅 · 0.1.2 | 电梯厅 · 0.2.0 |
+| 北面 · 0.2.0 | 北面 · 0.2.1 |
 | --- | --- |
-| ![只有柱子和井壁](previews/Admin_0_2_0/before_LiftHall.jpg) | ![白墙、黑踢脚、电梯厅门和房间门](previews/Admin_0_2_0/after_LiftHall.jpg) |
+| ![四层都是灰砖墙和普通窗](previews/Admin_0_2_1/before_NorthNear.jpg) | ![三四层是白色竖片和退后的窗墙，下面是灰砖和深灰平板](previews/Admin_0_2_1/after_NorthNear.jpg) |
 
 | 文件 | 内容 |
 | --- | --- |
-| `Admin_0_2_0.blend` | 0.1.2 的全部内容，加一层室内。对象前缀 `XZ_`，共 126 个；新增的在集合 `XZ_一层室内` |
-| `Zhonghua_Yuhua_0_2_3.blend` | 从 0.2.2 换上这个单体。地面、STREAM 前广场、食堂前楼梯和走道、STREAM V6.9.3 都与 0.2.2 相同 |
+| `Admin_0_2_1.blend` | 行政楼外观、一层室内、屋顶、楼板、柱和楼梯；31.05 平台和架空层；报告厅外壳；南端下行楼梯。对象前缀 `XZ_`，共 126 个 |
+| `Zhonghua_Yuhua_0_2_4.blend` | 从 0.2.3 换上这个单体。地面、STREAM 前广场、食堂前楼梯和走道、STREAM V6.9.3 都与 0.2.3 相同 |
 
-| 部位 | 做法 | 依据 |
+| 部位 | 0.2.0 | 0.2.1 | 依据 |
+| --- | --- | --- | --- |
+| 北面顶部和两端 | 灰砖墙到顶 | 白色板带，两端是砖壁 | 西北角鸟瞰 |
+| 北面三、四层 | 灰砖墙，每跨两扇窗 | 26 根白色竖片，后墙退进 1 m，每跨两扇三联窗 | 按南面推定，用户决定 |
+| 北面挑出部分的下沿 | 8.95 | 8.20，下面是白板 | 东北角照片，量得 8.19 至 8.23 |
+| 北面二层 | 每跨两扇窗 | 每跨宽、窄、中三扇，5.60–8.18，窗下有通长横缝 | 按南面推定，用户决定 |
+| 北面一层 | 窗下沿 0.75 | 窗下沿 0.20，门窗上方是深灰平板；左右位置不变 | 左右位置按平面，其余按南面推定 |
+| 三、四层楼板 | 北边到外墙 | 北边缩到后墙 | 随后墙退进 |
+
+- **原来写错了。** 以前各版写北面“没有任何照片”。其实 `ref_17.jpg` 里能看到北面顶部，是和南面同款的白色板带，0.1.0 起的灰砖墙与它不符。
+- **看不到的部分仍是推定。** 竖片、窗和一、二层被教学楼挡住，全部照搬南面，x 坐标相同，可信度低。
+- **比对结果。** 9 项里 8 项不超过 0.3 m。超出的是西北角砖壁的厚度，照片约 0.65 m，模型 0.42 m，差约 2 像素。
+- **二层最西一跨。** 有一扇宽窗后面 5 cm 是西北楼梯间的墙，隔着玻璃看到白墙，见 A36。
+- **新发现，没有改。** 同一张照片里，机房和天窗比模型偏南约 1 至 2 m，见 A35；平台花槽内沿约高 0.72 m，模型是 0.45 m，见 A37。
+- **没做。** 一层室内未做的内容、二层以上的隔墙和装修、报告厅室内、CS2 导入，同 0.2.0。没有新材质。
+- **敞开的边。** 平台北端、食堂前走道南侧和东端没有护栏，与 0.2.3 相同。
+
+一层室内的做法、比对和门的用法没有变，见 [0.2.0 与 0.2.3 的说明](PREVIOUS_VERSIONS.md#行政楼-020-与全校-023--一层隔墙和装修)。本版用到的照片：
+
+| 依据 | 用途 | 来源 |
 | --- | --- | --- |
-| 隔墙 | 走廊、电梯厅、管井和各房间的墙全部建出，外墙内侧抹白 | 一层平面；白墙为用户指定 |
-| 踢脚线 | 黑色，高 10 cm，墙和柱都有，门洞处断开 | 用户指定 |
-| 门 | 23 樘，其中双扇 6 樘，默认关闭。改门套的自定义属性 `开度`（0 至 1）开合 | 位置、宽度、开向按平面；样式同 STREAM |
-| 电梯 | 两部，只做厅门外观 | 位置按平面 |
-| 吊顶 | 离地 3.90 m。房间和会议室是白色格栅，走廊、电梯厅和四个小间是平顶，卫生间是分格吊顶；楼梯间不吊顶 | 推定，样式同 STREAM |
-| 灯 | 长条灯、平板灯、筒灯，网格取自 STREAM | 推定 |
-| 两部楼梯 | 改成平面的起步方向，补栏杆扶手。一层到二层四跑 × 9 级，每级 0.149 m；二至四层每层 2 × 12 级 | 一层起步线按平面，其余推定 |
-| 西北楼梯二层以上的门 | 由南墙移到东墙北端 | 与平面的一层门对齐 |
-| 2-5 轴的柱 | 一层补一根，0.1.0 漏建 | 一层平面 |
-| 会议室 | 两间各一张主席台长桌 4.0 × 0.57 m | 一层平面；样式推定 |
+| 西北角鸟瞰 `ref_17.jpg` | 北面顶部的板带、两端砖壁、机房位置 | [原图](https://s.lingganlb.com/17/53749012c306e64c443889bbc6a177.jpg) |
+| 教学楼外观 `ref_15.jpg` | 东北角挑出部分的下沿 | [原图](https://s.lingganlb.com/15/8ef7b9514ac4c36f3d2bb4dd90b953.jpg) |
 
-- **比对结果。** 墙面和门洞边共 198 条与平面逐条比对，中位相差 0.01 m，197 条不超过 0.10 m。超出的一条落在柱子上，是自动读数不准。
-- **会议室只有东面的门。** 两间都通向平台下方，与楼内走廊不通，平面就是这样画的。
-- **级数。** 平面上西北楼梯每跑约 11 级，模型是 9 级，见待核项 A28。
-- **出屋面一段缩窄了。** 机房由航拍反算，比梯井小，四层到屋面做成 0.98 m 宽、每级 0.18 m，才能从机房里出来，见 A30。
-- **按用户要求先不做。** 厕所隔间、洁具和标识，会议室椅子，平面没画的设备（消火栓、疏散标志、空调、音箱、投影等）。
-- **没做。** 二层以上的隔墙和装修，吊顶以上的管线，房间名，报告厅室内，CS2 导入。0.1.2 的外观和各项推定不变。新材质 `XZ_涂料_踢脚黑色` 是单色，没有引擎贴图。
-- **敞开的边。** 平台北端、食堂前走道南侧和东端没有护栏，与 0.2.2 相同。
-
-本版只用一张图：行政楼一层平面 `references/微信图片_20261224174532_86_16.jpg`。搜过网页，没有找到室内照片。外观用到的照片、录屏和图纸见 [0.1.2 与 0.2.2 的说明](PREVIOUS_VERSIONS.md#行政楼-012-与全校-022--按录屏改正西面和南面细部)、[0.1.1 与 0.2.1 的说明](PREVIOUS_VERSIONS.md#行政楼-011-与全校-021--按实拍修正行政楼外观)和 [0.1.0 与 0.2.0 的说明](PREVIOUS_VERSIONS.md#行政楼-010-与全校-020--平台前广场和食堂前走道)。
+南面的做法和来源见 [0.1.2 与 0.2.2 的说明](PREVIOUS_VERSIONS.md#行政楼-012-与全校-022--按录屏改正西面和南面细部)和 [0.1.1 与 0.2.1 的说明](PREVIOUS_VERSIONS.md#行政楼-011-与全校-021--按实拍修正行政楼外观)，其余图纸见 [0.1.0 与 0.2.0 的说明](PREVIOUS_VERSIONS.md#行政楼-010-与全校-020--平台前广场和食堂前走道)。
 
 ```powershell
 $blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
 $flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
-$model = 'models/blender/Zhonghua_Yuhua_0_2_3.blend'
-$admin = 'models/blender/Admin_0_2_0.blend'
-$out = 'previews/Admin_0_2_0'
-& $blender -b @flags -P scripts/admin_0_2_0.py
-& $blender -b @flags -P scripts/campus_0_2_3.py
-foreach ($k in 'indoor','keep','ground','stream','admin','walk','faces','diff') { & $blender -b $model @flags -P scripts/audit_campus_0_2_3.py -- $k }
-& $blender -b $admin @flags -P scripts/measure_admin_0_2_0.py
-& $blender -b $admin @flags -P scripts/preview_campus_0_2_3.py -- $out after Lobby LiftHall StairB WestRoom Meeting
-& $blender -b $admin @flags -P scripts/preview_campus_0_2_3.py -- $out open open LiftHall StairB
+$model = 'models/blender/Zhonghua_Yuhua_0_2_4.blend'
+$admin = 'models/blender/Admin_0_2_1.blend'
+$out = 'previews/Admin_0_2_1'
+& $blender -b @flags -P scripts/admin_0_2_1.py
+& $blender -b @flags -P scripts/campus_0_2_4.py
+foreach ($k in 'indoor','keep','ground','stream','admin','walk','faces','diff') { & $blender -b $model @flags -P scripts/audit_campus_0_2_4.py -- $k }
+& $blender -b @flags -P scripts/measure_admin_0_2_1.py
+& $blender -b $admin @flags -P scripts/photo_cameras_0_2_1.py -- $out after NorthAir NorthEast
+& $blender -b $admin @flags -P scripts/preview_campus_0_2_4.py -- $out after NorthFace NorthNear NorthEastEnd NorthWestEnd NorthFins
+& $blender -b $admin @flags -P scripts/preview_campus_0_2_4.py -- $out after NorthRoomWindows
 ```
 
-两个构建都是增量的，读 `Admin_0_1_2.blend` 和 `Zhonghua_Yuhua_0_2_2.blend`。八项检查两个进程并行约 1.5 分钟。量测要读 `references/` 里的平面图；命令末尾加 `-- 目录` 会另存一张含原图的叠合图，只留本地，不要入库。
+两个构建都是增量的，读 `Admin_0_2_0.blend` 和 `Zhonghua_Yuhua_0_2_3.blend`。八项检查两个进程并行约 1.5 分钟。
 
 ## STREAM V6.9.3 · 南平台与两座楼梯
 

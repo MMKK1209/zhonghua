@@ -10,6 +10,7 @@
 
 ## 目录
 
+- [行政楼 0.2.0 与全校 0.2.3 · 一层隔墙和装修](#行政楼-020-与全校-023--一层隔墙和装修)
 - [行政楼 0.1.2 与全校 0.2.2 · 按录屏改正西面和南面细部](#行政楼-012-与全校-022--按录屏改正西面和南面细部)
 - [行政楼 0.1.1 与全校 0.2.1 · 按实拍修正行政楼外观](#行政楼-011-与全校-021--按实拍修正行政楼外观)
 - [行政楼 0.1.0 与全校 0.2.0 · 平台、前广场和食堂前走道](#行政楼-010-与全校-020--平台前广场和食堂前走道)
@@ -40,6 +41,58 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 行政楼 0.2.0 与全校 0.2.3 · 一层隔墙和装修
+
+[行政楼单体](models/blender/Admin_0_2_0.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_3.blend) · **[行政楼前后对照](previews/Admin_0_2_0/compare.html)** · [全校对照](previews/Campus_0_2_3/compare.html) · [一层剖切图](previews/Admin_0_2_0/plan_section.png) · 待核清单 [行政楼](previews/Admin_0_2_0/pending.csv)、[全校](previews/Campus_0_2_3/pending.csv) · [与平面的量测比对](previews/Admin_0_2_0/measure.csv) · [验收记录](previews/Campus_0_2_3/regression.txt)
+
+| 电梯厅 · 0.1.2 | 电梯厅 · 0.2.0 |
+| --- | --- |
+| ![只有柱子和井壁](previews/Admin_0_2_0/before_LiftHall.jpg) | ![白墙、黑踢脚、电梯厅门和房间门](previews/Admin_0_2_0/after_LiftHall.jpg) |
+
+| 文件 | 内容 |
+| --- | --- |
+| `Admin_0_2_0.blend` | 0.1.2 的全部内容，加一层室内。对象前缀 `XZ_`，共 126 个；新增的在集合 `XZ_一层室内` |
+| `Zhonghua_Yuhua_0_2_3.blend` | 从 0.2.2 换上这个单体。地面、STREAM 前广场、食堂前楼梯和走道、STREAM V6.9.3 都与 0.2.2 相同 |
+
+| 部位 | 做法 | 依据 |
+| --- | --- | --- |
+| 隔墙 | 走廊、电梯厅、管井和各房间的墙全部建出，外墙内侧抹白 | 一层平面；白墙为用户指定 |
+| 踢脚线 | 黑色，高 10 cm，墙和柱都有，门洞处断开 | 用户指定 |
+| 门 | 23 樘，其中双扇 6 樘，默认关闭。改门套的自定义属性 `开度`（0 至 1）开合 | 位置、宽度、开向按平面；样式同 STREAM |
+| 电梯 | 两部，只做厅门外观 | 位置按平面 |
+| 吊顶 | 离地 3.90 m。房间和会议室是白色格栅，走廊、电梯厅和四个小间是平顶，卫生间是分格吊顶；楼梯间不吊顶 | 推定，样式同 STREAM |
+| 灯 | 长条灯、平板灯、筒灯，网格取自 STREAM | 推定 |
+| 两部楼梯 | 改成平面的起步方向，补栏杆扶手。一层到二层四跑 × 9 级，每级 0.149 m；二至四层每层 2 × 12 级 | 一层起步线按平面，其余推定 |
+| 西北楼梯二层以上的门 | 由南墙移到东墙北端 | 与平面的一层门对齐 |
+| 2-5 轴的柱 | 一层补一根，0.1.0 漏建 | 一层平面 |
+| 会议室 | 两间各一张主席台长桌 4.0 × 0.57 m | 一层平面；样式推定 |
+
+- **比对结果。** 墙面和门洞边共 198 条与平面逐条比对，中位相差 0.01 m，197 条不超过 0.10 m。超出的一条落在柱子上，是自动读数不准。
+- **会议室只有东面的门。** 两间都通向平台下方，与楼内走廊不通，平面就是这样画的。
+- **级数。** 平面上西北楼梯每跑约 11 级，模型是 9 级，见待核项 A28。
+- **出屋面一段缩窄了。** 机房由航拍反算，比梯井小，四层到屋面做成 0.98 m 宽、每级 0.18 m，才能从机房里出来，见 A30。
+- **按用户要求先不做。** 厕所隔间、洁具和标识，会议室椅子，平面没画的设备（消火栓、疏散标志、空调、音箱、投影等）。
+- **没做。** 二层以上的隔墙和装修，吊顶以上的管线，房间名，报告厅室内，CS2 导入。0.1.2 的外观和各项推定不变。新材质 `XZ_涂料_踢脚黑色` 是单色，没有引擎贴图。
+- **敞开的边。** 平台北端、食堂前走道南侧和东端没有护栏，与 0.2.2 相同。
+
+本版只用一张图：行政楼一层平面 `references/微信图片_20261224174532_86_16.jpg`。搜过网页，没有找到室内照片。外观用到的照片、录屏和图纸见 [0.1.2 与 0.2.2 的说明](PREVIOUS_VERSIONS.md#行政楼-012-与全校-022--按录屏改正西面和南面细部)、[0.1.1 与 0.2.1 的说明](PREVIOUS_VERSIONS.md#行政楼-011-与全校-021--按实拍修正行政楼外观)和 [0.1.0 与 0.2.0 的说明](PREVIOUS_VERSIONS.md#行政楼-010-与全校-020--平台前广场和食堂前走道)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$model = 'models/blender/Zhonghua_Yuhua_0_2_3.blend'
+$admin = 'models/blender/Admin_0_2_0.blend'
+$out = 'previews/Admin_0_2_0'
+& $blender -b @flags -P scripts/admin_0_2_0.py
+& $blender -b @flags -P scripts/campus_0_2_3.py
+foreach ($k in 'indoor','keep','ground','stream','admin','walk','faces','diff') { & $blender -b $model @flags -P scripts/audit_campus_0_2_3.py -- $k }
+& $blender -b $admin @flags -P scripts/measure_admin_0_2_0.py
+& $blender -b $admin @flags -P scripts/preview_campus_0_2_3.py -- $out after Lobby LiftHall StairB WestRoom Meeting
+& $blender -b $admin @flags -P scripts/preview_campus_0_2_3.py -- $out open open LiftHall StairB
+```
+
+两个构建都是增量的，读 `Admin_0_1_2.blend` 和 `Zhonghua_Yuhua_0_2_2.blend`。八项检查两个进程并行约 1.5 分钟。量测要读 `references/` 里的平面图；命令末尾加 `-- 目录` 会另存一张含原图的叠合图，只留本地，不要入库。
 
 ## 行政楼 0.1.2 与全校 0.2.2 · 按录屏改正西面和南面细部
 
