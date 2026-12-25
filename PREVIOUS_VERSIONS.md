@@ -10,6 +10,7 @@
 
 ## 目录
 
+- [行政楼 0.1.2 与全校 0.2.2 · 按录屏改正西面和南面细部](#行政楼-012-与全校-022--按录屏改正西面和南面细部)
 - [行政楼 0.1.1 与全校 0.2.1 · 按实拍修正行政楼外观](#行政楼-011-与全校-021--按实拍修正行政楼外观)
 - [行政楼 0.1.0 与全校 0.2.0 · 平台、前广场和食堂前走道](#行政楼-010-与全校-020--平台前广场和食堂前走道)
 - [全校 0.1.1 · 换入 STREAM V6.9.3](#全校-011--换入-stream-v693)
@@ -40,9 +41,69 @@
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
 
+## 行政楼 0.1.2 与全校 0.2.2 · 按录屏改正西面和南面细部
+
+[行政楼单体](models/blender/Admin_0_1_2.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_2.blend) · **[行政楼前后对照](previews/Admin_0_1_2/compare.html)** · [全校对照](previews/Campus_0_2_2/compare.html) · 待核清单 [行政楼](previews/Admin_0_1_2/pending.csv)、[全校](previews/Campus_0_2_2/pending.csv) · [与照片和录屏的量测比对](previews/Admin_0_1_2/measure.csv) · [验收记录](previews/Campus_0_2_2/regression.txt)
+
+| 西面 · 0.1.1 | 西面 · 0.1.2 |
+| --- | --- |
+| ![三、四层是镂空砖，敞口偏北，没有雨篷](previews/Admin_0_1_2/before_WestNear.jpg) | ![三、四层是四扇窗，敞口后面是落地窗，门上有藕红雨篷](previews/Admin_0_1_2/after_WestNear.jpg) |
+
+| 文件 | 内容 |
+| --- | --- |
+| `Admin_0_1_2.blend` | 行政楼外观、屋顶、楼板、柱、楼梯和电梯井；31.05 平台和架空层；报告厅外壳；南端 36 级下行楼梯。对象前缀 `XZ_`，共 34 个 |
+| `Zhonghua_Yuhua_0_2_2.blend` | 从 0.2.1 换上这个单体。地面、STREAM 前广场、食堂前楼梯和走道、STREAM V6.9.3 都与 0.2.1 相同 |
+
+| 部位 | 0.1.1 | 0.1.2 | 依据 |
+| --- | --- | --- | --- |
+| 西面三、四层 | 镂空砖，砖后每层两扇窗 | 实砖墙上每层两扇窗，三层 z 9.45–12.25，四层 13.25–16.05 | 白天照片，用户决定按现状做 |
+| 西面二层敞口 | y -33.80 至 -26.70，z 5.60–8.30，后墙为实墙 | y -34.70 至 -27.20，z 5.30–8.50，后墙为一排落地窗 | 录屏 |
+| 西面一层门 | 洞顶 3.90，没有雨篷 | 洞顶 2.80，上方藕红雨篷宽 2.3 m、顶面 3.45、挑出 1.0 m | 录屏；洞顶为推定 |
+| 东、西凹槽 | 窗之间是灰砖 | 窗之间是藕红板，窗下部有栏杆；三、四层窗改为 9.40–12.00、13.15–15.75 | 东面按录屏，西面按东面推定 |
+| 南面一、二层 | 整片灰砖 | 一层门窗上方是深灰平板，二层窗下有通长横缝 | 录屏、近景 |
+| 南面竖片 | 整根 | 每根 5 块板，有横向板缝 | 录屏 |
+| 机房西侧屋面 | 有约 1 m 宽的露空 | 补板 | 待核项 A22 |
+
+- **西面三、四层改过。** 2022 年的录屏和航拍是一整片镂空砖，2025 年 5 月发布的白天照片已是四扇普通窗。0.1.1 把两者合成“砖后有窗”，不成立：那张照片几乎贴着墙斜拍，隔着 0.12 m 厚的砖看不到窗。用户 2026-12-24 决定按现状做窗。
+- **改正 0.1.1 的量测。** 那版西面 y 值偏北约 0.7 m，`measure.csv` 里敞口的比对用的是同一组偏了的数，所以显示相符，不能再用。本版改用录屏机位重量。
+- **比对结果。** 共 111 项，南面 80 项沿用 0.1.1，西面和东面凹槽重量 31 项。107 项相差不超过 0.3 m，超出的四项：两道凹槽的南边在上段各差 0.34 m（平面图上凹槽比录屏里宽，按平面没有改），四层北扇窗的北边差 0.33 m，二层第 2 跨宽窗东边与夜景差 0.33 m（0.1.1 就有）。
+- **推定。** 敞口后墙的 6 格落地窗（可信度低）和 1.2 m 深，西面门洞顶，雨篷厚度和挑出，西面凹槽的做法，窗的分格，平板和横缝的尺寸、颜色。0.1.1 其余的推定不变。逐项写在对象的「未核实」和待核清单。
+- **没做。** 南墙白色标识，西墙空调外机，东面大屏后的镂空砖，下行楼梯底面封板，室内隔墙和装修，报告厅室内，树和绿篱，CS2 导入。新材质 `XZ_涂料_南墙深灰平板` 是单色，没有引擎贴图。
+- **敞开的边。** 平台北端、食堂前走道南侧和东端没有护栏，与 0.2.1 相同。
+
+本版新用到的依据。录屏有人像，只在本地用，画面和含画面的拼图不进仓库：
+
+| 依据 | 用途 | 来源 |
+| --- | --- | --- |
+| 录屏第一段 `2b32abaf3bc0a2ceb00571b605224a42.mp4` | 0 至 0.8 秒东面正面，8 至 17 秒从西侧上空看西面 | 学校视频号“一镜到底”，约 2022 年。文件在 `D:/zhzx/references/` |
+| 录屏第二段 `c67aab2a8bb2c07679a97b24b09d9768.mp4` | 4 秒前后南面东段和竖片板缝，12 至 23 秒东面和平台入口 | 同上 |
+| 南墙近景 | 深灰平板、横缝 | [小红书](https://www.xiaohongshu.com/explore/6b079ebf000000001603f5b2) 跑操视频约 28 秒，要从站内搜索进 |
+| 南面全景 | 二层最西一跨窗的次序 | [小红书](https://www.xiaohongshu.com/explore/6b1bb5e8000000000202ef68) 足球赛视频约 13 秒，要从站内搜索进 |
+| 东面 2022 年 1 月航拍 | 东面装大屏以前 | [网易](https://m.163.com/dy/article/GU44O40C0516HGOR.html) 内嵌视频 23 至 25 秒 |
+| 材料说明“干挂灰砖幕墙” | 外墙材料 | [有方](https://www.archiposition.com/items/20230106084609) |
+
+白天、夜景、航拍和架空层四张照片同 0.1.1，见 [0.1.1 与 0.2.1 的说明](PREVIOUS_VERSIONS.md#行政楼-011-与全校-021--按实拍修正行政楼外观)。其余照片和图纸的来源见 [0.1.0 与 0.2.0 的说明](PREVIOUS_VERSIONS.md#行政楼-010-与全校-020--平台前广场和食堂前走道)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$model = 'models/blender/Zhonghua_Yuhua_0_2_2.blend'
+$out = 'previews/Admin_0_1_2'
+& $blender -b @flags -P scripts/admin_0_1_2.py
+& $blender -b @flags -P scripts/campus_0_2_2.py
+foreach ($k in 'keep','ground','stream','admin','walk','faces','diff') { & $blender -b $model @flags -P scripts/audit_campus_0_2_2.py -- $k }
+& $blender -b @flags -P scripts/measure_admin_0_1_2.py
+& $blender -b $model @flags -P scripts/photo_cameras_0_1_2.py -- $out after VideoWest VideoSouth Day
+& $blender -b $model @flags -P scripts/photo_cameras_0_1_2.py -- $out after noscreen VideoEast
+& $blender -b $model @flags -P scripts/preview_campus_0_2_2.py -- $out after West South WestNear SouthNear WestDoor WestNotch SouthPlates Fins RoofPatch
+& $blender -b $model @flags -P scripts/preview_campus_0_2_2.py -- $out after noscreen EastNotch
+```
+
+两个构建都是增量的，读 `Admin_0_1_1.blend` 和 `Zhonghua_Yuhua_0_2_1.blend`。`noscreen` 只在渲染时隐藏东面大屏，用来对照大屏安装以前的录屏，不改模型。七项检查两个进程并行约 1 分钟。
+
 ## 行政楼 0.1.1 与全校 0.2.1 · 按实拍修正行政楼外观
 
-> 移入时加注：这一版西面的 y 值偏北约 0.7 m，敞口的量测比对不能再用；“镂空砖后有窗”的做法也不成立，见 README 中 0.1.2 的说明。以下为原文。
+> 移入时加注：这一版西面的 y 值偏北约 0.7 m，敞口的量测比对不能再用；“镂空砖后有窗”的做法也不成立，见上面 0.1.2 的说明。以下为原文。
 
 [行政楼单体](models/blender/Admin_0_1_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_1.blend) · **[行政楼前后对照](previews/Admin_0_1_1/compare.html)** · [全校对照](previews/Campus_0_2_1/compare.html) · 待核清单 [行政楼](previews/Admin_0_1_1/pending.csv)、[全校](previews/Campus_0_2_1/pending.csv) · [与照片的量测比对](previews/Admin_0_1_1/measure.csv) · [验收记录](previews/Campus_0_2_1/regression.txt)
 
