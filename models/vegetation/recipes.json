@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/henry-luo/polyplant",
+  "commit": "3eb0effa8c6967dae99aa723a4ae97fae6b5673a",
+  "license": "MIT",
+  "plants": {
+    "乔木_广场树A": {"file": "Tree_Plaza_A", "id": 852, "levels": [[1, 0], [2, 1]], "set": {"tipRadius": 0.09, "seed": 11, "height": 9, "radius": 0.105, "start": 0.3, "spread": 0.2, "lift": 1.15, "branches": 20, "forks": 7, "leafSize": 0.1, "density": 0.62, "flare": 0.35, "barkType": "smooth"}, "fit": 8.5},
+    "乔木_广场树B": {"file": "Tree_Plaza_B", "id": 852, "levels": [[1, 0], [2, 1]], "set": {"tipRadius": 0.09, "seed": 47, "height": 8.4, "radius": 0.1, "start": 0.32, "spread": 0.22, "lift": 1.1, "branches": 19, "forks": 7, "leafSize": 0.1, "density": 0.62, "flare": 0.35, "barkType": "smooth"}, "fit": 7.8},
+    "乔木_羽叶树": {"file": "Tree_Pinnate", "id": 332, "levels": [[1, 0], [2, 1]], "set": {"tipRadius": 0.09, "seed": 5, "height": 6.5, "radius": 0.09, "start": 0.3, "spread": 0.4, "lift": 0.85, "forks": 7, "leafSize": 0.2, "density": 0.55, "flare": 0.35}, "fit": 6.8},
+    "乔木_粉花树": {"file": "Tree_PinkBlossom", "id": 6, "levels": [[1, 0], [2, 1]], "set": {"tipRadius": 0.09, "seed": 21, "height": 4.5, "radius": 0.075, "start": 0.16, "spread": 0.5, "lift": 0.8, "leafSize": 0.17, "density": 0.7, "tips": "#f6a9c0"}, "fit": 4.5},
+    "乔木_红枫": {"file": "Tree_RedMaple", "id": 11, "levels": [[1, 0], [2, 1]], "set": {"tipRadius": 0.09, "seed": 8, "height": 3.6, "radius": 0.06, "start": 0.25, "spread": 0.45, "leafSize": 0.2, "density": 0.42}, "fit": 3.6},
+    "乔木_低分枝树": {"file": "Tree_LowBranch", "id": 332, "levels": [[1, 0], [2, 1]], "set": {"tipRadius": 0.09, "seed": 33, "height": 5, "radius": 0.11, "start": 0.06, "spread": 0.42, "lift": 0.8, "shape": "oval", "leafSize": 0.14, "density": 0.62, "flare": 0.4}, "fit": 5},
+    "观赏草_芒草": {"file": "Grass_Miscanthus", "id": 117, "levels": [1], "set": {"seed": 3, "height": 1.5, "leaf": "#a98450", "tips": "#ead2ae", "density": 0.35}},
+    "观赏草_狼尾草": {"file": "Grass_Fountain", "id": 116, "levels": [1], "set": {"seed": 4, "height": 0.9, "leaf": "#93904a", "tips": "#d9b585", "density": 0.25}},
+    "观赏草_粉黛乱子草": {"file": "Grass_PinkMuhly", "id": 118, "levels": [1], "set": {"seed": 6, "height": 0.6, "leaf": "#6f7146", "tips": "#a9607a", "density": 0.25}},
+    "地被_条叶草": {"file": "Cover_Sedge", "id": 1052, "levels": [0, 1], "set": {"seed": 9, "height": 0.4, "leaf": "#47692f", "tips": "#7f9a4e"}},
+    "材质_松树皮": {"file": "Bark_Pine", "id": 40, "levels": [2], "set": {"seed": 1, "height": 4}, "mapsOnly": true}
+  }
+}

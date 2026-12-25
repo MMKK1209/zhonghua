@@ -8,6 +8,18 @@
 
 接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件（README 只写现行版本，以前版本的说明在 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)），核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
 
+## 植被资产包（2026-12-25，只有资产，没有摆放）
+
+[说明和清单](models/vegetation/README.md) · [预览](previews/Vegetation_Assets/) · [检查记录](previews/Vegetation_Assets/check.txt)
+
+- **用户决定（2026-12-25）。** 接受“树和观赏草下载、其余自建”的建议，具体由 Agent 评估，存进资产包里新建的植被文件夹。用户没有说要摆进模型，摆放前仍要先问。
+- **内容。** 20 项，每项 LOD0 和 LOD1，`models/vegetation/` 下有源文件、GLB、参数和许可。没有改任何单体和全校模型。
+- **依据。** jx02、jx04、jx14、jx24、jx30、jx32 和 STREAM 南广场实景。
+- **推定。** 全部树种、草种和尺寸。写在对象属性“依据”“可信度”“未核实”里。
+- **检查结果。** `check_vegetation_assets.py` 通过：网格、朝向、面数上限、树高、绿篱两端轮廓、GLB 面数和透明方式、贴图内嵌。
+- **没做、没测。** 树干刷白、树撑、碰撞体；没有导入 CS2，没有引擎测试。
+- **等用户决定。** 树种；季节是否统一；什么时候摆、先摆哪里。
+
 ## 最新增量（教学楼 0.2.3 与全校 0.3.4，门窗上沿和 64 间教室内饰）
 
 [教学楼单体](models/blender/Teaching_0_2_3.blend) · [全校](models/blender/Zhonghua_Yuhua_0_3_4.blend) · [前后对照](previews/Teaching_0_2_3/compare.html) · [待核清单](previews/Teaching_0_2_3/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_2_3/regression.txt)、[全校](previews/Campus_0_3_4/regression.txt)。做法表和命令见 [README](README.md)。

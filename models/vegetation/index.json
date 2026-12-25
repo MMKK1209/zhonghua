@@ -1,0 +1,562 @@
+[
+  {
+    "name": "乔木_广场树A",
+    "file": "Tree_Plaza_A",
+    "origin": "PolyPlant 3eb0eff，Zelkova schneideriana，MIT",
+    "basis": "STREAM 南广场实景里的六棵树、jx14 路边行道树",
+    "confidence": "外形中，树种低",
+    "unverified": "按榉树生成，树种和树高没有核实",
+    "lods": [
+      {
+        "triangles": 28713,
+        "size": [
+          5.972,
+          5.736,
+          8.5
+        ],
+        "glb": "glb/Tree_Plaza_A_LOD0.glb"
+      },
+      {
+        "triangles": 4686,
+        "size": [
+          5.662,
+          5.747,
+          8.399
+        ],
+        "glb": "glb/Tree_Plaza_A_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_广场树B",
+    "file": "Tree_Plaza_B",
+    "origin": "PolyPlant 3eb0eff，Zelkova schneideriana，MIT",
+    "basis": "同广场树A，换一个形状避免重复",
+    "confidence": "外形中，树种低",
+    "unverified": "按榉树生成，树种和树高没有核实",
+    "lods": [
+      {
+        "triangles": 26368,
+        "size": [
+          5.56,
+          5.906,
+          7.8
+        ],
+        "glb": "glb/Tree_Plaza_B_LOD0.glb"
+      },
+      {
+        "triangles": 4312,
+        "size": [
+          5.605,
+          5.49,
+          7.797
+        ],
+        "glb": "glb/Tree_Plaza_B_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_羽叶树",
+    "file": "Tree_Pinnate",
+    "origin": "PolyPlant 3eb0eff，Pistacia chinensis，MIT",
+    "basis": "jx02 南院带支撑的羽状叶树",
+    "confidence": "外形中，树种低",
+    "unverified": "按黄连木生成，也可能是栾树或无患子",
+    "lods": [
+      {
+        "triangles": 25421,
+        "size": [
+          6.005,
+          6.724,
+          6.8
+        ],
+        "glb": "glb/Tree_Pinnate_LOD0.glb"
+      },
+      {
+        "triangles": 4188,
+        "size": [
+          6.169,
+          6.724,
+          6.85
+        ],
+        "glb": "glb/Tree_Pinnate_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_粉花树",
+    "file": "Tree_PinkBlossom",
+    "origin": "PolyPlant 3eb0eff，Prunus serrulata，MIT",
+    "basis": "jx04 院子里的粉花树",
+    "confidence": "花色中，树种低",
+    "unverified": "按樱花生成，也可能是梅或海棠",
+    "lods": [
+      {
+        "triangles": 33293,
+        "size": [
+          4.196,
+          4.009,
+          4.5
+        ],
+        "glb": "glb/Tree_PinkBlossom_LOD0.glb"
+      },
+      {
+        "triangles": 5474,
+        "size": [
+          4.334,
+          4.058,
+          4.577
+        ],
+        "glb": "glb/Tree_PinkBlossom_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_红枫",
+    "file": "Tree_RedMaple",
+    "origin": "PolyPlant 3eb0eff，Acer palmatum，MIT",
+    "basis": "jx32 南院红叶小树",
+    "confidence": "外形中，树种中",
+    "unverified": "树高没有核实",
+    "lods": [
+      {
+        "triangles": 33063,
+        "size": [
+          4.541,
+          3.199,
+          3.6
+        ],
+        "glb": "glb/Tree_RedMaple_LOD0.glb"
+      },
+      {
+        "triangles": 5376,
+        "size": [
+          4.546,
+          3.281,
+          3.602
+        ],
+        "glb": "glb/Tree_RedMaple_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_低分枝树",
+    "file": "Tree_LowBranch",
+    "origin": "PolyPlant 3eb0eff，Pistacia chinensis，MIT",
+    "basis": "jx24 北院、jx02 左侧低分枝落叶树",
+    "confidence": "枝形中，叶低",
+    "unverified": "照片里都已落叶，叶形为推定；藏起叶子即冬态",
+    "lods": [
+      {
+        "triangles": 27306,
+        "size": [
+          5.595,
+          4.925,
+          5.0
+        ],
+        "glb": "glb/Tree_LowBranch_LOD0.glb"
+      },
+      {
+        "triangles": 4472,
+        "size": [
+          5.582,
+          4.888,
+          5.043
+        ],
+        "glb": "glb/Tree_LowBranch_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "观赏草_芒草",
+    "file": "Grass_Miscanthus",
+    "origin": "PolyPlant 3eb0eff，Miscanthus sinensis，MIT",
+    "basis": "jx02 南院高草丛",
+    "confidence": "外形中，草种低",
+    "unverified": "也可能是狼尾草类",
+    "lods": [
+      {
+        "triangles": 9300,
+        "size": [
+          1.514,
+          1.561,
+          1.482
+        ],
+        "glb": "glb/Grass_Miscanthus_LOD0.glb"
+      },
+      {
+        "triangles": 12,
+        "size": [
+          1.63,
+          1.413,
+          1.63
+        ],
+        "glb": "glb/Grass_Miscanthus_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "观赏草_狼尾草",
+    "file": "Grass_Fountain",
+    "origin": "PolyPlant 3eb0eff，Cenchrus alopecuroides，MIT",
+    "basis": "jx30 南院草丛",
+    "confidence": "外形中，草种低",
+    "unverified": "草种没有核实",
+    "lods": [
+      {
+        "triangles": 11028,
+        "size": [
+          1.098,
+          1.118,
+          0.863
+        ],
+        "glb": "glb/Grass_Fountain_LOD0.glb"
+      },
+      {
+        "triangles": 12,
+        "size": [
+          1.145,
+          0.992,
+          1.145
+        ],
+        "glb": "glb/Grass_Fountain_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "观赏草_粉黛乱子草",
+    "file": "Grass_PinkMuhly",
+    "origin": "PolyPlant 3eb0eff，Muhlenbergia capillaris，MIT",
+    "basis": "jx02 南院紫红色矮草带",
+    "confidence": "颜色中，草种低",
+    "unverified": "草种没有核实",
+    "lods": [
+      {
+        "triangles": 11310,
+        "size": [
+          0.676,
+          0.694,
+          0.565
+        ],
+        "glb": "glb/Grass_PinkMuhly_LOD0.glb"
+      },
+      {
+        "triangles": 12,
+        "size": [
+          0.722,
+          0.627,
+          0.722
+        ],
+        "glb": "glb/Grass_PinkMuhly_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_条叶草",
+    "file": "Cover_Sedge",
+    "origin": "PolyPlant 3eb0eff，Carex morrowii，MIT",
+    "basis": "jx02 南院水边条形叶草丛",
+    "confidence": "外形中，草种低",
+    "unverified": "可能是鸢尾或麦冬，没有核实",
+    "lods": [
+      {
+        "triangles": 8514,
+        "size": [
+          0.553,
+          0.525,
+          0.373
+        ],
+        "glb": "glb/Cover_Sedge_LOD0.glb"
+      },
+      {
+        "triangles": 5346,
+        "size": [
+          0.553,
+          0.525,
+          0.373
+        ],
+        "glb": "glb/Cover_Sedge_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "绿篱_直段1m",
+    "file": "Hedge_Straight",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx02 南院灰绿色绿篱",
+    "confidence": "外形中，树种低",
+    "unverified": "树种和高宽没有实测",
+    "lods": [
+      {
+        "triangles": 3128,
+        "size": [
+          1.186,
+          0.964,
+          0.834
+        ],
+        "glb": "glb/Hedge_Straight_LOD0.glb"
+      },
+      {
+        "triangles": 896,
+        "size": [
+          1.2,
+          1.009,
+          0.874
+        ],
+        "glb": "glb/Hedge_Straight_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "绿篱_弧段45度",
+    "file": "Hedge_Curve45",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx02、jx30 南院弧形绿篱",
+    "confidence": "外形中，半径低",
+    "unverified": "半径 2 m 为推定，铺放时按现场边线重做",
+    "lods": [
+      {
+        "triangles": 4880,
+        "size": [
+          1.992,
+          1.043,
+          0.841
+        ],
+        "glb": "glb/Hedge_Curve45_LOD0.glb"
+      },
+      {
+        "triangles": 1464,
+        "size": [
+          2.032,
+          1.103,
+          0.871
+        ],
+        "glb": "glb/Hedge_Curve45_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "绿篱_圆头",
+    "file": "Hedge_End",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx02 南院绿篱端头",
+    "confidence": "外形中",
+    "unverified": "尺寸没有实测",
+    "lods": [
+      {
+        "triangles": 1652,
+        "size": [
+          0.557,
+          0.918,
+          0.809
+        ],
+        "glb": "glb/Hedge_End_LOD0.glb"
+      },
+      {
+        "triangles": 540,
+        "size": [
+          0.59,
+          0.998,
+          0.838
+        ],
+        "glb": "glb/Hedge_End_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_绿1m",
+    "file": "Cover_Green",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "STREAM 南广场夜景、jx14 路边矮绿带",
+    "confidence": "外形中，树种低",
+    "unverified": "高度 0.3 m 为推定",
+    "lods": [
+      {
+        "triangles": 2446,
+        "size": [
+          1.16,
+          1.165,
+          0.394
+        ],
+        "glb": "glb/Cover_Green_LOD0.glb"
+      },
+      {
+        "triangles": 738,
+        "size": [
+          1.23,
+          1.254,
+          0.408
+        ],
+        "glb": "glb/Cover_Green_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_黄绿1m",
+    "file": "Cover_Yellow",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx30、jx32 南院黄绿色地被",
+    "confidence": "颜色中，树种低",
+    "unverified": "高度 0.3 m 为推定",
+    "lods": [
+      {
+        "triangles": 2450,
+        "size": [
+          1.182,
+          1.184,
+          0.39
+        ],
+        "glb": "glb/Cover_Yellow_LOD0.glb"
+      },
+      {
+        "triangles": 742,
+        "size": [
+          1.252,
+          1.257,
+          0.44
+        ],
+        "glb": "glb/Cover_Yellow_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_圆球绿",
+    "file": "Shrub_Ball_Green",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx24 北院圆球灌木",
+    "confidence": "外形中，树种低",
+    "unverified": "直径没有实测",
+    "lods": [
+      {
+        "triangles": 7536,
+        "size": [
+          1.297,
+          1.274,
+          1.119
+        ],
+        "glb": "glb/Shrub_Ball_Green_LOD0.glb"
+      },
+      {
+        "triangles": 2204,
+        "size": [
+          1.383,
+          1.366,
+          1.152
+        ],
+        "glb": "glb/Shrub_Ball_Green_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_圆球金边",
+    "file": "Shrub_Ball_Variegated",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx32 南院浅色圆球灌木",
+    "confidence": "外形中，树种低",
+    "unverified": "金边叶是按颜色推定",
+    "lods": [
+      {
+        "triangles": 5308,
+        "size": [
+          1.09,
+          1.083,
+          0.927
+        ],
+        "glb": "glb/Shrub_Ball_Variegated_LOD0.glb"
+      },
+      {
+        "triangles": 1600,
+        "size": [
+          1.152,
+          1.128,
+          0.973
+        ],
+        "glb": "glb/Shrub_Ball_Variegated_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_圆冠多干",
+    "file": "Shrub_Round_MultiStem",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx02 南院窗前圆冠常绿树",
+    "confidence": "外形中，树种低",
+    "unverified": "像桂花，没有核实",
+    "lods": [
+      {
+        "triangles": 14452,
+        "size": [
+          2.789,
+          2.712,
+          3.148
+        ],
+        "glb": "glb/Shrub_Round_MultiStem_LOD0.glb"
+      },
+      {
+        "triangles": 4440,
+        "size": [
+          2.88,
+          2.827,
+          3.205
+        ],
+        "glb": "glb/Shrub_Round_MultiStem_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_造型松",
+    "file": "Tree_CloudPine",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx24 北院造型松",
+    "confidence": "外形中，分层低",
+    "unverified": "云片数量和位置为推定",
+    "lods": [
+      {
+        "triangles": 19888,
+        "size": [
+          2.981,
+          2.522,
+          3.161
+        ],
+        "glb": "glb/Tree_CloudPine_LOD0.glb"
+      },
+      {
+        "triangles": 3438,
+        "size": [
+          3.077,
+          2.74,
+          3.307
+        ],
+        "glb": "glb/Tree_CloudPine_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "草坪_1m",
+    "file": "Lawn_1m",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx02 南院草坪",
+    "confidence": "颜色中",
+    "unverified": "草种没有核实",
+    "lods": [
+      {
+        "triangles": 1202,
+        "size": [
+          1.0,
+          1.0,
+          0.042
+        ],
+        "glb": "glb/Lawn_1m_LOD0.glb"
+      },
+      {
+        "triangles": 2,
+        "size": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "glb": "glb/Lawn_1m_LOD1.glb"
+      }
+    ]
+  }
+]

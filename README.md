@@ -15,6 +15,7 @@
 | 单体模型 | [教学楼](models/blender/Teaching_0_2_3.blend) | 0.2.3 |
 | 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_3_4.blend) | 0.3.4 |
 | 引用的资产 | [教室资产包](models/blender/Classroom_Assets.blend)、[通用课桌椅](models/blender/Classroom_Set.blend) | 不编号 |
+| 植被资产 | [植被资产包](models/vegetation/README.md)，20 项，还没有摆进模型 | 不编号 |
 | 配套资产 | [构件库](models/blender/STREAM_Modules_V6_9.blend)、[glTF](models/export/V6_9/index.json)、[摆放表](models/export/V6_9/placements.csv) | V6.9 |
 | 配套资产 | [引擎贴图清单](models/textures/V6_9_2/materials.json)，部分贴图指向 `V6_9` 和 `V6_9_1` | V6.9.2 |
 
@@ -92,6 +93,12 @@ foreach ($p in 'compare','faces','openings') { & $blender @flags -P scripts/audi
 [单体](models/blender/Admin_0_2_1.blend) · [前后对照](previews/Admin_0_2_1/compare.html) · [待核清单](previews/Admin_0_2_1/pending.csv)
 
 本版没有改动。含外观、一层室内、31.05 平台、报告厅外壳和南端下行楼梯，对象前缀 `XZ_`，共 126 个。做法、来源和命令见 [0.2.1 与全校 0.2.4 的说明](PREVIOUS_VERSIONS.md#行政楼-021-与全校-024--北面按南面的外观重做)。
+
+## 植被资产包
+
+[说明和清单](models/vegetation/README.md) · [Vegetation_Assets.blend](models/vegetation/Vegetation_Assets.blend) · [组合示意](previews/Vegetation_Assets/Scene_Bed.jpg)
+
+7 种树、3 种灌木、3 段绿篱、3 种地被、3 种观赏草和草坪，各有 LOD0 与 LOD1。树和观赏草由 PolyPlant（MIT）生成，其余自建。树种没有核实，还没有摆进单体和全校模型。
 
 ## 教室资产包
 
