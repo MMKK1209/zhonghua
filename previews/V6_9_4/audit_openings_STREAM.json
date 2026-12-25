@@ -1,0 +1,53 @@
+{
+ "2F 北": {
+  "rays": 540,
+  "blocked_by": [],
+  "threshold": [
+   0.0195
+  ],
+  "around": [
+   "ST_外立面_西山墙_深窗洞与灰砖"
+  ]
+ },
+ "3F 北": {
+  "rays": 540,
+  "blocked_by": [],
+  "threshold": [
+   0.0195
+  ],
+  "around": [
+   "ST_外立面_西山墙_深窗洞与灰砖"
+  ]
+ },
+ "4F 北": {
+  "rays": 540,
+  "blocked_by": [],
+  "threshold": [
+   0.0195
+  ],
+  "around": [
+   "ST_外立面_西山墙_深窗洞与灰砖"
+  ]
+ },
+ "2F 南": {
+  "rays": 540,
+  "blocked_by": [],
+  "threshold": [
+   0.0195
+  ],
+  "around": [
+   "ST_外立面_西山墙_深窗洞与灰砖"
+  ]
+ },
+ "3F 南": {
+  "rays": 540,
+  "blocked_by": [],
+  "threshold": [
+   0.0195
+  ],
+  "around": [
+   "ST_外立面_西山墙_深窗洞与灰砖"
+  ]
+ },
+ "failed": []
+}

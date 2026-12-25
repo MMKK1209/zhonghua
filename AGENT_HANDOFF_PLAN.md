@@ -2,15 +2,32 @@
 
 ## 目标与接手入口
 
-**第 3 阶段「STREAM 四层扩展」和第 4 阶段「通用模型整理」已在 V6.9 完成。** CS2 已由用户改定为直接导入 STREAM 整楼，在 `cs2` 分支进行。全校各栋最终都要达到 STREAM 的精细程度，见 [下一位 Agent 接力提示词](NEXT_AGENT_PROMPT.md)。待核的 43 项集中在 [pending.csv](previews/V6_9_3/pending.csv)，每项带坐标和所需资料。
+**第 3 阶段「STREAM 四层扩展」和第 4 阶段「通用模型整理」已在 V6.9 完成。** CS2 已由用户改定为直接导入 STREAM 整楼，在 `cs2` 分支进行。全校各栋最终都要达到 STREAM 的精细程度，见 [下一位 Agent 接力提示词](NEXT_AGENT_PROMPT.md)。待核的 45 项集中在 [pending.csv](previews/V6_9_4/pending.csv)，每项带坐标和所需资料。
 
 目标是让 STREAM 学习中心在第一人称视角下可连续浏览、可近距离检查。V6.3 至 V6.6 完成一层中庭、大阶梯、二层回廊和教室样板。V6.7 至 V6.8.1 扩展至四层并统一主要材质。V6.8.2 至 V6.8.4 复核重合构件、饰面、教室实景、各层门头和采光。V6.8.5 修复三层中庭东侧转角的断柱和地坪。V6.8.6 复核北廊五处板边柱，修整栏杆与外角封边。V6.8.7 盘点一至四层楼梯、门洞和柱头柱脚，按平面互换四个梯间的梯段先后，平台接墙并在平台上方开洞。V6.8.8 建图书馆空间。V6.8.9 完成双跑梯细部。V6.9 全楼扫描交界并补饰面，按实景加陈设与标识，统一命名，交付构件库、贴图集、LOD 和交换文件。Blender 源模型以米制保存。
 
 接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件（README 只写现行版本，以前版本的说明在 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)），核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
 
-## 最新增量（行政楼 0.2.1 与全校 0.2.4）
+## 最新增量（教学楼 0.1.0、STREAM V6.9.4 与全校 0.3.0）
 
-[行政楼单体](models/blender/Admin_0_2_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_4.blend) · [行政楼对照](previews/Admin_0_2_1/compare.html) · [全校对照](previews/Campus_0_2_4/compare.html) · [量测比对](previews/Admin_0_2_1/measure.csv) · 待核清单 [行政楼](previews/Admin_0_2_1/pending.csv)、[全校](previews/Campus_0_2_4/pending.csv) · [验收记录](previews/Campus_0_2_4/regression.txt)。改动表、来源和命令见 [README](README.md)。
+[教学楼单体](models/blender/Teaching_0_1_0.blend) · [STREAM](models/blender/STREAM_V6_9_4.blend) · [全校](models/blender/Zhonghua_Yuhua_0_3_0.blend) · [教学楼图册](previews/Teaching_0_1_0/compare.html) · [全校对照](previews/Campus_0_3_0/compare.html) · [STREAM 对照](previews/V6_9_4/compare.html) · 待核清单 [教学楼](previews/Teaching_0_1_0/pending.csv)、[STREAM](previews/V6_9_4/pending.csv)、[全校](previews/Campus_0_3_0/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_1_0/regression.txt)、[STREAM](previews/V6_9_4/regression.txt)、[全校](previews/Campus_0_3_0/regression.txt)。做法表和命令见 [README](README.md)。
+
+- **用户决定（2026-12-25）。** 三层以上层高 3.90 m，4.05 作废。连桥桥面水平，高差在靠教学楼的一段用台阶解决。北楼一层按照片做教室。二至五层照搬一层平面。电梯北院两部、南院一部。温室、家具洁具、装修、标牌、院子铺装和水池、植物、CS2 导入不做。
+- **改动。** 新建教学楼 958 个对象。STREAM 改 4 个对象、新增 15 个，只为五处桥门。全校去掉教学楼预留块，地面改 8 个、移除 2 个、新增 1 个对象，都在教学楼四周。行政楼没有改。
+- **依据。** 一层平面 `ref_bd.jpg`，有方三张照片，航拍 90 号，`ref_17.jpg`，现场照片 jx01–jx25，STREAM 二至四层平面。机位在 `photo_cameras_teaching_0_1_0.py`，平面数据在 `teaching_plan.py`。
+- **量测的坑。** 反算脚本里不要给要求的数写先验，4.05 就是这样来的。有方西南角照片竖向被压缩约 1.13 倍，先查竖横比再量高度。平面上一道墙是两条细线，自动找边要按双线匹配。
+- **检查的坑。** 后台跑检查时直接看检查自己的退出码和日志，不要在后面接 `echo`，那样永远是 0。两个脚本的任务同名时日志会互相覆盖，本版的走查失败就差点漏掉。
+- **推定。** 见待核 J01–J32。可信度最低的是北楼南侧平台外形、北楼东段和北面、南侧两座斜桥、南院电梯井尺寸。
+- **与计划不同。** 大台阶第二跑连续 16 级，顶上留平台。二层桥高差 0.20 m 分成两级。门最大开 85 度。补了南楼东门踏步。北楼北侧平台的“西端楼梯”在平面和鸟瞰上都没找到，没有做。
+- **检查结果。** 教学楼五项（单体和全校各一遍）、全校七项、STREAM 继承回归和三项专项，在最终文件上都通过。照片比对 110 项中 103 项在 0.3 m 内，平面 114 道墙中 103 道在 0.10 m 内，超出的写在验收记录。
+- **没做、没测。** 没有导入 CS2，没有引擎测试，没有结构和消防验算。STREAM 二层交界扫描没有重跑，构件库、glTF、LOD 没有更新。
+- **待核项。** 新增 J01–J32（教学楼）、P44、P45（STREAM）、G25–G28（全校），G22 解决。
+- **等用户决定。** P45：STREAM 五处桥门的位置原来各有一扇大窗，平面和航拍上是砖墙，门现在从窗中间开出来。改成砖墙超出原计划，没有动。
+- **下一步。** 先定 P45。之后由用户选：教学楼 0.2.0（院子铺装和水池、室内），或食堂体育馆，或导入 CS2。
+
+## 上一增量（行政楼 0.2.1 与全校 0.2.4）
+
+[行政楼单体](models/blender/Admin_0_2_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_4.blend) · [行政楼对照](previews/Admin_0_2_1/compare.html) · [全校对照](previews/Campus_0_2_4/compare.html) · [量测比对](previews/Admin_0_2_1/measure.csv) · 待核清单 [行政楼](previews/Admin_0_2_1/pending.csv)、[全校](previews/Campus_0_2_4/pending.csv) · [验收记录](previews/Campus_0_2_4/regression.txt)。改动表、来源和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
 - **用户决定（2026-12-25）。** 行政楼北面先按南面的外观做，一至四层都做；竖片和窗的 x 坐标与南面相同，不做镜像；一层窗台一起降到 0.20。
 - **改动。** 从 0.2.0 增量构建，重做 7 个对象（北面一二层、挑出底边、东西面三四层、楼板、一层白墙面、踢脚线），新增 1 个、移除 1 个（北面三四层换名重做），其余 118 个不变。没有新材质。全校只换行政楼单体。
@@ -22,7 +39,7 @@
 - **待核项。** A01、A30 更新；新增 A35–A37。A35 是新发现：机房和天窗比模型偏南约 1 至 2 m，改了以后中部楼梯出屋面一段可能不用缩窄。
 - **下一步。** 由用户选：按 A35 改机房和天窗，或食堂体育馆，或导入 CS2。导入前先烘焙新材质，并封住敞开的边。
 
-## 上一增量（行政楼 0.2.0 与全校 0.2.3）
+## 更早增量（行政楼 0.2.0 与全校 0.2.3）
 
 [行政楼单体](models/blender/Admin_0_2_0.blend) · [全校](models/blender/Zhonghua_Yuhua_0_2_3.blend) · [行政楼对照](previews/Admin_0_2_0/compare.html) · [全校对照](previews/Campus_0_2_3/compare.html) · [量测比对](previews/Admin_0_2_0/measure.csv) · 待核清单 [行政楼](previews/Admin_0_2_0/pending.csv)、[全校](previews/Campus_0_2_3/pending.csv) · [验收记录](previews/Campus_0_2_3/regression.txt)。做法表和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
@@ -84,7 +101,7 @@
 
 ## 更早增量（STREAM V6.9.3 与全校 0.1.1）
 
-[单体](models/blender/STREAM_V6_9_3.blend) · [对照](previews/V6_9_3/compare.html) · [待核清单](previews/V6_9_3/pending.csv) · [回归记录](previews/V6_9_3/regression.txt)。[全校](models/blender/Zhonghua_Yuhua_0_1_1.blend) · [对照](previews/Campus_0_1_1/compare.html) · [待核清单](previews/Campus_0_1_1/pending.csv) · [验收记录](previews/Campus_0_1_1/regression.txt)。单体的改动表和命令见 [README](README.md)，全校 0.1.1 的见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
+[单体](models/blender/STREAM_V6_9_3.blend) · [对照](previews/V6_9_3/compare.html) · [待核清单](previews/V6_9_3/pending.csv) · [回归记录](previews/V6_9_3/regression.txt)。[全校](models/blender/Zhonghua_Yuhua_0_1_1.blend) · [对照](previews/Campus_0_1_1/compare.html) · [待核清单](previews/Campus_0_1_1/pending.csv) · [验收记录](previews/Campus_0_1_1/regression.txt)。改动表和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
 - **用户决定（2026-12-24）。** 西侧大楼梯整座重做，平台边补花槽和栏杆，南入口楼梯按图收窄，柱子补齐。平台东端保持原样，不加临时护栏。
 - **改动。** 单体从 V6.9.2 增量构建，改动对象带「V6.9.3 复核」属性：改 12 个，新增 9 个，没有移除。全校只换 STREAM，地面与 0.1.0 相同。
@@ -121,7 +138,7 @@
 - **待核项。** 新增 P28–P35。P12、P14、P23 重新标注为有平面依据，P15 有照片可证明存在。
 - **下一步。** 用户原定顺序是外立面之后做南广场（STREAM 南门到食堂门前）。中庭木格栅与天窗、卫生间隔间、北面上部窗墙也已有依据，先后由用户定。
 
-CS2 重新导入时改用 V6.9.3 的模型和 `models/textures/V6_9_2/materials.json`，花槽土为单色，不在清单里。新增两种贴图用法：灰砖要分别设横、竖重复，穿孔板要开 alpha test。三层以上在试玩版中封闭，露台不影响现有路线。
+CS2 重新导入时改用 V6.9.4 的模型和 `models/textures/V6_9_2/materials.json`，花槽土为单色，不在清单里。新增两种贴图用法：灰砖要分别设横、竖重复，穿孔板要开 alpha test。三层以上在试玩版中封闭，露台不影响现有路线。
 
 ## 更早增量（V6.9.1）
 
