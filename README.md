@@ -2,7 +2,7 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。全校模型从 0.1.0 起独立编号，引用最新的 STREAM 单体；没有改动 STREAM 时不出新单体。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.1，教学楼单体是 0.1.2，全校是 0.3.2。STREAM 四层和通用资产已完成，全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场和食堂前走道。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.1，教学楼单体是 0.2.2，全校是 0.3.3（内放教学楼 0.2.2）。STREAM 四层和通用资产已完成，教学楼正在做教室内饰，先做了一间样板。全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场和食堂前走道。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
 
 本文件只写现行版本。以前版本的改动、照片和图纸来源、构建命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
@@ -12,60 +12,61 @@
 | --- | --- | --- |
 | 单体模型 | [STREAM 学习中心](models/blender/STREAM_V6_9_4.blend) | V6.9.4 |
 | 单体模型 | [行政楼](models/blender/Admin_0_2_1.blend) | 0.2.1 |
-| 单体模型 | [教学楼](models/blender/Teaching_0_1_2.blend) | 0.1.2 |
-| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_3_2.blend) | 0.3.2 |
+| 单体模型 | [教学楼](models/blender/Teaching_0_2_2.blend) | 0.2.2 |
+| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_3_3.blend) | 0.3.3 |
 | 引用的资产 | [教室资产包](models/blender/Classroom_Assets.blend)、[通用课桌椅](models/blender/Classroom_Set.blend) | 不编号 |
 | 配套资产 | [构件库](models/blender/STREAM_Modules_V6_9.blend)、[glTF](models/export/V6_9/index.json)、[摆放表](models/export/V6_9/placements.csv) | V6.9 |
 | 配套资产 | [引擎贴图清单](models/textures/V6_9_2/materials.json)，部分贴图指向 `V6_9` 和 `V6_9_1` | V6.9.2 |
 
 四个模型的贴图都已内嵌，不链接外部 `.blend`。配套资产没有更新的版本，仍在使用，制作说明见旧版文档的 [V6.9](PREVIOUS_VERSIONS.md#stream-v69--四层交界收尾实景陈设与通用资产) 和 [V6.9.2](PREVIOUS_VERSIONS.md#stream-v692--外立面校正与南门厅平顶) 两节。
 
-## 教学楼 0.1.2 与全校 0.3.2 · 按实景和图纸重做所有的门
+## 教学楼 0.2.2 · 桌椅北移、饮水间台阶和地面
 
-[教学楼单体](models/blender/Teaching_0_1_2.blend) · [全校](models/blender/Zhonghua_Yuhua_0_3_2.blend) · **[前后对照](previews/Teaching_0_1_2/compare.html)** · 待核清单 [教学楼](previews/Teaching_0_1_2/pending.csv)、[全校](previews/Campus_0_3_2/pending.csv) · [量测比对](previews/Teaching_0_1_2/measure.csv) · 验收记录 [教学楼](previews/Teaching_0_1_2/regression.txt)、[全校](previews/Campus_0_3_2/regression.txt)
+[单体](models/blender/Teaching_0_2_2.blend) · **[前后对照](previews/Teaching_0_2_2/compare.html)** · [待核清单](previews/Teaching_0_2_2/pending.csv) · [验收记录](previews/Teaching_0_2_2/regression.txt)
 
-| 教室门和小房间门 · 0.1.1 | 教室门和小房间门 · 0.1.2 |
+| 0.2.1 | 0.2.2 |
 | --- | --- |
-| ![全楼同一种门，深色框](previews/Teaching_0_1_2/before_ClassDoor.jpg) | ![教室门一大一小两扇，小房间门加宽，墙上有空白班牌和门禁键盘](previews/Teaching_0_1_2/after_ClassDoor.jpg) |
+| ![门前平地](previews/Teaching_0_2_2/before_WaterSteps.jpg) | ![两级台阶和带格线的地面](previews/Teaching_0_2_2/after_WaterSteps.jpg) |
 
-用户 2026-12-25 要求考证教学楼所有的门。原来 307 樘门是同一种样式，现在分六类做。
+| 改动 | 做法 | 依据 |
+| --- | --- | --- |
+| 样板间桌椅 | 靠南窗的第 4 组北移 0.36 m，最南一列课桌有 71% 让出前门墙角；第 2、3 组匀开，第 1 组不动；过道由 0.92 变为 0.80 m | 用户要求三分之二到四分之三不被墙挡住 |
+| 南楼一层饮水间 | 厕所西侧朝南一间，图纸画的是无障碍厕所。门前两级台阶，每级 0.15 m，门槛再高 0.05 m，室内 +0.35 m；台阶和门槛贴白色瓷砖；门整樘抬高，仍往外开 | 用途、级数、进门再高一点和白瓷砖由用户说明；尺寸为推定，没有照片 |
+| 全楼地面 | 米灰水磨石全部改成样板间的浅灰水磨石加 1 m 分格，格线与样板间连续；楼梯踏步只换材质，不画格线 | 用户要求；外廊和楼梯没有清楚的地面近照 |
+| 卫生间等 | 各层卫生间、清洁间、饮水机间共 60 间，加南楼一层饮水间，室内改为 0.30 × 0.30 m 灰色地砖 | 用户要求；房间按一层平面，砖的规格和深浅为推定 |
 
-| 类 | 每层 | 0.1.2 的做法 | 依据 |
-| --- | --- | --- | --- |
-| 1 教室门 | 27 | 一大一小两扇，大扇约 0.80 m，小扇 0.32 m，靠窗。往教室里开，框和门扇同为米灰偏棕，观察窗只在大扇上 | 2024、2025 年照片，尺寸量自 2022 年夜景 |
-| 2 两教室之间小房间的门 | 12 | 洞宽由 1.01 改为 1.48 m，大小两扇，往里开 | 一层平面，2022、2024 年照片 |
-| 3 厕所、清洁间、饮水间的门 | 14 | 单扇，黑框，浅灰门扇，框顶 2.30 m，没有亮窗；黑框盖出洞口两侧各 0.12 m | 2022 年庭院照片 |
-| 4 管井门 | 5 | 棕灰色单扇，离地 0.22 m，门顶 2.17 m，没有亮窗 | 同上，合页侧按平面 |
-| 5 楼梯间北侧双开门 | 3 | 位置不变，颜色改成与教室门一致 | 一层平面，其余推定 |
-| 6 通往地下的门 | 一层 2 | 棕灰色实心门，没有亮窗 | 一层平面，样式推定 |
-
-- **另外新增。** 长廊厕所每层两扇高窗；60 块班牌，牌面空白，按用户要求不写班级；120 个简化的门禁键盘。
-- **改动范围。** 门、门洞所在的 40 个墙体和饰面对象、5 组高窗、班牌和键盘。其余 130 个对象与 0.1.1 相同，新材质 5 种，都是单色。全校只换教学楼，STREAM、行政楼和场地不变。
-- **比对结果。** 33 项里 32 项在 0.10 m 内。超出的一项是中楼教室门的亮窗顶，照片量得 2.95 m，模型 2.80 m；同样的门在南楼量得 2.85 m。
-- **推定。** 二至五层的门、南楼和北楼的厕所门、三处管井门、5 和 6 两类的样式、二层以上的高窗。逐项见待核清单。
-- **矛盾。** 教室门的开启方向，图纸和 2022 年照片往走廊开，2024、2025 年照片往教室里开。按较新的照片做，一层没有近年开着门的照片。
-- **没做。** 电梯门和屋面楼梯间没有改。红色标牌、海报、开关面板没有做。没有导入 CS2。
-- **其余内容**与 0.1.1 相同，见 [0.1.1 的说明](PREVIOUS_VERSIONS.md#教学楼-011-与全校-031--按实景改二层平台和南院电梯)。
-
-门在成品文件里都关着。门框对象上的「开度」从 0 到 1，对应 0 到 85 度。位置和尺寸在 [teaching_plan_0_1_2.py](scripts/teaching_plan_0_1_2.py)，考证记录在仓库外的 `D:\zhzx\references\教学楼\门考证.md`。
+- **地面的范围。** 五层楼板、六部楼梯、东侧阳台和室外斜梯、东墙门洞、两座出屋面楼梯间。栏杆边的深色边带是另一种材质，没有改。
+- **格线画在材质里。** 材质是 `JX_水磨石_浅灰_1米分格`，没有增加面数。样板间里的分格缝仍是实际做出来的。导入 CS2 前要烘焙。
+- **灰色地砖**是盖在楼板上的 4 mm 面层，每层每栋一个对象，名字以 `_卫生间等_灰色地砖` 结尾，每层 12 间。门洞里仍是水磨石。
+- **没做。** 饮水设备、洁具、地漏和找坡；北面背靠背的一间和二至五层同位置的房间没有改。
+- **其余内容**与 0.2.1 相同，见 [0.2.1 的说明](PREVIOUS_VERSIONS.md#教学楼-021--样板间后墙墙报)。样板间要用户认可后，才铺到其余 64 间。
 
 ```powershell
 $blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
 $flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
-$teach = 'models/blender/Teaching_0_1_2.blend'
-$model = 'models/blender/Zhonghua_Yuhua_0_3_2.blend'
-& $blender -b @flags -P scripts/teaching_0_1_2.py
-& $blender -b @flags -P scripts/campus_0_3_2.py
-foreach ($f in $teach, $model) { foreach ($k in 'mesh','walk','rail','doors','faces','spec') { & $blender -b $f @flags -P scripts/audit_teaching_0_1_2.py -- $k } }
-& $blender -b $teach @flags -P scripts/audit_teaching_0_1_2.py -- diff
-foreach ($k in 'ground','stream','admin','walk','diff','keep','teaching') { & $blender -b $model @flags -P scripts/audit_campus_0_3_2.py -- $k }
-python scripts/measure_teaching_0_1_2.py
-python scripts/pending_teaching_0_1_2.py
-& $blender -b $teach @flags -P scripts/preview_teaching_0_1_2.py -- previews/Teaching_0_1_2 after
-& $blender -b $model @flags -P scripts/photo_cameras_teaching_0_1_1.py -- previews/Teaching_0_1_2 after TYard TSouthWest
+$teach = 'models/blender/Teaching_0_2_2.blend'
+& $blender -b @flags -P scripts/teaching_0_2_2.py
+foreach ($k in 'steps','sight','floor','wet','board','room','mesh','walk','rail','doors','faces','spec','diff') { & $blender -b $teach @flags -P scripts/audit_teaching_0_2_2.py -- $k }
+python scripts/pending_teaching_0_2_2.py
+& $blender -b $teach @flags -P scripts/preview_teaching_0_2_2.py -- previews/Teaching_0_2_2 after
 ```
 
-两个构建都是增量的：教学楼读 `Teaching_0_1_1.blend`，全校读 `Zhonghua_Yuhua_0_3_1.blend` 和教学楼单体。
+构建是增量的，读 `Teaching_0_2_1.blend`。
+
+## 全校 0.3.3 · 换入教学楼 0.2.2
+
+[全校](models/blender/Zhonghua_Yuhua_0_3_3.blend) · [待核清单](previews/Campus_0_3_3/pending.csv) · [验收记录](previews/Campus_0_3_3/regression.txt)
+
+从 0.3.2 增量构建，只把教学楼由 0.1.2 换成 0.2.2，带上 0.2.0 至 0.2.2 的全部改动：高三(4)班样板间、后墙墙报板块、饮水间台阶和新地面。STREAM V6.9.4、行政楼 0.2.1 和场地没有改，待核项与 0.3.2 相同。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_3_3.blend'
+& $blender -b @flags -P scripts/campus_0_3_3.py
+foreach ($k in 'ground','stream','admin','walk','diff','keep','teaching') { & $blender -b $model @flags -P scripts/audit_campus_0_3_3.py -- $k }
+foreach ($k in 'steps','sight','floor','wet','board','room','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_2.py -- $k }
+```
+
+`$blender` 和 `$flags` 与上一节相同。
 
 ## STREAM V6.9.4 · 西山墙五处连桥门
 

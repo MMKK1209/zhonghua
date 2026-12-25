@@ -2,7 +2,7 @@
 
 请接手中华中学雨花校区 STREAM 学习中心的 Blender 模型。第 3 阶段「四层扩展」和第 4 阶段「通用模型整理」已在 V6.9 完成。**下一步方向须先向用户确认，不要自行开工。** 用中文汇报。
 
-**全校模型是 0.3.2**，有从零建的地面和各楼预留位置，放入 STREAM V6.9.4、教学楼 0.1.2（含转角平台、地下楼梯口、三部电梯和五座连桥，门已按实景分六类重做）和行政楼 0.2.1（含一层室内、31.05 平台、报告厅外壳），并建了 STREAM 前广场和食堂前走道。V5 至 V6.9.2 的旧全校模型已删，见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md) 和 [待核清单](previews/Campus_0_3_2/pending.csv)。**行政楼单体是 [Admin_0_2_1.blend](models/blender/Admin_0_2_1.blend)**，对象前缀 `XZ_`，待核项见 [清单](previews/Admin_0_2_1/pending.csv)。**教学楼单体是 [Teaching_0_1_2.blend](models/blender/Teaching_0_1_2.blend)**，对象前缀 `JX_`，待核项见 [清单](previews/Teaching_0_1_2/pending.csv)。没有改动 STREAM 时不更新单体。
+**全校模型是 0.3.3**，有从零建的地面和各楼预留位置，放入 STREAM V6.9.4、教学楼 0.2.2（含转角平台、地下楼梯口、三部电梯和五座连桥，门已按实景分六类重做）和行政楼 0.2.1（含一层室内、31.05 平台、报告厅外壳），并建了 STREAM 前广场和食堂前走道。V5 至 V6.9.2 的旧全校模型已删，见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md) 和 [待核清单](previews/Campus_0_3_3/pending.csv)。**行政楼单体是 [Admin_0_2_1.blend](models/blender/Admin_0_2_1.blend)**，对象前缀 `XZ_`，待核项见 [清单](previews/Admin_0_2_1/pending.csv)。**教学楼单体是 [Teaching_0_2_2.blend](models/blender/Teaching_0_2_2.blend)**，对象前缀 `JX_`，待核项见 [清单](previews/Teaching_0_2_2/pending.csv)。0.2.0 和 0.2.1 做了一间教室样板：南楼二层高三(4)班，后墙有空白墙报板块。0.2.2 把桌椅北移，给南楼一层饮水间加门前白瓷砖台阶，全楼地面改成样板间的浅灰水磨石，卫生间、清洁间、饮水机间改成灰色地砖。**样板间要用户认可后才能铺到其余 64 间**，决定和注意事项见 [交接计划](AGENT_HANDOFF_PLAN.md) 的最新增量。没有改动 STREAM 时不更新单体。
 
 **STREAM 单体最新是 V6.9.4**，在 V6.9.3 上只在西山墙开了五处连桥门，见 [README](README.md) 和 [回归记录](previews/V6_9_4/regression.txt)。门两侧的旧窗与平面不符，**是否改成砖墙要等用户决定**，见待核 P45。南平台东端按用户决定没有护栏。下文的 V6.9 说明仍适用，打开单体时用 `V6_9_4`。开工前先读 [AGENTS.md](AGENTS.md)。CS2 方向已由用户改定为直接导入 STREAM 整楼，在 `cs2` 分支进行。
 
@@ -25,7 +25,7 @@ Get-Content -Encoding UTF8 previews/V6_9/regression.txt
 2. **STREAM 其余出入。** 中庭木格栅与天窗横梁、卫生间隔间、北面二至四层窗墙，依据见待核清单。藕红色铝板的颜色由用户决定保持现状，不要改。
 3. **CS2。** 直接导入整楼，在 `cs2` 分支进行，原“虚构布局灰盒”已作废。CS2 与 Workshop Tools 在 `C:/Steam/steamapps/common/Counter-Strike Global Offensive`，插件目录为 `after_the_bell`。通用构件从 `models/export/V6_9` 取，先用一件已知尺寸的核对单位和轴向。
 4. **校园其他楼栋。** 由用户选一栋试作。
-5. **补证后修改。** STREAM [45 项](previews/V6_9_4/pending.csv)、教学楼 [41 项](previews/Teaching_0_1_2/pending.csv)待核都写明了需要的照片或图纸，没有新资料时保留现状。
+5. **补证后修改。** STREAM [45 项](previews/V6_9_4/pending.csv)、教学楼 [53 项](previews/Teaching_0_2_2/pending.csv)待核都写明了需要的照片或图纸，没有新资料时保留现状。
 
 ## 保留已有成果
 
