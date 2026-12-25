@@ -8,9 +8,26 @@
 
 接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件（README 只写现行版本，以前版本的说明在 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)），核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
 
-## 最新增量（教学楼 0.1.1 与全校 0.3.1）
+## 最新增量（教学楼 0.1.2 与全校 0.3.2）
 
-[教学楼单体](models/blender/Teaching_0_1_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_3_1.blend) · [前后对照](previews/Teaching_0_1_1/compare.html) · [量测比对](previews/Teaching_0_1_1/measure.csv) · 待核清单 [教学楼](previews/Teaching_0_1_1/pending.csv)、[全校](previews/Campus_0_3_1/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_1_1/regression.txt)、[全校](previews/Campus_0_3_1/regression.txt)。做法表和命令见 [README](README.md)。
+[教学楼单体](models/blender/Teaching_0_1_2.blend) · [全校](models/blender/Zhonghua_Yuhua_0_3_2.blend) · [前后对照](previews/Teaching_0_1_2/compare.html) · [量测比对](previews/Teaching_0_1_2/measure.csv) · 待核清单 [教学楼](previews/Teaching_0_1_2/pending.csv)、[全校](previews/Campus_0_3_2/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_1_2/regression.txt)、[全校](previews/Campus_0_3_2/regression.txt)。分类做法表和命令见 [README](README.md)。
+
+- **用户决定（2026-12-25）。** 考证教学楼所有的门并照改。教室门全部往教室里开；二至五层楼梯间北侧的门保留位置；没拍到的同类门照拍到的做；通往地下的门做棕灰色实心门；长廊厕所高窗一起补；门禁键盘从简，班牌要做但不写班级；红色标牌等不做。
+- **改动。** 从 0.1.1 增量构建。307 樘门全部重做，分六类。门洞所在的 40 个墙体和饰面对象跟着重做。新增 5 组高窗、60 块空白班牌、120 个门禁键盘。其余 130 个对象没有变。新材质 5 种，单色。全校只换教学楼，场地、STREAM 和行政楼没有改。
+- **依据。** 一层平面 `ref_bd.jpg`，有方西南角和庭院两张照片，jx01、jx21，雪景视频，新存的 jx26 至 jx28。考证记录在 `D:\zhzx\references\教学楼\门考证.md`。
+- **以前错在哪。** 小房间门漏看了 1.0 m 门扇旁边的小扇，洞宽少 0.47 m。管井门的符号是半开的单扇，看成了两扇。南楼无障碍厕所门和东端通往地下的门，合页做反了。这几处都是平面放大十倍以上才看清的。
+- **照片的坑。** 同一扇门，2022 年往外开，2024 年以后往里开，用照片前先查年份。门头上的金属条是磁力锁，不是闭门器。斜看的门框量出来比洞口宽，要在同一面墙上找别的东西先校准。
+- **推定。** 二至五层的门、南楼和北楼的厕所门、三处管井门、楼梯间北侧和通往地下的门的样式、二层以上的高窗、五金的尺寸。
+- **与计划不同。** 三处：闭门器改成磁力锁，照片里是磁力锁；厕所类门的黑框盖出洞口两侧各 0.12 m，按三樘照片量得；两樘做反的合页一并改正。
+- **检查结果。** 教学楼五项和新加的逐樘核对 `spec` 在单体和全校上各一遍，加差异检查；全校七项。在最终文件上都通过。比对 33 项中 32 项在 0.10 m 内，超出的写在验收记录。
+- **没做、没测。** 电梯门、屋面楼梯间的门洞没有改。北楼窗和门在照片里整体偏西 0.3 至 0.6 m，可能是机位误差，没有下结论。没有导入 CS2，没有引擎测试，没有结构和消防验算。
+- **待核项。** J02、J04、J28、J30 更新，新增 J36 至 J41。全校 25 项没有变。
+- **等用户决定。** P45（STREAM 桥门两侧旧窗是否改砖墙）仍未定。
+- **下一步。** 由用户选：教学楼 0.2.0（院子和室内），或用夜景核对行政楼南立面，或食堂体育馆，或导入 CS2。
+
+## 上一增量（教学楼 0.1.1 与全校 0.3.1）
+
+[教学楼单体](models/blender/Teaching_0_1_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_3_1.blend) · [前后对照](previews/Teaching_0_1_1/compare.html) · [量测比对](previews/Teaching_0_1_1/measure.csv) · 待核清单 [教学楼](previews/Teaching_0_1_1/pending.csv)、[全校](previews/Campus_0_3_1/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_1_1/regression.txt)、[全校](previews/Campus_0_3_1/regression.txt)。做法表和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
 - **用户决定（2026-12-25）。** 必须检查教学楼走廊延伸出来的平台是否符合实景。核对后同意按实景改平台和南院电梯。
 - **改动。** 从 0.1.0 增量构建。南院大台阶改成转角平台，下面做通往地下的楼梯口；南楼北侧、北楼南侧两座平台改边梁、斜柱，后者补齐东南角；南院电梯北移 1 m，加机房盖。变 19 个对象，新增 4 个，移除 2 个。全校场地变 2 个、新增 1 个。STREAM 和行政楼没有改。
@@ -25,7 +42,7 @@
 - **等用户决定。** P45（STREAM 桥门两侧旧窗是否改砖墙）仍未定。
 - **下一步。** 由用户选：用夜景核对行政楼南立面，或食堂体育馆，或教学楼 0.2.0（院子和室内），或导入 CS2。
 
-## 上一增量（教学楼 0.1.0、STREAM V6.9.4 与全校 0.3.0）
+## 更早增量（教学楼 0.1.0、STREAM V6.9.4 与全校 0.3.0）
 
 [教学楼单体](models/blender/Teaching_0_1_0.blend) · [STREAM](models/blender/STREAM_V6_9_4.blend) · [全校](models/blender/Zhonghua_Yuhua_0_3_0.blend) · [教学楼图册](previews/Teaching_0_1_0/compare.html) · [全校对照](previews/Campus_0_3_0/compare.html) · [STREAM 对照](previews/V6_9_4/compare.html) · 待核清单 [教学楼](previews/Teaching_0_1_0/pending.csv)、[STREAM](previews/V6_9_4/pending.csv)、[全校](previews/Campus_0_3_0/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_1_0/regression.txt)、[STREAM](previews/V6_9_4/regression.txt)、[全校](previews/Campus_0_3_0/regression.txt)。做法表和命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 

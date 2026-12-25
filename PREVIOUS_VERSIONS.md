@@ -10,6 +10,7 @@
 
 ## 目录
 
+- [教学楼 0.1.1 与全校 0.3.1 · 按实景改二层平台和南院电梯](#教学楼-011-与全校-031--按实景改二层平台和南院电梯)
 - [教学楼 0.1.0 与全校 0.3.0 · 三栋楼、长廊、电梯和五座连桥](#教学楼-010-与全校-030--三栋楼长廊电梯和五座连桥)
 - [行政楼 0.2.1 与全校 0.2.4 · 北面按南面的外观重做](#行政楼-021-与全校-024--北面按南面的外观重做)
 - [STREAM V6.9.3 · 南平台与两座楼梯](#stream-v693--南平台与两座楼梯)
@@ -44,6 +45,53 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 教学楼 0.1.1 与全校 0.3.1 · 按实景改二层平台和南院电梯
+
+[教学楼单体](models/blender/Teaching_0_1_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_3_1.blend) · **[前后对照](previews/Teaching_0_1_1/compare.html)** · 待核清单 [教学楼](previews/Teaching_0_1_1/pending.csv)、[全校](previews/Campus_0_3_1/pending.csv) · [量测比对](previews/Teaching_0_1_1/measure.csv) · 验收记录 [教学楼](previews/Teaching_0_1_1/regression.txt)、[全校](previews/Campus_0_3_1/regression.txt)
+
+| 南院转角 · 0.1.0 | 南院转角 · 0.1.1 |
+| --- | --- |
+| ![从长廊往上的大台阶](previews/Teaching_0_1_1/before_CornerDeck.jpg) | ![与二层齐平的平台，下面是通往地下的楼梯口](previews/Teaching_0_1_1/after_CornerDeck.jpg) |
+
+用户 2026-12-25 新放入照片和视频，要求核对走廊延伸出来的平台。0.1.0 把南院转角平台做成了往上的大台阶，是看错了平面上的箭头。
+
+| 部位 | 0.1.1 的做法 | 依据 |
+| --- | --- | --- |
+| 南院转角平台 | 与二层齐平，10.7 × 8.6 m，与二层外廊、长廊连通。西面边梁下半截外斜，与两根斜柱同在一个斜面上 | 平面虚线，雪景视频与 2022 年庭院照片交会 |
+| 平台下的楼梯口 | 从长廊一层往下 27 级，三面矮墙加栏杆，顶高 27.75。做到 22.70 封住 | 平面箭头标“下”，庭院照片，jx04。深度为推定 |
+| 南楼北侧平台 | 轮廓不变，边梁加深，下接白边 | 雪景视频 |
+| 北楼南侧平台 | 14.6 × 4.25 m，补齐东南角，边梁 1.2 m，四根斜柱分开 | jx24 |
+| 南院电梯 | 北移 1 m，外凸 2.4 m，井顶加带百叶的白色机房盖，框收到玻璃后面 | 合影的背景 |
+| 地面 | 楼梯口处下沉，其余不变 | 平面 |
+
+- **改动范围。** 教学楼变 19 个对象，新增 4 个，移除 2 个，其余 937 个与 0.1.0 相同，没有新材质。全校只换教学楼，场地变 2 个、新增 1 个。STREAM 和行政楼不变。
+- **比对结果。** 38 项里 36 项在 0.30 m 内。没有用来定尺寸的 10 项都在 0.30 m 内。超出的两项是转角平台南侧斜柱的柱脚，差 0.32 和 0.35 m，两张照片本身有出入，取了中间值。
+- **推定。** 地下楼梯的深度和级高、平台底面、平台与外廊之间敞开、南楼北侧平台的斜柱斜率、电梯厅门在井内的位置。逐项见待核清单。
+- **没有核对。** 北楼北侧平台没有新照片，沿用 0.1.0。
+- **没做。** 地下室、院子铺装和水池、植物、平台上的遮阳伞、CS2 导入。
+- **其余内容**与 0.1.0 相同，做法、来源和推定见 [0.1.0 的说明](PREVIOUS_VERSIONS.md#教学楼-010-与全校-030--三栋楼长廊电梯和五座连桥)。
+
+机位和误差写在 [photo_cameras_teaching_0_1_1.py](scripts/photo_cameras_teaching_0_1_1.py)，改动部分的尺寸在 [teaching_plan_0_1_1.py](scripts/teaching_plan_0_1_1.py)。照片在仓库外的 `D:\zhzx\references\`，有人像，不入库。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$teach = 'models/blender/Teaching_0_1_1.blend'
+$model = 'models/blender/Zhonghua_Yuhua_0_3_1.blend'
+& $blender -b @flags -P scripts/teaching_0_1_1.py
+& $blender -b @flags -P scripts/campus_0_3_1.py
+foreach ($f in $teach, $model) { foreach ($k in 'mesh','walk','rail','doors','faces') { & $blender -b $f @flags -P scripts/audit_teaching_0_1_1.py -- $k } }
+& $blender -b $teach @flags -P scripts/audit_teaching_0_1_1.py -- diff
+foreach ($k in 'ground','stream','admin','walk','diff','keep','teaching') { & $blender -b $model @flags -P scripts/audit_campus_0_3_1.py -- $k }
+python scripts/measure_teaching_0_1_1.py
+python scripts/pending_teaching_0_1_1.py
+& $blender -b $model @flags -P scripts/preview_teaching_0_1_1.py -- previews/Teaching_0_1_1 after
+& $blender -b $model @flags -P scripts/photo_cameras_teaching_0_1_1.py -- previews/Teaching_0_1_1 after SnowS SnowN Group TYard
+& $blender -b $model @flags -P scripts/preview_campus_0_3_0.py -- previews/Campus_0_3_1 after Aerial YardSouth
+```
+
+两个构建都是增量的：教学楼读 `Teaching_0_1_0.blend`，全校读 `Zhonghua_Yuhua_0_3_0.blend` 和教学楼单体。单体文件里没有地面，楼梯口的井壁会露在外面，看平台请用全校文件。
 
 ## 教学楼 0.1.0 与全校 0.3.0 · 三栋楼、长廊、电梯和五座连桥
 
