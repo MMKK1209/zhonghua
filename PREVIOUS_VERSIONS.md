@@ -10,6 +10,8 @@
 
 ## 目录
 
+- [教学楼 0.2.3 · 门窗上沿按实景，64 间教室内饰](#教学楼-023--门窗上沿按实景64-间教室内饰)
+- [全校 0.3.4 · 换入教学楼 0.2.3](#全校-034--换入教学楼-023)
 - [教学楼 0.2.2 · 桌椅北移、饮水间台阶和地面](#教学楼-022--桌椅北移饮水间台阶和地面)
 - [全校 0.3.3 · 换入教学楼 0.2.2](#全校-033--换入教学楼-022)
 - [全校 0.3.2](#全校-032)
@@ -51,6 +53,56 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 教学楼 0.2.3 · 门窗上沿按实景，64 间教室内饰
+
+[单体](models/blender/Teaching_0_2_3.blend) · **[前后对照](previews/Teaching_0_2_3/compare.html)** · [待核清单](previews/Teaching_0_2_3/pending.csv) · [验收记录](previews/Teaching_0_2_3/regression.txt)
+
+| 0.2.2 | 0.2.3 |
+| --- | --- |
+| ![窗上沿低于吊顶，班牌空白](previews/Teaching_0_2_3/before_CorridorSign.jpg) | ![窗上沿高过吊顶，班牌写班号](previews/Teaching_0_2_3/after_CorridorSign.jpg) |
+
+| 改动 | 做法 | 依据 |
+| --- | --- | --- |
+| 二至五层门窗上沿 | 教室的门、窗、百叶上沿由 2.60 改到 2.83 m，横档 2.13 m；外廊吊顶仍是 2.70 m，窗上沿被吊顶边条遮在后面 | jx07 量得约 2.83 m；jx01 反算得 2.85 m |
+| 64 间内饰 | 与样板间相同，每间 48 座。南楼东头一间也按教室做，中楼东头的窄房间留空 | 样板间，用户认可 |
+| 西端教室 | 每层 3 间，两樘门都靠讲台。第 1 组南移 0.10 m，过道 0.77 m；讲台左侧小音箱装在北门边 | 一层平面，没有室内照片，摆法为推定 |
+| 高度 | 一层格栅底 3.35 m、灯底 3.00 m；二层以上 3.00 和 2.65 m | IMG_7455、jx07 |
+| 后墙 | 64 间只做中间的大墙报板，留白；样板间不变 | 用户要求 |
+| 班牌 | 南楼二层由东到西是高三(1)至(5)班，其余空白；南楼东头补班牌和键盘 | jx01，用户指定 |
+
+- **排法。** 每层 13 间分三种：A 与样板间相同（4 间），B 只有南窗偏西 0.3 m（6 间），C 在西端（3 间）。
+- **命名。** 对象前缀是 `JX_楼层_房间_`，如 `JX_3F_中楼教室2_课桌_111`，房间由西往东编号；南楼二层用 `高三1班` 至 `高三5班`。
+- **共用网格。** 家具和设备都用样板间的网格，改一份网格，65 间一起变。墙裙、格栅和窗每间各一份，二至五层共用。书写板仍可单独滑动。
+- **没做。** 圆牌、五角星、弧线和斜线；二层以上的厕所高窗没有改。
+- **其余内容**与 0.2.2 相同，见 [0.2.2 的说明](#教学楼-022--桌椅北移饮水间台阶和地面)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$teach = 'models/blender/Teaching_0_2_3.blend'
+& $blender -b @flags -P scripts/teaching_0_2_3.py
+foreach ($k in 'room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec','diff') { & $blender -b $teach @flags -P scripts/audit_teaching_0_2_3.py -- $k }
+python scripts/pending_teaching_0_2_3.py
+& $blender -b $teach @flags -P scripts/preview_teaching_0_2_3.py -- previews/Teaching_0_2_3 after
+```
+
+构建是增量的，读 `Teaching_0_2_2.blend`。
+
+## 全校 0.3.4 · 换入教学楼 0.2.3
+
+[全校](models/blender/Zhonghua_Yuhua_0_3_4.blend) · [待核清单](previews/Campus_0_3_4/pending.csv) · [验收记录](previews/Campus_0_3_4/regression.txt)
+
+从 0.3.3 增量构建，只把教学楼由 0.2.2 换成 0.2.3。STREAM V6.9.4、行政楼 0.2.1 和场地没有改，待核项与 0.3.3 相同。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_3_4.blend'
+& $blender -b @flags -P scripts/campus_0_3_4.py
+foreach ($k in 'ground','stream','admin','walk','diff','keep','teaching') { & $blender -b $model @flags -P scripts/audit_campus_0_3_4.py -- $k }
+foreach ($k in 'room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_3.py -- $k }
+```
+
+`$blender` 和 `$flags` 与上一节相同。
 
 ## 教学楼 0.2.2 · 桌椅北移、饮水间台阶和地面
 
