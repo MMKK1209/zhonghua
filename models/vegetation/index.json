@@ -280,6 +280,398 @@
     ]
   },
   {
+    "name": "乔木_银杏",
+    "file": "Tree_Ginkgo",
+    "origin": "PolyPlant 3eb0eff，Ginkgo biloba，MIT",
+    "basis": "ex08 食堂西北角、xhs_07 步道左上角：叶子成簇、主干笔直",
+    "confidence": "外形高，树种中",
+    "unverified": "叶形像银杏，没有近照确认",
+    "lods": [
+      {
+        "triangles": 33072,
+        "size": [
+          4.802,
+          4.43,
+          9.504
+        ],
+        "glb": "glb/Tree_Ginkgo_LOD0.glb"
+      },
+      {
+        "triangles": 5500,
+        "size": [
+          5.002,
+          4.409,
+          9.365
+        ],
+        "glb": "glb/Tree_Ginkgo_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_香樟",
+    "file": "Tree_Camphor",
+    "origin": "PolyPlant 3eb0eff，Cinnamomum camphora，MIT",
+    "basis": "560B 连桥下道路两侧常绿树",
+    "confidence": "外形中，树种中",
+    "unverified": "像香樟，没有近照确认",
+    "lods": [
+      {
+        "triangles": 34090,
+        "size": [
+          7.739,
+          8.162,
+          7.5
+        ],
+        "glb": "glb/Tree_Camphor_LOD0.glb"
+      },
+      {
+        "triangles": 5504,
+        "size": [
+          7.964,
+          7.82,
+          7.373
+        ],
+        "glb": "glb/Tree_Camphor_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_操场绿荫树",
+    "file": "Tree_Shade",
+    "origin": "PolyPlant 3eb0eff，Zelkova schneideriana，MIT",
+    "basis": "xhs_07 操场西南步道（2025-05）",
+    "confidence": "外形中，树种低",
+    "unverified": "按榉树生成，树种没有核实",
+    "lods": [
+      {
+        "triangles": 31964,
+        "size": [
+          7.121,
+          6.889,
+          8.504
+        ],
+        "glb": "glb/Tree_Shade_LOD0.glb"
+      },
+      {
+        "triangles": 5234,
+        "size": [
+          6.757,
+          7.013,
+          8.49
+        ],
+        "glb": "glb/Tree_Shade_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_操场绿荫树秋色",
+    "file": "Tree_Shade_Autumn",
+    "origin": "PolyPlant 3eb0eff，Zelkova schneideriana，MIT",
+    "basis": "dy01、dy04（2024-12）、cc08、cc09（2026-11）操场西侧",
+    "confidence": "颜色中，树种低",
+    "unverified": "和操场绿荫树是否同一种没有核实",
+    "lods": [
+      {
+        "triangles": 31964,
+        "size": [
+          7.121,
+          6.889,
+          8.504
+        ],
+        "glb": "glb/Tree_Shade_Autumn_LOD0.glb"
+      },
+      {
+        "triangles": 5234,
+        "size": [
+          6.757,
+          7.013,
+          8.49
+        ],
+        "glb": "glb/Tree_Shade_Autumn_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_大叶丛",
+    "file": "Shrub_BroadLeaf",
+    "origin": "PolyPlant 3eb0eff，Hydrangea macrophylla，MIT",
+    "basis": "xhs_07 步道左下角大叶灌木",
+    "confidence": "外形中，树种低",
+    "unverified": "树种没有核实",
+    "lods": [
+      {
+        "triangles": 10344,
+        "size": [
+          1.402,
+          1.465,
+          1.056
+        ],
+        "glb": "glb/Shrub_BroadLeaf_LOD0.glb"
+      },
+      {
+        "triangles": 2918,
+        "size": [
+          1.607,
+          1.645,
+          1.163
+        ],
+        "glb": "glb/Shrub_BroadLeaf_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_银杏秋色",
+    "file": "Tree_Ginkgo_Autumn",
+    "origin": "PolyPlant 3eb0eff，Ginkgo biloba，MIT",
+    "basis": "食堂西北角（2026-11-26 学校视频，标注_食堂_图8）",
+    "confidence": "外形高，树种高",
+    "unverified": "和绿叶版同一棵树的形状，照片里树顶叶子更少",
+    "lods": [
+      {
+        "triangles": 33072,
+        "size": [
+          4.802,
+          4.43,
+          9.504
+        ],
+        "glb": "glb/Tree_Ginkgo_Autumn_LOD0.glb"
+      },
+      {
+        "triangles": 5500,
+        "size": [
+          5.002,
+          4.409,
+          9.365
+        ],
+        "glb": "glb/Tree_Ginkgo_Autumn_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_乌桕红叶",
+    "file": "Tree_Tallow_Red",
+    "origin": "PolyPlant 3eb0eff，Triadica sebifera，MIT",
+    "basis": "jx03 国际部院子（2026-11）",
+    "confidence": "外形中，树种中",
+    "unverified": "按乌桕生成，没有近照确认；树高按楼层目测",
+    "lods": [
+      {
+        "triangles": 29077,
+        "size": [
+          6.401,
+          7.416,
+          8.0
+        ],
+        "glb": "glb/Tree_Tallow_Red_LOD0.glb"
+      },
+      {
+        "triangles": 4778,
+        "size": [
+          6.236,
+          7.161,
+          8.095
+        ],
+        "glb": "glb/Tree_Tallow_Red_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_枇杷",
+    "file": "Tree_Loquat",
+    "origin": "PolyPlant 3eb0eff，Eriobotrya japonica，MIT",
+    "basis": "jx03 国际部院子左侧（2026-11）",
+    "confidence": "外形中，树种中",
+    "unverified": "按枇杷生成，没有近照确认；树高目测",
+    "lods": [
+      {
+        "triangles": 29141,
+        "size": [
+          3.897,
+          4.572,
+          3.6
+        ],
+        "glb": "glb/Tree_Loquat_LOD0.glb"
+      },
+      {
+        "triangles": 4788,
+        "size": [
+          4.008,
+          4.56,
+          3.695
+        ],
+        "glb": "glb/Tree_Loquat_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_黄果树",
+    "file": "Tree_YellowFruit",
+    "origin": "PolyPlant 3eb0eff，Pseudocydonia sinensis，MIT",
+    "basis": "jx03 国际部院子右侧结黄果的小树（2026-11）",
+    "confidence": "果色高，树种低",
+    "unverified": "按木瓜海棠生成，也可能是柑橘或其他果树",
+    "lods": [
+      {
+        "triangles": 33238,
+        "size": [
+          3.14,
+          3.311,
+          5.0
+        ],
+        "glb": "glb/Tree_YellowFruit_LOD0.glb"
+      },
+      {
+        "triangles": 5734,
+        "size": [
+          3.056,
+          3.427,
+          5.045
+        ],
+        "glb": "glb/Tree_YellowFruit_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_垂柳",
+    "file": "Tree_Willow",
+    "origin": "PolyPlant 3eb0eff，Salix babylonica，MIT",
+    "basis": "stream_40 STREAM 北花园（2022）",
+    "confidence": "外形中，树种中",
+    "unverified": "2022 年照片，现在还在不在没有核实；照片里刚种下，枝叶更少",
+    "lods": [
+      {
+        "triangles": 29578,
+        "size": [
+          5.089,
+          6.119,
+          9.0
+        ],
+        "glb": "glb/Tree_Willow_LOD0.glb"
+      },
+      {
+        "triangles": 4178,
+        "size": [
+          5.185,
+          6.224,
+          9.0
+        ],
+        "glb": "glb/Tree_Willow_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_紫薇",
+    "file": "Tree_CrapeMyrtle",
+    "origin": "PolyPlant 3eb0eff，Forsythia suspensa，MIT",
+    "basis": "youfang64 教学楼南院、youfang38 教学楼西侧路边（2022）",
+    "confidence": "枝形中，树种低",
+    "unverified": "2022 年照片，现在还在不在没有核实；没有拍到花，所以不带花",
+    "lods": [
+      {
+        "triangles": 24392,
+        "size": [
+          1.917,
+          2.107,
+          3.6
+        ],
+        "glb": "glb/Tree_CrapeMyrtle_LOD0.glb"
+      },
+      {
+        "triangles": 4184,
+        "size": [
+          1.973,
+          2.188,
+          3.615
+        ],
+        "glb": "glb/Tree_CrapeMyrtle_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_杜鹃",
+    "file": "Shrub_Azalea",
+    "origin": "PolyPlant 3eb0eff，Rhododendron indicum，MIT",
+    "basis": "560B 连桥下道路左侧粉红花矮灌木（胶片，2025-05 扫描）",
+    "confidence": "花色高，花种中",
+    "unverified": "像杜鹃，没有近照确认；花比照片多，不开花时换绿色地被",
+    "lods": [
+      {
+        "triangles": 10206,
+        "size": [
+          1.068,
+          1.073,
+          0.658
+        ],
+        "glb": "glb/Shrub_Azalea_LOD0.glb"
+      },
+      {
+        "triangles": 4720,
+        "size": [
+          1.122,
+          1.053,
+          0.681
+        ],
+        "glb": "glb/Shrub_Azalea_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_苏铁",
+    "file": "Shrub_Cycad",
+    "origin": "PolyPlant 3eb0eff，Cycas revoluta，MIT",
+    "basis": "560B 连桥后面平台上（胶片，2025-05 扫描）",
+    "confidence": "外形高，树种中",
+    "unverified": "只在远处看到一棵，高度按栏杆目测",
+    "lods": [
+      {
+        "triangles": 9226,
+        "size": [
+          1.47,
+          1.45,
+          1.0
+        ],
+        "glb": "glb/Shrub_Cycad_LOD0.glb"
+      },
+      {
+        "triangles": 4628,
+        "size": [
+          1.475,
+          1.459,
+          1.003
+        ],
+        "glb": "glb/Shrub_Cycad_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_散枝丛",
+    "file": "Shrub_OpenStems",
+    "origin": "PolyPlant 3eb0eff，Forsythia suspensa，MIT",
+    "basis": "ex08 食堂西北角银杏下面（2022）",
+    "confidence": "枝形中，树种低",
+    "unverified": "2022 年照片，现在还在不在没有核实；像刚种下的丛生灌木",
+    "lods": [
+      {
+        "triangles": 8376,
+        "size": [
+          1.735,
+          1.608,
+          2.014
+        ],
+        "glb": "glb/Shrub_OpenStems_LOD0.glb"
+      },
+      {
+        "triangles": 2338,
+        "size": [
+          1.747,
+          1.551,
+          1.982
+        ],
+        "glb": "glb/Shrub_OpenStems_LOD1.glb"
+      }
+    ]
+  },
+  {
     "name": "绿篱_直段1m",
     "file": "Hedge_Straight",
     "origin": "自建，scripts/vegetation_assets.py",
@@ -556,6 +948,482 @@
           0.0
         ],
         "glb": "glb/Lawn_1m_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_红叶1m",
+    "file": "Cover_Red",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "560B 连桥下道路左侧紫红色矮灌木、dy01 器械区",
+    "confidence": "颜色中，树种低",
+    "unverified": "像红花檵木，没有核实；高度 0.4 m 为推定",
+    "lods": [
+      {
+        "triangles": 4946,
+        "size": [
+          1.143,
+          1.138,
+          0.471
+        ],
+        "glb": "glb/Cover_Red_LOD0.glb"
+      },
+      {
+        "triangles": 1366,
+        "size": [
+          1.222,
+          1.21,
+          0.504
+        ],
+        "glb": "glb/Cover_Red_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_黄花1m",
+    "file": "Cover_YellowFlower",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "原按 jx34、cc12、xhs_07 做；放大后 jx34 改用大吴风草，后两处更像金黄色叶子",
+    "confidence": "低",
+    "unverified": "现在没有照片能对上这一项，摆放前要先核实",
+    "lods": [
+      {
+        "triangles": 2962,
+        "size": [
+          1.178,
+          1.172,
+          0.45
+        ],
+        "glb": "glb/Cover_YellowFlower_LOD0.glb"
+      },
+      {
+        "triangles": 930,
+        "size": [
+          1.257,
+          1.238,
+          0.445
+        ],
+        "glb": "glb/Cover_YellowFlower_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_红叶丛",
+    "file": "Shrub_Red",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "dy01、dy04、dy10 器械区和步道边红褐色灌木",
+    "confidence": "颜色中，外形低",
+    "unverified": "只有航拍，叶形看不清",
+    "lods": [
+      {
+        "triangles": 4696,
+        "size": [
+          1.215,
+          1.167,
+          0.985
+        ],
+        "glb": "glb/Shrub_Red_LOD0.glb"
+      },
+      {
+        "triangles": 1440,
+        "size": [
+          1.248,
+          1.187,
+          0.988
+        ],
+        "glb": "glb/Shrub_Red_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "绿篱_高篱1m",
+    "file": "Hedge_Tall",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "cc06 器械区后面、dy04 围栏边的高绿篱",
+    "confidence": "外形中，树种低",
+    "unverified": "高 1.4 m 按照片里的人目测",
+    "lods": [
+      {
+        "triangles": 2932,
+        "size": [
+          1.25,
+          1.11,
+          1.502
+        ],
+        "glb": "glb/Hedge_Tall_LOD0.glb"
+      },
+      {
+        "triangles": 860,
+        "size": [
+          1.319,
+          1.236,
+          1.561
+        ],
+        "glb": "glb/Hedge_Tall_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_芭蕉",
+    "file": "Shrub_Banana",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "stream_40 STREAM 北花园草地",
+    "confidence": "外形高，品种中",
+    "unverified": "2022 年照片，现在还在不在没有核实",
+    "lods": [
+      {
+        "triangles": 800,
+        "size": [
+          1.626,
+          1.719,
+          2.265
+        ],
+        "glb": "glb/Shrub_Banana_LOD0.glb"
+      },
+      {
+        "triangles": 274,
+        "size": [
+          1.578,
+          1.666,
+          2.266
+        ],
+        "glb": "glb/Shrub_Banana_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_月季红花",
+    "file": "Shrub_RedRose",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "cc04 31.05 平台边（2025-11）、xhs_07 步道边",
+    "confidence": "花色高，品种中",
+    "unverified": "像月季，没有核实",
+    "lods": [
+      {
+        "triangles": 3084,
+        "size": [
+          0.935,
+          0.973,
+          1.239
+        ],
+        "glb": "glb/Shrub_RedRose_LOD0.glb"
+      },
+      {
+        "triangles": 1112,
+        "size": [
+          0.977,
+          1.012,
+          1.211
+        ],
+        "glb": "glb/Shrub_RedRose_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "爬藤_墙面",
+    "file": "Climber_Wall",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "dy02 行政楼墙角藤蔓",
+    "confidence": "外形低，品种低",
+    "unverified": "像爬山虎或凌霄，只有航拍",
+    "lods": [
+      {
+        "triangles": 2800,
+        "size": [
+          1.495,
+          0.183,
+          2.676
+        ],
+        "glb": "glb/Climber_Wall_LOD0.glb"
+      },
+      {
+        "triangles": 1040,
+        "size": [
+          1.692,
+          0.252,
+          2.738
+        ],
+        "glb": "glb/Climber_Wall_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "垂枝_花槽1m",
+    "file": "Trailing_Planter",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "ex01、ex02 食堂外墙花槽",
+    "confidence": "外形中，品种低",
+    "unverified": "像云南黄馨，没有核实",
+    "lods": [
+      {
+        "triangles": 2432,
+        "size": [
+          1.476,
+          0.717,
+          1.422
+        ],
+        "glb": "glb/Trailing_Planter_LOD0.glb"
+      },
+      {
+        "triangles": 192,
+        "size": [
+          1.213,
+          0.738,
+          1.363
+        ],
+        "glb": "glb/Trailing_Planter_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "盆栽_圆盆",
+    "file": "Potted_Round",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "dy02 行政楼南墙根一排盆栽",
+    "confidence": "外形低",
+    "unverified": "只有航拍，盆的样式和植物看不清",
+    "lods": [
+      {
+        "triangles": 1716,
+        "size": [
+          0.783,
+          0.769,
+          0.999
+        ],
+        "glb": "glb/Potted_Round_LOD0.glb"
+      },
+      {
+        "triangles": 644,
+        "size": [
+          0.779,
+          0.788,
+          1.006
+        ],
+        "glb": "glb/Potted_Round_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "屋顶_佛甲草1m",
+    "file": "Roof_Sedum",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "2022 年航拍（微信图片 90）教学楼、行政楼屋面",
+    "confidence": "颜色中",
+    "unverified": "像佛甲草，没有核实",
+    "lods": [
+      {
+        "triangles": 1202,
+        "size": [
+          1.0,
+          1.0,
+          0.042
+        ],
+        "glb": "glb/Roof_Sedum_LOD0.glb"
+      },
+      {
+        "triangles": 2,
+        "size": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "glb": "glb/Roof_Sedum_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_大吴风草1m",
+    "file": "Cover_Farfugium",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx34、jx20 南院水池边圆叶高花茎的黄花（2024-12）",
+    "confidence": "外形中，花种中",
+    "unverified": "像大吴风草，没有近照确认",
+    "lods": [
+      {
+        "triangles": 2146,
+        "size": [
+          1.189,
+          1.183,
+          0.727
+        ],
+        "glb": "glb/Cover_Farfugium_LOD0.glb"
+      },
+      {
+        "triangles": 742,
+        "size": [
+          1.289,
+          1.214,
+          0.684
+        ],
+        "glb": "glb/Cover_Farfugium_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_金叶1m",
+    "file": "Cover_GoldLeaf",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "cc12 训练馆西侧台阶旁矮墙上（2026-05）、xhs_07 步道边（2025-05）",
+    "confidence": "外形中，树种低",
+    "unverified": "像金森女贞一类的金叶灌木，没有核实；高度 0.45 m 为推定",
+    "lods": [
+      {
+        "triangles": 3782,
+        "size": [
+          1.161,
+          1.154,
+          0.523
+        ],
+        "glb": "glb/Cover_GoldLeaf_LOD0.glb"
+      },
+      {
+        "triangles": 1242,
+        "size": [
+          1.238,
+          1.215,
+          0.526
+        ],
+        "glb": "glb/Cover_GoldLeaf_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_窄叶常绿1m",
+    "file": "Cover_NarrowLeaf",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "stream_40 STREAM 北花园石板路边（2022）",
+    "confidence": "外形中，树种低",
+    "unverified": "2022 年照片，现在还在不在没有核实；高度约 0.6 m 为推定",
+    "lods": [
+      {
+        "triangles": 2270,
+        "size": [
+          1.279,
+          1.312,
+          0.735
+        ],
+        "glb": "glb/Cover_NarrowLeaf_LOD0.glb"
+      },
+      {
+        "triangles": 758,
+        "size": [
+          1.398,
+          1.374,
+          0.816
+        ],
+        "glb": "glb/Cover_NarrowLeaf_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_草花1m",
+    "file": "Cover_Bedding",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "IMG_7453 校门景石前紫、粉色花坛（日期未查）",
+    "confidence": "颜色中，花种低",
+    "unverified": "时令草花，可能已经换过；花种和高度没有核实",
+    "lods": [
+      {
+        "triangles": 3010,
+        "size": [
+          1.237,
+          1.236,
+          0.318
+        ],
+        "glb": "glb/Cover_Bedding_LOD0.glb"
+      },
+      {
+        "triangles": 1038,
+        "size": [
+          1.277,
+          1.324,
+          0.347
+        ],
+        "glb": "glb/Cover_Bedding_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "配件_树撑四脚",
+    "file": "Stake_Four",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "560B 连桥下道路、ex08 食堂西北角",
+    "confidence": "外形高",
+    "unverified": "高度和杆径为目测",
+    "lods": [
+      {
+        "triangles": 256,
+        "size": [
+          1.269,
+          1.269,
+          1.578
+        ],
+        "glb": "glb/Stake_Four_LOD0.glb"
+      },
+      {
+        "triangles": 128,
+        "size": [
+          1.269,
+          1.269,
+          1.571
+        ],
+        "glb": "glb/Stake_Four_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "配件_树撑三脚",
+    "file": "Stake_Three",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx02 南院",
+    "confidence": "外形中",
+    "unverified": "高度和杆径为目测",
+    "lods": [
+      {
+        "triangles": 192,
+        "size": [
+          1.322,
+          1.518,
+          1.471
+        ],
+        "glb": "glb/Stake_Three_LOD0.glb"
+      },
+      {
+        "triangles": 96,
+        "size": [
+          1.322,
+          1.518,
+          1.471
+        ],
+        "glb": "glb/Stake_Three_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "配件_树干绑带",
+    "file": "Trunk_Wrap",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "560B、ex08、stream_40 树干上的蓝绿色绑带",
+    "confidence": "外形高",
+    "unverified": "上下半径 0.118 和 0.145 m，按香樟做，套别的树要缩放",
+    "lods": [
+      {
+        "triangles": 168,
+        "size": [
+          0.29,
+          0.283,
+          1.5
+        ],
+        "glb": "glb/Trunk_Wrap_LOD0.glb"
+      },
+      {
+        "triangles": 84,
+        "size": [
+          0.276,
+          0.283,
+          1.5
+        ],
+        "glb": "glb/Trunk_Wrap_LOD1.glb"
       }
     ]
   }

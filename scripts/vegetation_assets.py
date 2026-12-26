@@ -4,7 +4,7 @@
     blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/vegetation_assets.py -- <raw folder> [draft]
 
 Trees and ornamental grasses are PolyPlant meshes read from the raw folder.
-Hedges, clipped shrubs, the cloud pine and the lawn are made here: a dark shell
+Hedges, clipped shrubs, ground covers, the cloud pine and the lawn are made here: a dark shell
 with leaf cards over it, using leaf textures painted below.
 Metres, Z up, origin on the ground at the centre of each plant.
 """
@@ -37,6 +37,23 @@ OWN = {
     '灌木_圆冠多干': ('Shrub_Round_MultiStem', 'jx02 南院窗前圆冠常绿树', '外形中，树种低', '像桂花，没有核实'),
     '乔木_造型松': ('Tree_CloudPine', 'jx24 北院造型松', '外形中，分层低', '云片数量和位置为推定'),
     '草坪_1m': ('Lawn_1m', 'jx02 南院草坪', '颜色中', '草种没有核实'),
+    '地被_红叶1m': ('Cover_Red', '560B 连桥下道路左侧紫红色矮灌木、dy01 器械区', '颜色中，树种低', '像红花檵木，没有核实；高度 0.4 m 为推定'),
+    '地被_黄花1m': ('Cover_YellowFlower', '原按 jx34、cc12、xhs_07 做；放大后 jx34 改用大吴风草，后两处更像金黄色叶子', '低', '现在没有照片能对上这一项，摆放前要先核实'),
+    '灌木_红叶丛': ('Shrub_Red', 'dy01、dy04、dy10 器械区和步道边红褐色灌木', '颜色中，外形低', '只有航拍，叶形看不清'),
+    '绿篱_高篱1m': ('Hedge_Tall', 'cc06 器械区后面、dy04 围栏边的高绿篱', '外形中，树种低', '高 1.4 m 按照片里的人目测'),
+    '灌木_月季红花': ('Shrub_RedRose', 'cc04 31.05 平台边（2025-11）、xhs_07 步道边', '花色高，品种中', '像月季，没有核实'),
+    '灌木_芭蕉': ('Shrub_Banana', 'stream_40 STREAM 北花园草地', '外形高，品种中', '2022 年照片，现在还在不在没有核实'),
+    '爬藤_墙面': ('Climber_Wall', 'dy02 行政楼墙角藤蔓', '外形低，品种低', '像爬山虎或凌霄，只有航拍'),
+    '垂枝_花槽1m': ('Trailing_Planter', 'ex01、ex02 食堂外墙花槽', '外形中，品种低', '像云南黄馨，没有核实'),
+    '盆栽_圆盆': ('Potted_Round', 'dy02 行政楼南墙根一排盆栽', '外形低', '只有航拍，盆的样式和植物看不清'),
+    '屋顶_佛甲草1m': ('Roof_Sedum', '2022 年航拍（微信图片 90）教学楼、行政楼屋面', '颜色中', '像佛甲草，没有核实'),
+    '配件_树撑四脚': ('Stake_Four', '560B 连桥下道路、ex08 食堂西北角', '外形高', '高度和杆径为目测'),
+    '配件_树撑三脚': ('Stake_Three', 'jx02 南院', '外形中', '高度和杆径为目测'),
+    '地被_大吴风草1m': ('Cover_Farfugium', 'jx34、jx20 南院水池边圆叶高花茎的黄花（2024-12）', '外形中，花种中', '像大吴风草，没有近照确认'),
+    '地被_金叶1m': ('Cover_GoldLeaf', 'cc12 训练馆西侧台阶旁矮墙上（2026-05）、xhs_07 步道边（2025-05）', '外形中，树种低', '像金森女贞一类的金叶灌木，没有核实；高度 0.45 m 为推定'),
+    '地被_窄叶常绿1m': ('Cover_NarrowLeaf', 'stream_40 STREAM 北花园石板路边（2022）', '外形中，树种低', '2022 年照片，现在还在不在没有核实；高度约 0.6 m 为推定'),
+    '地被_草花1m': ('Cover_Bedding', 'IMG_7453 校门景石前紫、粉色花坛（日期未查）', '颜色中，花种低', '时令草花，可能已经换过；花种和高度没有核实'),
+    '配件_树干绑带': ('Trunk_Wrap', '560B、ex08、stream_40 树干上的蓝绿色绑带', '外形高', '上下半径 0.118 和 0.145 m，按香樟做，套别的树要缩放'),
 }
 EVIDENCE = {
     '乔木_广场树A': ('STREAM 南广场实景里的六棵树、jx14 路边行道树', '外形中，树种低', '按榉树生成，树种和树高没有核实'),
@@ -48,6 +65,20 @@ EVIDENCE = {
     '观赏草_芒草': ('jx02 南院高草丛', '外形中，草种低', '也可能是狼尾草类'),
     '观赏草_狼尾草': ('jx30 南院草丛', '外形中，草种低', '草种没有核实'),
     '观赏草_粉黛乱子草': ('jx02 南院紫红色矮草带', '颜色中，草种低', '草种没有核实'),
+    '乔木_银杏': ('ex08 食堂西北角、xhs_07 步道左上角：叶子成簇、主干笔直', '外形高，树种中', '叶形像银杏，没有近照确认'),
+    '乔木_香樟': ('560B 连桥下道路两侧常绿树', '外形中，树种中', '像香樟，没有近照确认'),
+    '乔木_操场绿荫树': ('xhs_07 操场西南步道（2025-05）', '外形中，树种低', '按榉树生成，树种没有核实'),
+    '乔木_操场绿荫树秋色': ('dy01、dy04（2024-12）、cc08、cc09（2026-11）操场西侧', '颜色中，树种低', '和操场绿荫树是否同一种没有核实'),
+    '灌木_大叶丛': ('xhs_07 步道左下角大叶灌木', '外形中，树种低', '树种没有核实'),
+    '乔木_银杏秋色': ('食堂西北角（2026-11-26 学校视频，标注_食堂_图8）', '外形高，树种高', '和绿叶版同一棵树的形状，照片里树顶叶子更少'),
+    '乔木_乌桕红叶': ('jx03 国际部院子（2026-11）', '外形中，树种中', '按乌桕生成，没有近照确认；树高按楼层目测'),
+    '乔木_枇杷': ('jx03 国际部院子左侧（2026-11）', '外形中，树种中', '按枇杷生成，没有近照确认；树高目测'),
+    '乔木_黄果树': ('jx03 国际部院子右侧结黄果的小树（2026-11）', '果色高，树种低', '按木瓜海棠生成，也可能是柑橘或其他果树'),
+    '乔木_垂柳': ('stream_40 STREAM 北花园（2022）', '外形中，树种中', '2022 年照片，现在还在不在没有核实；照片里刚种下，枝叶更少'),
+    '乔木_紫薇': ('youfang64 教学楼南院、youfang38 教学楼西侧路边（2022）', '枝形中，树种低', '2022 年照片，现在还在不在没有核实；没有拍到花，所以不带花'),
+    '灌木_杜鹃': ('560B 连桥下道路左侧粉红花矮灌木（胶片，2025-05 扫描）', '花色高，花种中', '像杜鹃，没有近照确认；花比照片多，不开花时换绿色地被'),
+    '灌木_苏铁': ('560B 连桥后面平台上（胶片，2025-05 扫描）', '外形高，树种中', '只在远处看到一棵，高度按栏杆目测'),
+    '灌木_散枝丛': ('ex08 食堂西北角银杏下面（2022）', '枝形中，树种低', '2022 年照片，现在还在不在没有核实；像刚种下的丛生灌木'),
     '地被_条叶草': ('jx02 南院水边条形叶草丛', '外形中，草种低', '可能是鸢尾或麦冬，没有核实'),
 }
 
@@ -156,17 +187,114 @@ def blossom_texture():
     return cv.image('ZB_乔木_粉花树_花簇')
 
 
-def lawn_textures():
-    r = rng('草坪'); n = 512 if DRAFT else 1024
-    cv = Canvas(n, True); cv.rgb[:] = hexlin('#3f4d22'); cv.a[:] = 1
+def rose_texture():
+    r = rng('月季'); cv = Canvas(256 if DRAFT else 512)
+    for i in (1, 2, 3, 4, 5, 0):
+        a, d = 1.257*i+.3, .28*(i > 0); cx, cy, R = .5+d*math.cos(a), .5+d*math.sin(a), r.uniform(.17, .21)
+        for ring, (count, size) in enumerate(((6, 1.), (6, .74), (5, .5), (4, .3))):
+            turn = r.uniform(0, TAU); c = hexlin('#a3121f')*(1-ring/3)+hexlin('#dc2a34')*(ring/3) if ring < 3 else hexlin('#8a0f1a')
+            for k in range(count):
+                cv.leaf(cx, cy, turn+TAU*k/count, R*size, R*size*1.05, c*r.uniform(.9, 1.1), power=.45, shade=1.05)
+    return cv.image('ZB_月季_花簇')
+
+
+def ivy_texture():
+    """Overlapping three-lobed leaves hanging down, some turned orange."""
+    r = rng('藤叶'); cv = Canvas(256 if DRAFT else 512)
+    for i in range(11):
+        a = 2.4*i; x, y = .5+.3*math.sqrt(i/11)*math.cos(a), .62+.3*math.sqrt(i/11)*math.sin(a); size = r.uniform(.24, .32); down = -math.pi/2+r.uniform(-.35, .35)
+        c = hexlin(['#4f6f2c', '#6b8436', '#8a8a34', '#c98a2e', '#c4682a'][r.integers(5)])
+        for da, k in ((-.85, .72), (.85, .72), (0, 1)):
+            cv.leaf(x, y, down+da, size*k, size*.62*k, c*r.uniform(.92, 1.08), power=.6, shade=.95+.012*i)
+    return cv.image('ZB_藤叶_叶簇')
+
+
+def banana_texture():
+    """A blade along V, stalk end at V = 0, midrib at U = 0.5, with fine side veins and a few tears."""
+    r = rng('芭蕉'); n = 256 if DRAFT else 512; cv = Canvas(n)
+    X, Y = np.meshgrid((np.arange(n)+.5)/n, (np.arange(n)+.5)/n); k = np.abs(X-.5)*2
+    edge = np.clip(np.minimum((Y/.07)**.5, ((1-Y)/.16)**.5), 0, 1)*.97; vein = Y-.12*k
+    col = hexlin('#4f8a34')*(1-Y[..., None]*.35)+hexlin('#8fb84a')*Y[..., None]*.35
+    col = col*(1+.09*np.sin(vein*TAU*46))[..., None]*np.where(k < .035, 1.45, 1)[..., None]
+    cv.a[:] = k < edge
+    for y in r.uniform(.2, .92, 9):
+        side = r.choice([-1, 1]); cv.a[(np.sign(X-.5) == side) & (np.abs(vein-y) < .006*(k-.35)/.65) & (k > .35)] = 0
+    cv.rgb[:] = np.clip(col, 0, 1); cv.nrm[..., 1] = .22*np.cos(vein*TAU*46); cv.nrm /= np.linalg.norm(cv.nrm, axis=2)[..., None]
+    return cv.image('ZB_芭蕉_叶')
+
+
+def flower_texture():
+    r = rng('黄花'); cv = Canvas(256 if DRAFT else 512)
+    for i in range(9):
+        a, d = 2.4*i, .34*math.sqrt((i+.3)/9); cx, cy, R = .5+d*math.cos(a), .5+d*math.sin(a), r.uniform(.1, .13); turn = r.uniform(0, TAU)
+        c = hexlin(['#f2c318', '#e8b010', '#f7d640'][r.integers(3)])
+        for k in range(8):
+            cv.leaf(cx, cy, turn+TAU*k/8, R, R*.6, c*r.uniform(.92, 1.05), power=.6, shade=1.05)
+        for k in range(8):
+            cv.leaf(cx, cy, turn+TAU*k/8+.4, R*.3, R*.2, hexlin('#a86a10'), power=.6)
+    return cv.image('ZB_黄花_花簇')
+
+
+def bedding_texture():
+    r = rng('草花'); cv = Canvas(256 if DRAFT else 512)
+    for i in range(12):
+        a, d = 2.4*i, .37*math.sqrt((i+.3)/12); cx, cy, R = .5+d*math.cos(a), .5+d*math.sin(a), r.uniform(.1, .125); turn = r.uniform(0, TAU)
+        c = hexlin(['#5a3aa8', '#6b46bd', '#4a3596', '#7a52c4', '#c43a92'][r.integers(5)])
+        for k in range(5):
+            cv.leaf(cx, cy, turn+TAU*k/5, R, R*1.05, c*r.uniform(.92, 1.08), power=.5, shade=1.05)
+        for k in range(5):
+            cv.leaf(cx, cy, turn+TAU*k/5+.5, R*.26, R*.2, hexlin('#e8d27a'), power=.6)
+    return cv.image('ZB_草花_花簇')
+
+
+def round_leaf_texture():
+    """One glossy kidney leaf, the stalk notch at the bottom, with veins fanning from it."""
+    n = 256; cv = Canvas(n); X, Y = np.meshgrid((np.arange(n)+.5)/n-.5, (np.arange(n)+.5)/n-.42)
+    a, d = np.arctan2(X, Y), np.hypot(X, Y); vein = np.cos(a*7); notch = np.clip((np.abs(a)-2.35)/.79, 0, 1)
+    cv.a[:] = d < (.43+.012*np.cos(a*18))*(1-.72*notch**1.5)
+    col = hexlin('#2f5a2a')*(1-d[..., None])+hexlin('#5f8f45')*d[..., None]*1.3
+    cv.rgb[:] = np.clip(np.where((vein > .985)[..., None], col*1.35, col), 0, 1)
+    cv.nrm[..., 0], cv.nrm[..., 1] = .5*X-.12*np.sin(a*7)*np.cos(a), .5*Y; cv.nrm /= np.linalg.norm(cv.nrm, axis=2)[..., None]
+    return cv.image('ZB_大吴风草_叶')
+
+
+def shoot_texture():
+    """An upright twig from the bottom edge with pairs of golden leaves."""
+    r = rng('金叶枝'); cv = Canvas(256)
+    for x, top in ((.5, .97), (.24, .74), (.77, .82)):
+        cv.leaf(x, 0, math.pi/2, top*.95, .02, hexlin('#8a7a2a'), power=.2)
+        for y in np.arange(.06, top-.12, .085):
+            for side in (-1, 1):
+                c = hexlin('#8f8a1c')*(1-y)+hexlin('#e6c21c')*y
+                cv.leaf(x, y, math.pi/2-side*r.uniform(.5, .85), r.uniform(.15, .2)*(1.1-.35*y), .065, c*r.uniform(.9, 1.08), power=.7)
+        cv.leaf(x, top-.16, math.pi/2, .16, .06, hexlin('#ecca2a'), power=.7)
+    return cv.image('ZB_金叶_枝')
+
+
+def spray_texture():
+    """One hanging twig, root at V = 0, with pairs of small three-part leaves; it repeats along V."""
+    r = rng('垂枝'); n = 256 if DRAFT else 512; cv = Canvas(n, True)
+    for i in range(6):
+        y = (i+.5)/6
+        for s in (-1, 1):
+            for da, L in ((-.55, .2), (.55, .2), (0, .34)):
+                c = hexlin(['#4f7a2c', '#5f8c36', '#77a044'][r.integers(3)])
+                cv.leaf(.5+s*.012, y+.03, math.pi/2-s*(.95+da+r.uniform(-.12, .12)), L*1.2*r.uniform(.85, 1.1), .062, c*r.uniform(.85, 1.1), power=.6)
+        cv.leaf(.5, y-.12, math.pi/2, .3, .035, hexlin('#5d7a34'), power=.15)
+    return cv.image('ZB_垂枝_枝叶')
+
+
+def lawn_textures(key='草坪', base='#3f4d22', greens=('#5f7a30', '#6f8a3a', '#7d9444', '#8f9350', '#56702c'), blades=('#5f7a30', '#7d9444', '#8f9a50')):
+    r = rng(key); n = 512 if DRAFT else 1024
+    cv = Canvas(n, True); cv.rgb[:] = hexlin(base); cv.a[:] = 1
     for i in range(9000 if DRAFT else 20000):
-        c = hexlin(['#5f7a30', '#6f8a3a', '#7d9444', '#8f9350', '#56702c'][r.integers(5)])
+        c = hexlin(greens[r.integers(5)])
         cv.leaf(r.random(), r.random(), r.uniform(0, TAU), r.uniform(.02, .045), .004, c*r.uniform(.8, 1.1), power=.4)
     tuft = Canvas(256)
     for i in range(34):
-        c = hexlin(['#5f7a30', '#7d9444', '#8f9a50'][r.integers(3)])
+        c = hexlin(blades[r.integers(3)])
         tuft.leaf(.5+r.uniform(-.38, .38), 0, math.pi/2+r.uniform(-.35, .35), r.uniform(.5, .97), .045, c, power=.45)
-    return cv.image('ZB_草坪_地面', False), tuft.image('ZB_草坪_草叶')
+    return cv.image(f'ZB_{key}_地面', False), tuft.image(f'ZB_{key}_草叶')
 
 
 # ---------- materials ----------
@@ -195,6 +323,17 @@ def material(name, colour, normal=None, rough=None, mask=False, roughness=.7):
         p.inputs['Thin Wall'].default_value = True; p.inputs['Subsurface Weight'].default_value = .45    # light through the leaves
     m.use_backface_culling = not mask
     return m
+
+
+def plain(key, a, b, along):
+    """A 128 px tile between two colours: streaks along V for wood, bands across it for the trunk wrap."""
+    r = rng(key); n = 128; f = np.fft.fftfreq(n)
+    k = np.hypot(f[None]*(1 if along else .2), f[:, None]*max(along, 1)); k[0, 0] = 1
+    z = np.fft.ifft2(np.fft.fft2(r.normal(size=(n, n)))/(k+.02)).real; z = (z-z.min())/np.ptp(z)
+    if key == '绑带':
+        z = .5*z+.5*(.5+.5*np.sin(TAU*8*np.arange(n)/n))[:, None]
+    px = hexlin(a)*(1-z[..., None])+hexlin(b)*z[..., None]
+    return material(key, make_image(f'ZB_{key}', np.dstack([px, np.ones((n, n))])), roughness=.85)
 
 
 # ---------- meshes ----------
@@ -263,11 +402,11 @@ def sample(co, tri, n, r):
     return a[k]+(b-a)[k]*u[:, None]+(c-a)[k]*v[:, None], N/np.linalg.norm(N, axis=1)[:, None], area.sum()
 
 
-def cards(soup, P, N, size, r, mat, tilt=.5, lift=.12, soft=.75, tint=(.72, 1.18)):
+def cards(soup, P, N, size, r, mat, tilt=.5, lift=.12, soft=.75, tint=(.72, 1.18), hang=False):
     """Cupped four-triangle rosettes lying over the surface."""
     n = len(P); A = N+r.normal(0, tilt, (n, 3)); A /= np.linalg.norm(A, axis=1)[:, None]
     A += N*np.maximum(.45-(A*N).sum(1), 0)[:, None]; A /= np.linalg.norm(A, axis=1)[:, None]      # no leaf faces inwards
-    T = np.cross(A, r.normal(size=(n, 3))); T /= np.linalg.norm(T, axis=1)[:, None]; B = np.cross(A, T)
+    T = np.cross(np.array([0, 0, 1.])+r.normal(0, .15, (n, 3)), A) if hang else np.cross(A, r.normal(size=(n, 3))); T /= np.linalg.norm(T, axis=1)[:, None]; B = np.cross(A, T)
     s = size*r.uniform(.75, 1.2, n)[:, None]
     quad = [(-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5)]
     co = np.stack([P]+[P+s*(x*T+y*B+lift*A) for x, y in quad], 1).reshape(-1, 3)
@@ -369,10 +508,12 @@ def read_image(path, colour):
 def polyplant_materials(name):
     meta = json.loads((RAW/f'{name}.json').read_text(encoding='utf-8')); out = {}
     for m in meta['materials']:
-        maps = {k: read_image(RAW/f"{name}_{m['kind']}_{k}.png", k == 'albedo') for k in m['maps']}
+        if m['kind'] == 'wood' and 'woodFrom' in RECIPES['plants'][name]:
+            out['wood'] = bpy.data.materials[f"ZB_{RECIPES['plants'][name]['woodFrom']}_枝干"]; continue
+        maps = {k: read_image(RAW/f"{name}_{m['kind']}_{k}.png", k == 'albedo') for k in m['maps'] if k != 'orm' or not RECIPES['plants'][name].get('smallMaps')}
         if name == '乔木_粉花树' and m['kind'] == 'foliage':      # jx04: flowers on bare twigs
             maps = dict(zip(('albedo', 'normal'), blossom_texture()))
-        out[m['kind']] = material(f"{name}_{'枝干' if m['kind'] == 'wood' else '叶'}", maps['albedo'], maps.get('normal'), maps.get('orm'), m['kind'] == 'foliage')
+        out[m['kind']] = material(f"{name}_{'枝干' if m['kind'] == 'wood' else '叶'}", maps['albedo'], maps.get('normal'), maps.get('orm'), m['kind'] == 'foliage', .7 if not RECIPES['plants'][name].get('smallMaps') else .85 if m['kind'] == 'wood' else .55)
     return meta, out
 
 
@@ -383,9 +524,17 @@ def polyplant(name, meta, mats, lod):
         turn = lambda a: np.stack([a[:, 0], -a[:, 2], a[:, 1]], 1)
         uv = get('uvs', 2).astype(float); uv[:, 1] = 1-uv[:, 1]
         co, nr, tri = turn(get('positions', 3)), turn(get('normals', 3)), get('indices', 3, np.uint32).astype(int)
-        if g['kind'] == 'foliage':          # a leaf wound against its normal would render black
+        if g['kind'] == 'foliage' or 'woodFrom' in RECIPES['plants'][name]:          # a leaf or thin far twig wound against its normal would render black
             back = (np.cross(co[tri[:, 1]]-co[tri[:, 0]], co[tri[:, 2]]-co[tri[:, 0]])*nr[tri].sum(1)).sum(1) < 0
             tri[back] = tri[back][:, ::-1]
+        if g['kind'] == 'foliage' and 'flowers' in RECIPES['plants'][name]:      # flowers use the lower half of the atlas: turn most back into leaves
+            leaf = np.arange(len(co))
+            while True:
+                low = leaf.copy(); np.minimum.at(low, tri.ravel(), np.repeat(leaf[tri].min(1), 3)); low = low[low]
+                if (low == leaf).all():
+                    break
+                leaf = low
+            green = rng(name).random(len(co))[leaf] > RECIPES['plants'][name]['flowers']; uv = uv.copy(); uv[(uv[:, 1] < .5) & green, 1] += .5
         col = np.ones_like(co) if name == '乔木_粉花树' and g['kind'] == 'foliage' else get('colors', 3)
         s = Soup(); s.add(co, tri, uv, col, nr)
         objs.append(s.object(f"ZB_{name}_LOD{lod}_{'枝干' if g['kind'] == 'wood' else '叶'}", [mats[g['kind']]]))
@@ -465,7 +614,207 @@ def build_own(M):
     out[name] = [leafy(name, *ball((1.3, 1.3, 1.1), (0, 0, 1.95), 20, 12, bump=.07, seed=name), M['深绿'], k, .17, 2.6, .12, .3, stems) for k in (0, 1)]
     out['乔木_造型松'] = [cloud_pine(M, k) for k in (0, 1)]
     out['草坪_1m'] = [lawn(M, k) for k in (0, 1)]
+    out['地被_红叶1m'] = [leafy('地被_红叶1m', *block(1, 1, .4), M['红叶'], k, .1, 2.6, tilt=.6) for k in (0, 1)]
+    out['地被_黄花1m'] = [leafy('地被_黄花1m', *block(1, 1, .32), M['黄绿'], k, .12, 2.2, tilt=.6, extra=flowers(M, '黄花位置', (95, 45)[k], .33, .5)) for k in (0, 1)]
+    out['灌木_红叶丛'] = [leafy('灌木_红叶丛', *ball((.55, .5, .5), (0, 0, .42), low=-.8, bump=.14, seed='红叶丛'), M['红叶'], k, .12, 2.6, .1, tilt=.8) for k in (0, 1)]
+    out['绿篱_高篱1m'] = [leafy('绿篱_高篱1m', *hedge('straight', .9, 1.4), M['深绿'], k, .16, 2.6, .09, tilt=.75) for k in (0, 1)]
+    out['灌木_芭蕉'] = [banana(M, k) for k in (0, 1)]
+    out['灌木_月季红花'] = [rose(M, k) for k in (0, 1)]
+    out['爬藤_墙面'] = [climber(M, k) for k in (0, 1)]
+    out['垂枝_花槽1m'] = [trailing(M, k) for k in (0, 1)]
+    out['盆栽_圆盆'] = [potted(M, k) for k in (0, 1)]
+    out['屋顶_佛甲草1m'] = [lawn(M, k, '屋顶_佛甲草1m', ('佛甲草叶', '佛甲草地')) for k in (0, 1)]
+    out['地被_大吴风草1m'] = [leopard_plant(M, k) for k in (0, 1)]
+    out['地被_金叶1m'] = [leafy('地被_金叶1m', *block(1, 1, .3), M['金叶'], k, .11, 2.2, tilt=.7, extra=tips_over(M, '金叶枝', '金叶枝位', (210, 90)[k], .28, .2, (.17, .24)[k])) for k in (0, 1)]
+    out['地被_窄叶常绿1m'] = [leafy('地被_窄叶常绿1m', *block(1, 1, .46, .12), M['窄叶'], k, .2, 3.4, .1, tilt=.9, extra=whorls(M, k)) for k in (0, 1)]
+    out['地被_草花1m'] = [leafy('地被_草花1m', *block(1, 1, .14, .05), M['绿篱'], k, .1, 1.8, .03, .02, tilt=.6, extra=flowers(M, '草花位置', (210, 100)[k], .17, .53, '草花', (.15, .2)[k])) for k in (0, 1)]
+    for name in ('配件_树撑四脚', '配件_树撑三脚', '配件_树干绑带'):
+        out[name] = [stake(M, name, k) for k in (0, 1)]
     return out
+
+
+def whorls(M, lod):
+    """Narrow-leaved shoot tips standing a little above the mass, so its outline is broken."""
+    def put(s):
+        r = rng('窄叶枝梢'); n = 60 if not lod else 26; P = np.c_[r.uniform(-.46, .46, (n, 2)), r.uniform(.44, .58, n)]
+        N = np.c_[r.normal(0, .45, (n, 2)), np.ones(n)]; N /= np.linalg.norm(N, axis=1)[:, None]
+        for lift in (.45, -.1):
+            cards(s, P, N, .2 if not lod else .28, r, 0, .15, lift, .5)
+    put.mat = M['枝干']
+    return put
+
+
+def flowers(M, seed, n, top, half, key='黄花', size=.13):
+    """Flower clusters laid over the top of a 1 m tile."""
+    def put(s):
+        r = rng(seed); P = np.c_[r.uniform(-half, half, (n, 2)), top+r.uniform(-.02, .05, n)]
+        cards(s, P, np.tile([0, 0, 1.], (n, 1)), size, r, 2, .35, .1, .8, (.9, 1.08))
+    put.mat = M[key]
+    return put
+
+
+def uprights(s, P, h, w, r, mat):
+    """Standing twig cards rooted at P, two skins each like the grass."""
+    n = len(P); a = r.uniform(0, math.pi, n); d = np.stack([np.cos(a), np.sin(a), 0*a], 1); f = np.stack([d[:, 1], -d[:, 0], 0*a], 1)
+    size = r.uniform(.75, 1.15, n)[:, None]; lean = np.c_[r.normal(0, .12, (n, 2))*h, np.full(n, h)]*size
+    co = np.stack([P-d*w*size/2, P+d*w*size/2, P+d*w*size/2+lean, P-d*w*size/2+lean], 1); tint = np.repeat(r.uniform(.85, 1.12, n), 4)[:, None]*np.ones((1, 3))
+    for side, face in ((1, [(0, 1, 2), (0, 2, 3)]), (-1, [(0, 2, 1), (0, 3, 2)])):
+        tri = (np.array(face)[None]+4*np.arange(n)[:, None, None]).reshape(-1, 3)
+        s.add((co+side*.001*f[:, None]).reshape(-1, 3), tri, np.tile([(0, 0), (1, 0), (1, 1), (0, 1)], (n, 1)), tint, np.repeat(side*f*.6+[0, 0, .8], 4, 0), mat)
+
+
+def leopard_plant(M, lod):
+    """Round leaves in a low mass, daisies on bare stalks above them."""
+    name = '地被_大吴风草1m'
+
+    def extra(s):
+        r = rng('大吴风草花茎'); n = 26 if not lod else 13; tips = np.c_[r.uniform(-.46, .46, (n, 2)), r.uniform(.42, .62, n)]
+        for x, y, z in tips:
+            tube(s, [(x*.92, y*.92, .1), (x*.97, y*.97, z*.6), (x, y, z)], [.005, .004, .003], 2, 3)
+        for k in range(3 if not lod else 2):
+            N = np.c_[r.normal(0, .5, (n, 2)), np.full(n, .8)]; N /= np.linalg.norm(N, axis=1)[:, None]
+            cards(s, tips+r.normal(0, .028, (n, 3)), N, .13 if not lod else .17, r, 3, .2, .15, .7, (.94, 1.08))
+    extra.mat = M['芭蕉秆']
+    out = leafy(name, *block(1, 1, .24), (M['圆叶'], M['深绿'][1]), lod, .15, 2.4, .06, tilt=.4, extra=extra)
+    out[0].data.materials.append(M['黄花']); return out
+
+
+def tips_over(M, key, seed, n, z, h, w):
+    """Standing shoots over the top of a 1 m tile."""
+    def put(s):
+        r = rng(seed); uprights(s, np.c_[r.uniform(-.47, .47, (n, 2)), z+r.uniform(-.05, .02, n)], h, w, r, 2)
+    put.mat = M[key]
+    return put
+
+
+def fruits(name, leaves, n, mat, lod):
+    """Small fruit just under outer leaves, at the same places in both levels."""
+    r = rng(name+'果'); co = np.array([v.co for v in leaves.data.vertices]); mid = co.mean(0); d = np.linalg.norm((co-mid)/np.ptp(co, axis=0), axis=1)
+    P = co[(d > np.quantile(d, .5)) & (co[:, 2] < np.quantile(co[:, 2], .85))]; s = Soup(); done = []
+    while len(done) < n:
+        p = P[r.integers(len(P))]
+        if all(np.linalg.norm(p-q) > .3 for q in done):
+            done.append(p); k = r.uniform(.036, .048); t, m = ball((k, k, k*1.15), p-[0, 0, .06], 8 if not lod else 5, 6 if not lod else 4, bump=.03, seed=f'果{len(done)}')
+            s.add(t, m, np.c_[t[:, 0]*6, t[:, 2]*6], np.full((len(t), 3), r.uniform(.85, 1.1)), smooth_normals(t, m), 0)
+    return s.object(f'ZB_{name}_LOD{lod}_果', [mat])
+
+
+def trailing(M, lod):
+    """Twigs that rise from a planter lip and hang over it. X runs along the wall, the wall face is Y = 0, -Y is outside."""
+    name = '垂枝_花槽1m'; r = rng(name); s = Soup()
+    for i in range(76 if not lod else 24):
+        x = r.uniform(-.5, .5); hang = r.uniform(.12, 1.)**1.5 if i % 3 else r.uniform(-.1, .1); out = r.uniform(.06, .42); rise = r.uniform(.06, .36)
+        t = np.linspace(0, 1, 9 if not lod else 5); drift = r.normal(0, .16)
+        y = .16-(out+.16)*np.sin(np.minimum(t*1.5, 1)*math.pi/2); z = rise*np.sin(np.minimum(t*2.2, 1)*math.pi)*1.1-hang*np.maximum(t-.3, 0)**1.35/.7**1.35
+        P = np.c_[x+drift*t, y+r.normal(0, .01, len(t)), z]; L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+        T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; w = .06*(1.7 if lod else 1)
+        for turn in ((0, 1.57) if not lod else (.4,)):
+            A = np.cross(T, [math.sin(turn), .2, math.cos(turn)]); A /= np.maximum(np.linalg.norm(A, axis=1), 1e-6)[:, None]
+            co, tri = grid(np.stack([P-A*w, P+A*w], 1)); N = np.cross(A, T); N = N*np.where((N@[0, -.5, .7])[:, None] < 0, -1, 1); up = np.repeat(1.6*N+[0, -.5, .7], 2, 0)
+            face = np.cross(co[tri[:, 1]]-co[tri[:, 0]], co[tri[:, 2]]-co[tri[:, 0]]); back = (face*up[tri].sum(1)).sum(1) < 0
+            tri = tri.copy(); tri[back] = tri[back][:, ::-1]
+            s.add(co, tri, np.stack([np.tile([0, 1.], len(P)), np.repeat(L/.21+r.random(), 2)], 1), np.full((len(co), 3), r.uniform(.75, 1.15)), up, 0)
+    return [s.object(f'ZB_{name}_LOD{lod}', [M['垂枝']])]
+
+
+def rose(M, lod):
+    """A loose bush with long canes that end in flower clusters."""
+    name = '灌木_月季红花'; r = rng(name); tips = []
+
+    def extra(s):
+        for i in range(11 if not lod else 7):
+            a = 2.4*i; d = np.array([math.cos(a), math.sin(a)]); reach = r.uniform(.12, .5); top = r.uniform(.8, 1.15)
+            tube(s, curve((*d*.08, .1), (*d*reach, top), (*d*.05, .05), 5), np.linspace(.008, .004, 5), 2, 4 if not lod else 3)
+            tips.append((*d*reach, top))
+        P = np.array(tips); n = len(P)
+        for k in range(3 if not lod else 2):
+            Q = P+r.normal(0, .05, (n, 3)); N = np.c_[P[:, :2]*1.2, np.full(n, .7)]+r.normal(0, .25, (n, 3)); N /= np.linalg.norm(N, axis=1)[:, None]
+            cards(s, Q, N, .16, r, 3, .2, .18, .6, (.92, 1.08))
+        leaves = np.concatenate([P*f+r.normal(0, .035, (n, 3)) for f in ((.72, .82, .9) if not lod else (.82,))])
+        cards(s, leaves, np.tile([0, 0, 1.], (len(leaves), 1)), .15, r, 0, .5)
+    extra.mat = M['枝干']
+    out = leafy(name, *ball((.42, .42, .4), (0, 0, .34), low=-.85, bump=.14, seed=name), M['绿篱'], lod, .12, 2., .1, tilt=.8, extra=extra)
+    out[0].data.materials.append(M['月季']); return out
+
+
+def banana(M, lod):
+    """A young plant: slim stem, one rolled leaf, a few arching blades."""
+    name = '灌木_芭蕉'; r = rng(name); s = Soup(); top = 1.35
+    z = np.linspace(0, top, 6); tube(s, np.c_[.03*np.sin(z*2), 0*z, z], np.linspace(.06, .032, 6), 1, 10 if not lod else 5, .4)
+    a, b = (11, 5) if not lod else (6, 3)
+    for i in range(7):
+        rolled = i == 6; turn = 2.4*i; d = np.array([math.cos(turn), math.sin(turn), 0]); L = r.uniform(.95, 1.25)*(.8 if rolled else 1); w = (.05 if rolled else r.uniform(.13, .17))
+        rise = 1.5 if rolled else r.uniform(1.0, 1.35); fall = .15 if rolled else r.uniform(1.2, 1.9)
+        t = np.linspace(0, 1, a); ang = rise-fall*t**1.4; step = L/(a-1); base = np.array([0, 0, top-.12*(i % 3)*(not rolled)])
+        path = base+np.r_[np.zeros((1, 3)), np.cumsum((np.cos(ang)[:-1, None]*d+np.sin(ang)[:-1, None]*[0, 0, 1])*step, 0)]
+        tube(s, path[:3], [.018, .013, .01], 1, 5 if not lod else 3, .4)
+        side = np.array([-d[1], d[0], 0]); up = -np.sin(ang)[:, None]*d+np.cos(ang)[:, None]*[0, 0, 1]; u = np.linspace(-1, 1, b)
+        P = path[:, None]+u[None, :, None]*w*side+np.abs(u)[None, :, None]*w*(.9 if rolled else .3)*up[:, None]
+        co, tri = grid(P); N = np.repeat(up, b, 0)+[0, 0, .3]; face = np.cross(co[tri[:, 1]]-co[tri[:, 0]], co[tri[:, 2]]-co[tri[:, 0]])
+        back = (face*N[tri].sum(1)).sum(1) < 0; tri = tri.copy(); tri[back] = tri[back][:, ::-1]
+        s.add(co, tri, np.stack([np.tile((u+1)/2, a), np.repeat(t, b)], 1), np.full((len(co), 3), r.uniform(.88, 1.1)), N, 0)
+    return [s.object(f'ZB_{name}_LOD{lod}', [M['芭蕉叶'], M['芭蕉秆']])]
+
+
+def climber(M, lod):
+    """Leaves flat on a wall. The wall face is Y = 0 and -Y is outside; origin at the foot of the stem."""
+    name = '爬藤_墙面'; r = rng(name); s = Soup(); n = 620 if not lod else 200
+    stems = [curve((.05*i, -.015, 0), (.17*i+r.uniform(-.08, .08), -.015, 2.45-abs(i)*.4), (.05*i, 0, 0), 9) for i in (-2, -1, 0, 1, 2)]
+    for q in stems:
+        q[1:-1, 0] += r.normal(0, .04, 7); tube(s, q, np.linspace(.012, .004, 9), 1, 4 if not lod else 3)
+    at = np.array([q[k]+(q[k+1]-q[k])*f for q, k, f in ((stems[r.integers(5)], r.integers(8), r.random()) for _ in range(n))])
+    spread = np.interp(at[:, 2], [0, .5, 1.6, 2.6], [.03, .08, .15, .08])
+    P = np.c_[at[:, 0]+r.normal(0, 1, n)*spread, -r.uniform(.02, .09, n), np.maximum(at[:, 2]+r.normal(0, .08, n), .05)]
+    cards(s, P, np.tile([0, -1., 0], (n, 1)), .2*(1 if not lod else 1.6), r, 0, .25, .1, hang=True)
+    part = s.parts[-1]; part[0][:, 1] = np.minimum(part[0][:, 1], -.004); part[0][:, 2] = np.maximum(part[0][:, 2], .005)
+    return [s.object(f'ZB_{name}_LOD{lod}', [M['藤叶'], M['枝干']])]
+
+
+def lathe(soup, prof, mat, sides, flat=False):
+    t = np.linspace(0, TAU, sides+1); prof = np.asarray(prof, float)
+    co, tri = grid(np.stack([np.stack([prof[:, 0]*math.cos(a), prof[:, 0]*math.sin(a), prof[:, 1]], 1) for a in t]))
+    uv = np.stack(np.meshgrid(np.linspace(0, 3, len(prof)), t/TAU*4), -1)[..., ::-1].reshape(-1, 2)
+    n = smooth_normals(co, tri); soup.add(co, tri, uv, np.ones((len(co), 3)), n, mat)
+
+
+def potted(M, lod):
+    name = '盆栽_圆盆'; s = Soup(); r = rng(name)
+    lathe(s, [(.0, .02), (.15, .02), (.16, 0), (.19, .02), (.25, .36), (.28, .37), (.28, .42), (.245, .42), (.235, .36)], 2, 20 if not lod else 10)
+    lathe(s, [(.24, .36), (.12, .38), (0, .385)], 3, 20 if not lod else 10)
+    co, tri = ball((.34, .34, .3), (0, 0, .66), 14, 8, bump=.12, seed=name); shell(s, co, tri, 1, .06 if not lod else .02, .4 if not lod else .9)
+    size = .11*(1 if not lod else 1.5); P, N, area = sample(co, tri, int((3. if not lod else 1.7)*1.2/size**2), r)
+    cards(s, P-N*r.uniform(0, .06, len(P))[:, None], N, size, r, 0, .7)
+    return [s.object(f'ZB_{name}_LOD{lod}', [*M['绿篱'], M['陶盆'], M['盆土']])]
+
+
+def stake(M, name, lod):
+    s = Soup(); k = 8 if not lod else 4
+    if name == '配件_树干绑带':
+        z = np.linspace(0, 1.5, 7); tube(s, np.c_[0*z, 0*z, z], np.linspace(.145, .118, 7), 0, 14 if not lod else 7, .19)
+        return [s.object(f'ZB_{name}_LOD{lod}', [M['绑带']])]
+    legs = 4 if '四脚' in name else 3; top = 1.55 if legs == 4 else 1.45; rad = .035 if legs == 4 else .025; near = .16
+    for i in range(legs):
+        a = TAU*(i+.5)/legs; d = np.array([math.cos(a), math.sin(a)])
+        tube(s, [(*d*.85, 0), (*d*(near+.345), top/2), (*d*near, top)], [rad]*3, 0, k, .25)
+        b = TAU*(i+1.5)/legs; e = np.array([math.cos(b), math.sin(b)]); over = (e-d)*.12       # tie bars cross just below the top
+        tube(s, [(*(d-over)*near, top-.09), (*(d+e)/2*near, top-.09), (*(e+over)*near, top-.09)], [rad*.85]*3, 0, k, .25)
+    return [s.object(f'ZB_{name}_LOD{lod}', [M['杉木杆']])]
+
+
+def whitewash(name, wood, top, mat, lod):
+    """Lime paint as its own object over the lower trunk; hide it for an unpainted tree."""
+    me = wood.data; co = np.array([v.co for v in me.vertices]); nr = np.array([v.normal for v in me.vertices])
+    tri = np.array([p.vertices[:] for p in me.polygons]); low = (co[tri][..., 2].min(1) < top) & (np.hypot(co[tri][..., 0], co[tri][..., 1]).max(1) < .6)
+    tri = tri[low]; co = co+nr*.004
+    # Slide vertices above the line down their own edge, so the paint ends level.
+    for t in tri:
+        lo = t[np.argmin(co[t, 2])]
+        for v in t:
+            if co[v, 2] > top and co[lo, 2] < top:
+                co[v] = co[lo]+(co[v]-co[lo])*(top-co[lo, 2])/(co[v, 2]-co[lo, 2])
+    back = (np.cross(co[tri[:, 1]]-co[tri[:, 0]], co[tri[:, 2]]-co[tri[:, 0]])*nr[tri].sum(1)).sum(1) < 0; tri[back] = tri[back][:, ::-1]
+    s = Soup(); a = np.arctan2(co[:, 1], co[:, 0]); s.add(co, tri, np.c_[a/TAU*2, co[:, 2]/.5], np.ones_like(co), nr, 0)
+    return s.object(f'ZB_{name}_LOD{lod}_刷白', [mat])
 
 
 def cloud_pine(M, lod):
@@ -488,8 +837,8 @@ def cloud_pine(M, lod):
     return [s.object(f'ZB_{name}_LOD{lod}', [M['松针'], M['松皮'], M['松底']])]
 
 
-def lawn(M, lod):
-    name = '草坪_1m'; s = Soup(); r = rng(name)
+def lawn(M, lod, name='草坪_1m', mats=('草叶', '草地')):
+    s = Soup(); r = rng(name)
     P = [(-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0)]
     s.add(P, [(0, 1, 2), (0, 2, 3)], [(x+.5, y+.5) for x, y, _ in P], np.ones((4, 3)), np.tile([0, 0, 1.], (4, 1)), 1)
     if not lod:
@@ -501,7 +850,7 @@ def lawn(M, lod):
         for side, face in ((1, [(0, 1, 2), (0, 2, 3)]), (-1, [(0, 2, 1), (0, 3, 2)])):      # two skins, as in billboard()
             tri = (np.array(face)[None]+4*np.arange(n)[:, None, None]).reshape(-1, 3)
             s.add((co+side*off[:, None]).reshape(-1, 3), tri, np.tile([(0, 0), (1, 0), (1, 1), (0, 1)], (n, 1)), tint, np.repeat(side*off*600+[0, 0, 1.], 4, 0), 0)
-    return [s.object(f'ZB_{name}_LOD{lod}', [M['草叶'], M['草地']])]
+    return [s.object(f'ZB_{name}_LOD{lod}', [M[k] for k in mats])]
 
 
 def own_materials():
@@ -513,6 +862,23 @@ def own_materials():
     M['松针'] = material('松针_针簇', *needle_texture(), mask=True, roughness=.65)
     g, t = lawn_textures()
     M['草地'], M['草叶'] = material('草坪_地面', g[0], roughness=.9), material('草坪_草叶', *t, mask=True, roughness=.8)
+    for key, leaf, tip in (('红叶', '#6a3434', '#b8644c'),):
+        c, d = leaf_textures(key, leaf, tip, None, .5)
+        M[key] = (material(key+'_叶簇', *c, mask=True, roughness=.55), material(key+'_密叶', d[0], roughness=.7))
+    for key, leaf, tip, wide in (('金叶', '#7d8424', '#dcc02a', .42), ('窄叶', '#2c4a2a', '#6f9050', .15)):
+        c, d = leaf_textures(key, leaf, tip, None, wide)
+        M[key] = (material(key+'_叶簇', *c, mask=True, roughness=.5), material(key+'_密叶', d[0], roughness=.7))
+    M['金叶枝'] = material('金叶_枝', *shoot_texture(), mask=True, roughness=.55); M['圆叶'] = material('大吴风草_叶', *round_leaf_texture(), mask=True, roughness=.35)
+    M['草花'] = material('草花_花簇', *bedding_texture(), mask=True, roughness=.6)
+    M['月季'] = material('月季_花簇', *rose_texture(), mask=True, roughness=.5)
+    M['芭蕉叶'] = material('芭蕉_叶', *banana_texture(), mask=True, roughness=.45); M['芭蕉秆'] = plain('芭蕉秆', '#7d8a4a', '#a9a062', 5)
+    M['藤叶'] = material('藤叶_叶簇', *ivy_texture(), mask=True, roughness=.6)
+    M['黄花'] = material('黄花_花簇', *flower_texture(), mask=True, roughness=.6)
+    M['垂枝'] = material('垂枝_枝叶', *spray_texture(), mask=True, roughness=.6)
+    g, t = lawn_textures('佛甲草', '#5e5230', ('#93834a', '#a3925a', '#84803f', '#ab9462', '#7a6e3c'), ('#93834a', '#a89a5e', '#84803f'))
+    M['佛甲草地'], M['佛甲草叶'] = material('佛甲草_地面', g[0], roughness=.95), material('佛甲草_草叶', *t, mask=True, roughness=.85)
+    for key, a, b, along in (('杉木杆', '#7a4c2e', '#a87850', 9), ('绑带', '#1f4a4a', '#356866', 0), ('陶盆', '#5a3226', '#7a4634', 0), ('盆土', '#2e2419', '#463828', 3), ('刷白', '#d9d6cc', '#f0eee6', 3), ('果皮', '#a39a12', '#cfae14', 0)):
+        M[key] = plain(key, a, b, along)
     dark = Canvas(64, True); dark.rgb[:] = hexlin('#2c4028'); dark.a[:] = 1
     M['松底'] = material('松针_底色', dark.image('ZB_松针_底色', False)[0], roughness=.9)
     M['松皮'] = polyplant_materials('材质_松树皮')[1]['wood']
@@ -550,7 +916,16 @@ def build():
             lods.append(billboard(name, lods[0]))
         origin = f"PolyPlant {RECIPES['commit'][:7]}，{meta['latin']}，MIT"
         made[name] = (r['file'], lods, *EVIDENCE[name], origin)
-    M = own_materials(); M['枝干'] = bpy.data.materials['ZB_乔木_羽叶树_枝干']
+    M = own_materials()
+    for name, r in RECIPES['plants'].items():
+        if 'white' in r:
+            for i, objs in enumerate(made[name][1]):
+                objs.append(whitewash(name, objs[0], r['white'], M['刷白'], i))
+        if 'fruit' in r:
+            leaves = made[name][1][0][1]
+            for i, objs in enumerate(made[name][1]):
+                objs.append(fruits(name, leaves, r['fruit'], M['果皮'], i))
+    M['枝干'] = bpy.data.materials['ZB_乔木_羽叶树_枝干']
     for name, lods in build_own(M).items():
         file, *ev = OWN[name]; made[name] = (file, lods, *ev, '自建，scripts/vegetation_assets.py')
     index = []
@@ -571,18 +946,18 @@ def build():
     return index
 
 
-CATALOG = {k: f'7c1f0e5a-0000-4000-8000-00000000000{i}' for i, k in enumerate(('乔木', '灌木', '绿篱', '地被', '观赏草', '草坪'), 1)}
+CATALOG = {k: f'7c1f0e5a-0000-4000-8000-{i:012d}' for i, k in enumerate(('乔木', '灌木', '绿篱', '地被', '观赏草', '草坪', '垂枝', '爬藤', '盆栽', '屋顶', '配件'), 1)}
 
 
 def layout():
     """Show every LOD0 in rows; the asset collections themselves stay at the origin."""
     sc = bpy.context.scene; show = bpy.data.collections.new('陈列'); sc.collection.children.link(show)
-    rows = [[n for n in RECIPES['plants'] if n.startswith('乔木')]+['乔木_造型松', '灌木_圆冠多干'],
-            [n for n in RECIPES['plants'] if n[:3] in ('观赏草', '地被_')]+[n for n in OWN if n not in ('乔木_造型松', '灌木_圆冠多干')]]
-    for y, (row, step) in enumerate(zip(rows, (6.5, 3.2))):
+    names = [n for n in RECIPES['plants'] if n in EVIDENCE]+list(OWN); small = ('垂枝', '爬藤', '盆栽', '屋顶', '配件')
+    rows = [[n for n in names if n.startswith('乔木')], [n for n in names if n[:2] in ('灌木', '绿篱')], [n for n in names if n.split('_')[0] in ('地被', '观赏草', '草坪')], [n for n in names if n[:2] in small]]
+    for y, (row, step) in enumerate(zip(rows, (7.5, 3.6, 2.4, 3.))):
         for x, n in enumerate(row):
             e = bpy.data.objects.new('陈列_'+n, None); e.instance_type = 'COLLECTION'; e.instance_collection = bpy.data.collections[f'ZB_{n}_LOD0']
-            e.location = ((x-(len(row)-1)/2)*step, -9*y, 0); show.objects.link(e)
+            e.location = ((x-(len(row)-1)/2)*step, -7*y, 1.2 if n.startswith('垂枝') else 0); show.objects.link(e)
     bpy.context.view_layer.layer_collection.children['资产'].exclude = True
 
 

@@ -17,7 +17,7 @@
 | 单体模型 | [教学楼](models/blender/Teaching_0_2_4.blend) | 0.2.4 |
 | 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_4_0.blend) | 0.4.0 |
 | 引用的资产 | [教室资产包](models/blender/Classroom_Assets.blend)、[通用课桌椅](models/blender/Classroom_Set.blend) | 不编号 |
-| 植被资产 | [植被资产包](models/vegetation/README.md)，20 项，还没有摆进模型 | 不编号 |
+| 植被资产 | [植被资产包](models/vegetation/README.md)，51 项，还没有摆进模型 | 不编号 |
 | 配套资产 | [构件库](models/blender/STREAM_Modules_V6_9.blend)、[glTF](models/export/V6_9/index.json)、[摆放表](models/export/V6_9/placements.csv) | V6.9 |
 | 配套资产 | [引擎贴图清单](models/textures/V6_9_2/materials.json)，部分贴图指向 `V6_9` 和 `V6_9_1` | V6.9.2 |
 
@@ -125,9 +125,9 @@ foreach ($p in 'compare','faces','openings') { & $blender @flags -P scripts/audi
 
 ## 植被资产包
 
-[说明和清单](models/vegetation/README.md) · [Vegetation_Assets.blend](models/vegetation/Vegetation_Assets.blend) · [组合示意](previews/Vegetation_Assets/Scene_Bed.jpg)
+[说明和清单](models/vegetation/README.md) · [Vegetation_Assets.blend](models/vegetation/Vegetation_Assets.blend) · 组合示意 [院子](previews/Vegetation_Assets/Scene_Bed.jpg)、[步道](previews/Vegetation_Assets/Scene_Path.jpg)、[花园](previews/Vegetation_Assets/Scene_Garden.jpg) · [全部一览](previews/Vegetation_Assets/Overview.jpg)
 
-7 种树、3 种灌木、3 段绿篱、3 种地被、3 种观赏草和草坪，各有 LOD0 与 LOD1。树和观赏草由 PolyPlant（MIT）生成，其余自建。树种没有核实，还没有摆进单体和全校模型。
+17 种树、10 种灌木、4 种绿篱、9 种地被、3 种观赏草、草坪和屋顶佛甲草，以及垂枝花槽、爬藤、盆栽、树撑和树干绑带，共 51 项，各有 LOD0 与 LOD1。树和观赏草由 PolyPlant（MIT）生成，其余自建。树种没有核实，还没有摆进单体和全校模型。
 
 ## 教室资产包
 

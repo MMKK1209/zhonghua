@@ -47,9 +47,13 @@ def pair(name):
     cols = [bpy.data.collections[f'ZB_{name}_LOD{i}'] for i in (0, 1)]
     pts = [v.co for o in cols[0].objects for v in o.data.vertices]
     w = max(max(abs(p.x), abs(p.y)) for p in pts)*2; h = max(p.z for p in pts)
-    d = max(w*1.12, .9)
+    d = max(w*1.12, .9); lift = 1.3 if name.startswith('垂枝') else 0; h += lift
+    wall = {'垂枝_花槽1m': (.3, 1.3), '爬藤_墙面': (.1, 2.9)}.get(name)      # these two hang on something
+    if wall:
+        me = bpy.data.meshes.new('摆_墙'); y, top = wall; me.from_pydata([(x, b, c) for x in (-1.6, 1.6) for b in (0, y) for c in (0, top)], [], [(0, 4, 5, 1), (1, 5, 7, 3), (0, 1, 3, 2), (4, 6, 7, 5)])
+        sc.collection.objects.link(bpy.data.objects.new('摆_墙', me))
     for i in (0, 1):
-        put(f'{name}_LOD{i}', ((i-.5)*d, 0, 0), .35)
+        put(f'{name}_LOD{i}', ((i-.5)*d, 0, lift), 0 if wall else .35)
     r = max(2*d, h*1.55)*1.12
     shoot(f'{V.OWN[name][0] if name in V.OWN else V.RECIPES["plants"][name]["file"]}.jpg', (r*.12, -r*1.5, max(1.2, h*.45+r*.18)), (0, 0, h*.47), 50, 960, 620); clear()
 
@@ -77,10 +81,50 @@ def bed():
     shoot('Scene_Bed.jpg', (-.6, -5.6, 1.75), (0, 3, 1.75), 26, 1440, 960); clear()
 
 
+def path():
+    """Trees, stakes and shrubs like photos 560B and xhs_07. Not a survey either."""
+    r = V.rng('步道')
+    for x in range(-9, 10):
+        for y in range(-3, 15):
+            put('草坪_1m_LOD0', (x, y, 0), math.pi/2*r.integers(4))
+    for x, y, turn in ((-4.2, 3, 0.), (-4.9, 8.5, 2.)):
+        put('乔木_香樟_LOD0', (x, y, 0), turn); put('配件_树撑四脚_LOD0', (x, y, 0), .4); put('配件_树干绑带_LOD0', (x, y, 0))
+    put('乔木_操场绿荫树_LOD0', (3.2, 5.5, 0), 1.); put('乔木_操场绿荫树秋色_LOD0', (6.8, 11, 0), 3.); put('乔木_银杏_LOD0', (.4, 12.5, 0))
+    for i in range(3):
+        for j in range(5):
+            put('地被_红叶1m_LOD0', (-6.6+i, 1+j, 0), math.pi/2*r.integers(4)) if i < 2 else None
+    for i in range(6):
+        put('地被_黄花1m_LOD0', (2.2+i, 8.2, 0), math.pi/2*r.integers(4))
+    for i in range(8):
+        put('绿篱_高篱1m_LOD0', (-8+i, 13.5, 0))
+    put('灌木_芭蕉_LOD0', (-1.7, 6.5, 0)); put('灌木_芭蕉_LOD0', (-.8, 7.4, 0), 2., .8); put('灌木_红叶丛_LOD0', (4.9, 2.6, 0))
+    for x, y in ((1.7, 1.4), (2.6, 1.9), (2.2, 2.6)):
+        put('灌木_月季红花_LOD0', (x, y, 0), x*3)
+    put('灌木_大叶丛_LOD0', (-2.4, 1.6, 0)); put('灌木_大叶丛_LOD0', (-3.1, .9, 0), 2.)
+    shoot('Scene_Path.jpg', (-.4, -5.2, 1.7), (-.2, 4, 2.1), 25, 1440, 960); clear()
+
+
+def garden():
+    """The 13 plants added last, grouped like photo jx03 with tiles of the new covers in front. Not a survey."""
+    r = V.rng('院子')
+    for x in range(-10, 11):
+        for y in range(-3, 15):
+            put('草坪_1m_LOD0', (x, y, 0), math.pi/2*r.integers(4))
+    put('乔木_乌桕红叶_LOD0', (.2, 7, 0), .6); put('乔木_枇杷_LOD0', (-4, 6.2, 0)); put('乔木_黄果树_LOD0', (4.2, 6.6, 0), 1.); put('乔木_银杏秋色_LOD0', (8.2, 12, 0))
+    put('乔木_垂柳_LOD0', (-8.6, 12.5, 0)); put('乔木_紫薇_LOD0', (7, 6.4, 0)); put('灌木_散枝丛_LOD0', (-7, 5, 0)); put('灌木_苏铁_LOD0', (2.5, 3.4, 0), 1.)
+    for x, y in ((-2.4, 3.1), (-1.5, 3.5), (-3.3, 3.4)):
+        put('灌木_杜鹃_LOD0', (x, y, 0), x*5)
+    for i, name in enumerate(('地被_窄叶常绿1m', '地被_草花1m', '地被_大吴风草1m', '地被_金叶1m')):
+        for x in range(2):
+            for y in range(2):
+                put(name+'_LOD0', (-3.6+2.1*i+x, .4+y, 0), math.pi/2*r.integers(4))
+    shoot('Scene_Garden.jpg', (-.3, -5.4, 1.9), (0, 4, 2.2), 25, 1440, 960); clear()
+
+
 if __name__ == '__main__':
     names = [c.name[3:-5] for c in bpy.data.collections if c.name.startswith('ZB_') and c.name.endswith('_LOD0')]
     # "1/2" and "2/2" split the work between two Blenders.
     if only and '/' in only[0]:
-        k, n = map(int, only[0].split('/')); only = names[k-1::n]+(['组合'] if k == n else [])
-    for name in only or names+['组合']:
-        bed() if name == '组合' else pair(name)
+        k, n = map(int, only[0].split('/')); only = names[k-1::n]+(['组合', '步道', '院子'] if k == n else [])
+    for name in only or names+['组合', '步道', '院子']:
+        {'组合': bed, '步道': path, '院子': garden}.get(name, lambda: pair(name))()
