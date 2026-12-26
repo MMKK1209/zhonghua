@@ -5,11 +5,13 @@
 - **原文保留。** 各节从 README 原样移来，文中的“本版”“本轮”“待核”都指当时的状态。旧验收记录里写的“命令见 README”，对应的命令也在这里。
 - **照片和图纸来源仍然有效。** 建模前核对依据时，各节列出的网址和资料都要查。
 - **不要直接运行旧构建命令。** 它们会覆盖旧模型和旧报告。
+- **全校 0.3.5 的命令**里“上一节”指教学楼 0.2.4，仍在 README。
 - **全校 0.1.1 的命令**用到 `$blender` 和 `$flags`，取值与下面全校 0.1.0 一节相同。
 - **新增内容放最上面。** README 写入新版本时，被取代的说明移到目录之后的第一节，并在目录顶部加一行。
 
 ## 目录
 
+- [全校 0.3.5 · 换入教学楼 0.2.4](#全校-035--换入教学楼-024)
 - [教学楼 0.2.3 · 门窗上沿按实景，64 间教室内饰](#教学楼-023--门窗上沿按实景64-间教室内饰)
 - [全校 0.3.4 · 换入教学楼 0.2.3](#全校-034--换入教学楼-023)
 - [教学楼 0.2.2 · 桌椅北移、饮水间台阶和地面](#教学楼-022--桌椅北移饮水间台阶和地面)
@@ -53,6 +55,21 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 全校 0.3.5 · 换入教学楼 0.2.4
+
+[全校](models/blender/Zhonghua_Yuhua_0_3_5.blend) · [待核清单](previews/Campus_0_3_5/pending.csv) · [验收记录](previews/Campus_0_3_5/regression.txt)
+
+从 0.3.4 增量构建。教学楼换成 0.2.4，场地里两个院子原来的平地挖开，由教学楼单体的院子接上。南院西侧到西环路之间原来是一条坡地，卫星影像里铺装一直铺到路边，这一条（134 m²）也改由院子接上，边缘比外侧高 0.2 至 0.55 m。STREAM、行政楼和其余场地没有改。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_3_5.blend'
+& $blender -b @flags -P scripts/campus_0_3_5.py
+foreach ($k in 'ground','seam','stream','admin','walk','diff','keep','teaching') { & $blender -b $model @flags -P scripts/audit_campus_0_3_5.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+```
+
+`$blender` 和 `$flags` 与上一节相同。
 
 ## 教学楼 0.2.3 · 门窗上沿按实景，64 间教室内饰
 
