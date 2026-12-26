@@ -1344,6 +1344,174 @@
     ]
   },
   {
+    "name": "草坪_长草1m",
+    "file": "Lawn_Long_1m",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx34 南院水池边（2024-12）、xhs_07 步道左侧（2025-05）没修剪的草",
+    "confidence": "外形中",
+    "unverified": "草种没有核实；草高 7–13 cm 为目测",
+    "lods": [
+      {
+        "triangles": 1922,
+        "size": [
+          1.115,
+          1.137,
+          0.13
+        ],
+        "glb": "glb/Lawn_Long_1m_LOD0.glb"
+      },
+      {
+        "triangles": 2,
+        "size": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "glb": "glb/Lawn_Long_1m_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "草坪_半黄1m",
+    "file": "Lawn_Yellowing_1m",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "dy01、dy02、dy04 器械区和跑道西侧草地（2024-12）",
+    "confidence": "颜色中",
+    "unverified": "只有航拍，黄绿比例为目测",
+    "lods": [
+      {
+        "triangles": 1202,
+        "size": [
+          1.049,
+          1.049,
+          0.042
+        ],
+        "glb": "glb/Lawn_Yellowing_1m_LOD0.glb"
+      },
+      {
+        "triangles": 2,
+        "size": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "glb": "glb/Lawn_Yellowing_1m_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "草坪_稀疏1m",
+    "file": "Lawn_Worn_1m",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "xhs_07 操场西南树下（2025-05）、stream_40 北花园（2022）露土的草地",
+    "confidence": "外形中",
+    "unverified": "露土的位置和大小为推定；和普通草坪混铺",
+    "lods": [
+      {
+        "triangles": 958,
+        "size": [
+          1.044,
+          1.052,
+          0.042
+        ],
+        "glb": "glb/Lawn_Worn_1m_LOD0.glb"
+      },
+      {
+        "triangles": 2,
+        "size": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "glb": "glb/Lawn_Worn_1m_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "草坪_落叶1m",
+    "file": "Lawn_Leaves_1m",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx34、jx20 南院草坪上的零星落叶（2024-12）",
+    "confidence": "外形中",
+    "unverified": "落叶数量为目测；和普通草坪混铺",
+    "lods": [
+      {
+        "triangles": 1306,
+        "size": [
+          1.039,
+          1.053,
+          0.073
+        ],
+        "glb": "glb/Lawn_Leaves_1m_LOD0.glb"
+      },
+      {
+        "triangles": 2,
+        "size": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "glb": "glb/Lawn_Leaves_1m_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "草坪_厚落叶1m",
+    "file": "Lawn_Litter_1m",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "dy02、dy04 器械区和步道边树下的落叶层（2024-12）",
+    "confidence": "颜色中，外形低",
+    "unverified": "只有航拍，叶形和厚度为推定",
+    "lods": [
+      {
+        "triangles": 1162,
+        "size": [
+          1.073,
+          1.089,
+          0.074
+        ],
+        "glb": "glb/Lawn_Litter_1m_LOD0.glb"
+      },
+      {
+        "triangles": 2,
+        "size": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "glb": "glb/Lawn_Litter_1m_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "草坪_圆叶1m",
+    "file": "Lawn_Broadleaf_1m",
+    "origin": "自建，scripts/vegetation_assets.py",
+    "basis": "jx03 国际部院子汀步两侧的矮草皮（2026-11）",
+    "confidence": "颜色中，草种低",
+    "unverified": "像马蹄金或白三叶，没有近照确认",
+    "lods": [
+      {
+        "triangles": 1402,
+        "size": [
+          1.089,
+          1.103,
+          0.098
+        ],
+        "glb": "glb/Lawn_Broadleaf_1m_LOD0.glb"
+      },
+      {
+        "triangles": 2,
+        "size": [
+          1.0,
+          1.0,
+          0.0
+        ],
+        "glb": "glb/Lawn_Broadleaf_1m_LOD1.glb"
+      }
+    ]
+  },
+  {
     "name": "配件_树撑四脚",
     "file": "Stake_Four",
     "origin": "自建，scripts/vegetation_assets.py",

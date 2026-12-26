@@ -4,7 +4,7 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。全校模型从 0.1.0 起独立编号，引用最新的 STREAM 单体；没有改动 STREAM 时不出新单体。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.1，教学楼单体是 0.2.4，全校是 0.4.0（内放教学楼 0.2.4 和操场）。STREAM 四层和通用资产已完成，教学楼 65 间教室都有内饰，南北两个院子已建好。全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场、食堂前走道和操场（主席台未做，小花园粗略）。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.1，教学楼单体是 0.2.4，食堂体育馆单体是 0.2.0，全校是 0.5.1。STREAM 四层和通用资产已完成，教学楼 65 间教室都有内饰，南北两个院子已建好。全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场、食堂前走道、食堂体育馆外观和一、二层餐厅室内、食堂西北角的新电梯、主席台和操场（小花园没有地面照片）。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
 
 本文件只写现行版本。以前版本的改动、照片和图纸来源、构建命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
@@ -15,13 +15,14 @@
 | 单体模型 | [STREAM 学习中心](models/blender/STREAM_V6_9_4.blend) | V6.9.4 |
 | 单体模型 | [行政楼](models/blender/Admin_0_2_1.blend) | 0.2.1 |
 | 单体模型 | [教学楼](models/blender/Teaching_0_2_4.blend) | 0.2.4 |
-| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_4_0.blend) | 0.4.0 |
+| 单体模型 | [食堂体育馆](models/blender/Canteen_0_2_0.blend) | 0.2.0 |
+| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_5_1.blend) | 0.5.1 |
 | 引用的资产 | [教室资产包](models/blender/Classroom_Assets.blend)、[通用课桌椅](models/blender/Classroom_Set.blend) | 不编号 |
-| 植被资产 | [植被资产包](models/vegetation/README.md)，51 项，还没有摆进模型 | 不编号 |
+| 植被资产 | [植被资产包](models/vegetation/README.md)，57 项，还没有摆进模型 | 不编号 |
 | 配套资产 | [构件库](models/blender/STREAM_Modules_V6_9.blend)、[glTF](models/export/V6_9/index.json)、[摆放表](models/export/V6_9/placements.csv) | V6.9 |
 | 配套资产 | [引擎贴图清单](models/textures/V6_9_2/materials.json)，部分贴图指向 `V6_9` 和 `V6_9_1` | V6.9.2 |
 
-四个模型的贴图都已内嵌，不链接外部 `.blend`。配套资产没有更新的版本，仍在使用，制作说明见旧版文档的 [V6.9](PREVIOUS_VERSIONS.md#stream-v69--四层交界收尾实景陈设与通用资产) 和 [V6.9.2](PREVIOUS_VERSIONS.md#stream-v692--外立面校正与南门厅平顶) 两节。
+五个模型的贴图都已内嵌，不链接外部 `.blend`。配套资产没有更新的版本，仍在使用，制作说明见旧版文档的 [V6.9](PREVIOUS_VERSIONS.md#stream-v69--四层交界收尾实景陈设与通用资产) 和 [V6.9.2](PREVIOUS_VERSIONS.md#stream-v692--外立面校正与南门厅平顶) 两节。
 
 ## 教学楼 0.2.4 · 南北两个院子
 
@@ -62,43 +63,83 @@ python scripts/compare_teaching_0_2_4.py
 
 构建是增量的，读 `Teaching_0_2_3.blend`。
 
-## 全校 0.4.0 · 操场
+## 食堂体育馆 0.2.0 · 餐厅室内、楼梯和红色楼梯
 
-[全校](models/blender/Zhonghua_Yuhua_0_4_0.blend) · **[前后对照](previews/Campus_0_4_0/compare.html)** · [待核清单](previews/Campus_0_4_0/pending.csv) · [验收记录](previews/Campus_0_4_0/regression.txt) · [照片比对](previews/Campus_0_4_0/measure.csv)
+[单体](models/blender/Canteen_0_2_0.blend) · **[前后对照](previews/Canteen_0_2_0/compare.html)** · [待核清单](previews/Canteen_0_2_0/pending.csv) · [验收记录](previews/Canteen_0_2_0/regression.txt) · [照片比对](previews/Canteen_0_2_0/measure.csv)
 
-| 从西南看全场 | 平台往西南，与照片同机位 |
+| 一层餐厅 | 打饭窗口 |
 | --- | --- |
-| ![从西南俯看操场](previews/Campus_0_4_0/after_Aerial.jpg) | ![从平台往西南看草坪和球网](previews/Campus_0_4_0/after_PhotoStairsWest.jpg) |
+| ![红椅为主，北边几排灰椅](previews/Canteen_0_2_0/after_Hall1South.jpg) | ![号牌、点餐机和菜单屏](previews/Canteen_0_2_0/after_Serve1.jpg) |
 
-从 0.3.5 增量构建，操场直接建在全校里，没有单体。STREAM、行政楼、教学楼没有改。
+从 0.1.0 增量构建。外观、屋面和走道的做法没有变，见 [0.1.0 的说明](PREVIOUS_VERSIONS.md#食堂体育馆-010--外观屋面和西侧走道)。
 
 | 内容 | 做法 | 依据 |
 | --- | --- | --- |
-| 跑道 | 8 道，每道 1.22 m，外圈半径 48.0 m，内侧排水缝，沙坑 | 总平面；外圈和东直道由照片核对 |
-| 足球场 | 人造草 73.6 × 97.2 m，场线 93.8 × 68 m，23 条深浅带；南端大门一副，东西两侧小门各两副 | 2025-06 卫星影像，2025 至 2026 年照片 |
-| 网球场 | 标准场地，顶棚 37.6 × 18.4 m、檐高 6.0 m，围网高 4 m，两只蓝色储物箱 | 照片反算；脊高、榀数、门洞为推定 |
-| 篮球场 | 六片对齐，端线 x = -14.0 和 10.7；篮球架 12 个，球场灯 10 根 | 总平面，照片核对 |
-| 球网 | 北半圆排球网两副、羽毛球网两副，另画四片羽毛球场线 | 照片反算，误差约 1 m |
-| 灯 | 高杆灯三座，高 20 m；西南角园林高杆灯一座 | 照片，部分柱脚被挡 |
-| 器械区、步道 | 西北角天梯、肋木、高低杠、说明牌；跑道西侧步道 | 影像定位置，照片定样式 |
-| 小花园 | **粗略。** 低 1.5 m，只有铺地、种植池土面、坡道和高差 | 影像和用户说明，没有地面照片 |
+| 桌椅 | 每层 237 组、948 座，与平面上“可容纳 948 人”相符；一层红椅为主、北边六排灰椅，二层全灰 | 二层平面，2026-09 至 10 的照片 |
+| 餐厅 | 木纹地砖，柱和墙下截灰砖、上截白，东西向条形格栅吊顶，条形灯、四向风口、电视 | 照片 |
+| 打饭窗口 | 每层 28 个：石材台面、深棕窗框、号牌、点餐机，上面是菜单屏和竖格片；窗内有工作台 | 照片，位置按平面 |
+| 隔墙和门 | 厨房、库房、卫生间、机房、教师餐厅按平面，门都关着 | 平面，用户定的范围 |
+| 室内楼梯 | 西北、西南、东北三部从一层到三层，后勤一部到二层；级高 0.15 m | 平面，用户说明 |
+| 一层西门 | 北边第二跨由窗改成门；南门往北移约 2 m | 用户说明，2022 和 2026-05 照片 |
+| 红色楼梯 | 走道南端，冲孔网栏板和围挡、不锈钢扶手、上段 14 级、平台、下段 4 级 | 2026-05-09 正面照 |
 
-- **没做。** 主席台的膜顶、看台和旗杆（用户定这一版不做），校园围栏，植物，垫子和锥桶，跑道起终点标记，足球场上横向小场地的细线。
-- **与图纸不同。** 总平面的足球场长 105 m，西南角是两片网球场，都已按实景改。
-- **怎么改。** 平面数据都在 `scripts/field_plan_0_4_0.py`，改完再重建。画线是地面的分区，不是另叠一层，所以没有闪面。
-- **命名。** 地面是 `场地_操场_…`，共 10 个；立着的构件是 `CC_…`，共 58 个，在集合 `操场` 里。同类构件共用网格。
+- **推定。** 一层布局照二层；二层椅子颜色只有一张照片；两层窗口做成一样；净高约 3.3 m 由窗顶推得；灯、风口、电视的数量；四部室内楼梯的样式；三层两处楼梯间的墙和门。
+- **按用户说明没有做。** 两处餐具回收（现实没有，并入餐厅，空着）、灯笼。
+- **没做。** 厨房、卫生间、机房、教师餐厅的内部陈设，训练馆和风雨操场室内，植物。
+- **红色楼梯的尺寸。** 照片反算的结果比图上标高大约 9%，原因没有查清，已按标高差收回，水平误差约 0.4 m。
+- **怎么改。** 室内数据在 `scripts/canteen_rooms_0_2_0.py`，外观数据仍在 `scripts/canteen_plan.py`。新对象在集合 `SG_室内` 里，前缀 `SG_1F_`、`SG_2F_`、`SG_3F_`、`SG_楼梯_`。桌椅共用两份网格，单独改某一组前先设为单一用户。
+
+照片来源见仓库外的 `D:\zhzx\references\食堂体育馆\来源索引.md`，机位在 [photo_cameras_canteen_0_2_0.py](scripts/photo_cameras_canteen_0_2_0.py)。
 
 ```powershell
-$model = 'models/blender/Zhonghua_Yuhua_0_4_0.blend'
-& $blender -b @flags -P scripts/campus_0_4_0.py
-foreach ($k in 'ground','seam','stream','admin','walk','diff','keep','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_4_0.py -- $k }
-foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
-python scripts/photo_field_0_4_0.py
-& $blender -b $model @flags -P scripts/preview_campus_0_4_0.py -- previews/Campus_0_4_0 after
-python scripts/compare_campus_0_4_0.py
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$canteen = 'models/blender/Canteen_0_2_0.blend'
+& $blender -b @flags -P scripts/canteen_0_2_0.py
+foreach ($k in 'mesh','faces','indoor','room','diff') { & $blender -b $canteen @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+python scripts/measure_canteen_0_2_0.py
+python scripts/pending_canteen_0_2_0.py
+& $blender -b $canteen @flags -P scripts/preview_canteen_0_2_0.py -- previews/Canteen_0_2_0 after
+python scripts/compare_canteen_0_2_0.py
 ```
 
-`$blender` 和 `$flags` 与上一节相同。
+构建读 `Canteen_0_1_0.blend`，另从 `Teaching_0_2_4.blend` 和 `STREAM_V6_9_4.blend` 取材质。
+
+## 全校 0.5.1 · 新电梯和红色楼梯脚下
+
+[全校](models/blender/Zhonghua_Yuhua_0_5_1.blend) · **[前后对照](previews/Campus_0_5_1/compare.html)** · [待核清单](previews/Campus_0_5_1/pending.csv) · [验收记录](previews/Campus_0_5_1/regression.txt)
+
+| 食堂西北角的新电梯 | 走道南端的红色楼梯 |
+| --- | --- |
+| ![蓝色玻璃井道](previews/Campus_0_5_1/after_LiftSW.jpg) | ![冲孔网栏板、石台和毛石挡墙](previews/Campus_0_5_1/after_RedFoot.jpg) |
+
+从 0.5.0 增量构建，换入食堂 0.2.0。STREAM、行政楼、教学楼、操场构件和主席台没有改。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 新电梯 | 在 34.60 走道南侧，西面宽 2.06 m，玻璃顶 38.02，顶帽 39.19；停 25.60、29.60、34.60 三层，门朝北 | 2026-11-26 跑操视频反算，误差约 0.3 m；停层和朝向是用户说明 |
+| 二层小平台 | 5.2 × 3.2 m，接 29.60 平台 | 推定，照片里被树挡住 |
+| 三层门口 | 走道南侧花槽断开 2.7 m，加横条雨棚 | 视频看得到横条，尺寸为推定 |
+| 楼梯脚下 | 高 0.31 m 的石台、西边三小级，毛石挡墙和花坛土面，花不建 | 2026-05-09 正面照 |
+| 食堂楼体里的坡地 | 0.5.0 里东墙以内约 0.8 m 和后勤楼梯间还留着外面的坡地，沿墙厚切开，降到 25.60 | 改正 |
+
+- **推定。** 电梯东西向按看得到的 3.2 m 做；2 m 以下、东面和北面没有照片。
+- **STREAM 的四个核图线对象**（`ST_*F_图示_外缘剖切线`）没有跟着平移，正好落在食堂一层，在全校里把它们的集合隐藏了，对象没有动。
+- **没做。** 过街天桥、校园围栏、植物，楼梯南边的一段矮墙。
+- **怎么改。** 数据在 `scripts/campus_0_5_1.py` 开头。新构件前缀 `CC_电梯_食堂西北_`、`CC_红色楼梯_`，共 6 个。
+
+主席台见 [0.5.0 的说明](PREVIOUS_VERSIONS.md#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](PREVIOUS_VERSIONS.md#全校-042--球场改长跑道红边和高杆灯)。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_5_1.blend'
+& $blender -b @flags -P scripts/campus_0_5_1.py
+foreach ($k in 'ground','seam','stream','admin','walk','diff','keep','teaching','canteen','mesh','field','lift') { & $blender -b $model @flags -P scripts/audit_campus_0_5_1.py -- $k }
+foreach ($k in 'mesh','faces','walk','rail','indoor') { & $blender -b $model @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+& $blender -b $model @flags -P scripts/preview_campus_0_5_1.py -- previews/Campus_0_5_1 after
+& $blender -b $model @flags -P scripts/photo_cameras_canteen_0_2_0.py -- previews/Campus_0_5_1 after
+python scripts/compare_campus_0_5_1.py
+```
 
 ## STREAM V6.9.4 · 西山墙五处连桥门
 
@@ -125,9 +166,9 @@ foreach ($p in 'compare','faces','openings') { & $blender @flags -P scripts/audi
 
 ## 植被资产包
 
-[说明和清单](models/vegetation/README.md) · [Vegetation_Assets.blend](models/vegetation/Vegetation_Assets.blend) · 组合示意 [院子](previews/Vegetation_Assets/Scene_Bed.jpg)、[步道](previews/Vegetation_Assets/Scene_Path.jpg)、[花园](previews/Vegetation_Assets/Scene_Garden.jpg) · [全部一览](previews/Vegetation_Assets/Overview.jpg)
+[说明和清单](models/vegetation/README.md) · [Vegetation_Assets.blend](models/vegetation/Vegetation_Assets.blend) · 组合示意 [院子](previews/Vegetation_Assets/Scene_Bed.jpg)、[步道](previews/Vegetation_Assets/Scene_Path.jpg)、[花园](previews/Vegetation_Assets/Scene_Garden.jpg)、[草坪](previews/Vegetation_Assets/Scene_Lawns.jpg) · [全部一览](previews/Vegetation_Assets/Overview.jpg)
 
-17 种树、10 种灌木、4 种绿篱、9 种地被、3 种观赏草、草坪和屋顶佛甲草，以及垂枝花槽、爬藤、盆栽、树撑和树干绑带，共 51 项，各有 LOD0 与 LOD1。树和观赏草由 PolyPlant（MIT）生成，其余自建。树种没有核实，还没有摆进单体和全校模型。
+17 种树、10 种灌木、4 种绿篱、9 种地被、3 种观赏草、7 种草坪、屋顶佛甲草，以及垂枝花槽、爬藤、盆栽、树撑和树干绑带，共 57 项，各有 LOD0 与 LOD1。树和观赏草由 PolyPlant（MIT）生成，其余自建。树种没有核实，还没有摆进单体和全校模型。
 
 ## 教室资产包
 

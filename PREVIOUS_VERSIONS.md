@@ -5,12 +5,17 @@
 - **原文保留。** 各节从 README 原样移来，文中的“本版”“本轮”“待核”都指当时的状态。旧验收记录里写的“命令见 README”，对应的命令也在这里。
 - **照片和图纸来源仍然有效。** 建模前核对依据时，各节列出的网址和资料都要查。
 - **不要直接运行旧构建命令。** 它们会覆盖旧模型和旧报告。
-- **全校 0.3.5 的命令**里“上一节”指教学楼 0.2.4，仍在 README。
+- **全校 0.4.2、0.4.1、0.4.0 和 0.3.5 的命令**里“上一节”指教学楼 0.2.4，仍在 README。
 - **全校 0.1.1 的命令**用到 `$blender` 和 `$flags`，取值与下面全校 0.1.0 一节相同。
 - **新增内容放最上面。** README 写入新版本时，被取代的说明移到目录之后的第一节，并在目录顶部加一行。
 
 ## 目录
 
+- [食堂体育馆 0.1.0 · 外观、屋面和西侧走道](#食堂体育馆-010--外观屋面和西侧走道)
+- [全校 0.5.0 · 食堂体育馆和主席台](#全校-050--食堂体育馆和主席台)
+- [全校 0.4.2 · 球场改长、跑道红边和高杆灯](#全校-042--球场改长跑道红边和高杆灯)
+- [全校 0.4.1 · 篮球架、小花园和操场四角](#全校-041--篮球架小花园和操场四角)
+- [全校 0.4.0 · 操场](#全校-040--操场)
 - [全校 0.3.5 · 换入教学楼 0.2.4](#全校-035--换入教学楼-024)
 - [教学楼 0.2.3 · 门窗上沿按实景，64 间教室内饰](#教学楼-023--门窗上沿按实景64-间教室内饰)
 - [全校 0.3.4 · 换入教学楼 0.2.3](#全校-034--换入教学楼-023)
@@ -55,6 +60,203 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 食堂体育馆 0.1.0 · 外观、屋面和西侧走道
+
+[单体](models/blender/Canteen_0_1_0.blend) · **[同机位预览](previews/Canteen_0_1_0/compare.html)** · [待核清单](previews/Canteen_0_1_0/pending.csv) · [验收记录](previews/Canteen_0_1_0/regression.txt) · [照片比对](previews/Canteen_0_1_0/measure.csv)
+
+| 东北角，与航拍同机位 | 南面，与全景同机位 |
+| --- | --- |
+| ![七个凸窗、白框和锯齿屋面](previews/Canteen_0_1_0/after_PhotoCAir.jpg) | ![斜墙、凹廊和光伏板](previews/Canteen_0_1_0/after_PhotoCSouth.jpg) |
+
+第一版单体，从零构建。含北段食堂、中间门厅、南段训练馆的外观和屋面，西侧二层走道、柱廊和台阶。窗后只有楼板、柱子和墙，餐厅室内放到 0.2.0。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 平面 | 轴网、外墙、门窗、走道、台阶 | 食堂体育馆二层平面，按标注的轴距配准 |
+| 高度 | 白框 38.25 至 48.65，灰砖盒 33.60 至 46.30，训练馆顶 43.05，走道 30.20 和 28.70 | 四张 2022 年照片联合平差；总高与总平面 H = 22.9 相符 |
+| 上部体量 | 比二层外墙往西挑出 1.8 m | 平面虚线，照片拟合也支持 |
+| 北面 | 白框内左边是藕红框和竖片，右边是大玻璃；34.60 走道通三层 | 外观照片、航拍 |
+| 东面 | 七个凸窗对齐 X 至 R 轴，两排长窗，后勤入口、平台和坡道 | 航拍、平面 |
+| 南面 | 斜墙三扇窗、两处凹廊、独立柱 | 有方项目页的南面全景 |
+| 屋面 | 八道梁和朝北的竖窗，光伏板十组，天窗八条，空调外机 | 全景、航拍、2025-06 卫星影像 |
+| 西侧走道 | 走道、花槽、十级台阶、柱廊、坐凳；训练馆下的深红百叶；南端楼梯 | 平面，2024-12 和 2026-05 照片 |
+| 附件 | 储物柜、两个消火栓、空白展板、“综合馆”牌子 | 2026-05 照片 |
+
+- **推定。** 三、四层标高（34.75、38.95）；门厅的屋顶和东面；训练馆西墙北半段的色条；凸窗内部；光伏板块数。
+- **照片与平面不同的按照片。** 训练馆西南一段平面是实墙，照片上是窗；走道南端楼梯平面没有，2024 年以后的照片有。
+- **没做。** 餐厅、厨房、场馆室内和内楼梯，花槽里的植物，落水管和灯具。
+- **怎么改。** 平面和高度都在 `scripts/canteen_plan.py`，改数据后重建。对象前缀 `SG_`，共 53 个，分外立面、屋面、结构、走道、附件五个集合。
+
+照片和截图的来源见仓库外的 `D:\zhzx\references\食堂体育馆\来源索引.md`，机位在 [photo_cameras_canteen_0_1_0.py](scripts/photo_cameras_canteen_0_1_0.py)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$canteen = 'models/blender/Canteen_0_1_0.blend'
+& $blender -b @flags -P scripts/canteen_0_1_0.py
+foreach ($k in 'mesh','faces') { & $blender -b $canteen @flags -P scripts/audit_canteen_0_1_0.py -- $k }
+python scripts/measure_canteen_0_1_0.py
+python scripts/pending_canteen_0_1_0.py
+& $blender -b $canteen @flags -P scripts/photo_cameras_canteen_0_1_0.py -- previews/Canteen_0_1_0 after
+python scripts/compare_canteen_0_1_0.py
+```
+
+构建读 `STREAM_V6_9_4.blend` 和 `Admin_0_2_1.blend` 取材质。
+
+## 全校 0.5.0 · 食堂体育馆和主席台
+
+[全校](models/blender/Zhonghua_Yuhua_0_5_0.blend) · **[前后对照](previews/Campus_0_5_0/compare.html)** · [待核清单](previews/Campus_0_5_0/pending.csv) · [验收记录](previews/Campus_0_5_0/regression.txt)
+
+| 西南俯看 | 主席台，从北三片球场看 |
+| --- | --- |
+| ![食堂、训练馆和主席台](previews/Campus_0_5_0/after_CanteenSW.jpg) | ![膜顶、斜柱和台阶](previews/Campus_0_5_0/after_Stage.jpg) |
+
+从 0.4.2 增量构建。STREAM、行政楼、教学楼和操场原有的 72 个构件没有改。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 食堂体育馆 | 放入单体 0.1.0，两个预留块换成楼下地面 | 见上一节 |
+| 主席台 | 拆掉照图纸做的大台阶，改成高 1.05 m 的独立矮台：西边弧形，北面七级台阶，三根斜柱撑五拱膜顶，东侧花池，一根旗杆 | 2024-12-18 航拍反算平面，2024-12-15 照片看样式；用户同意 |
+| 西北台阶 | 按平面改到 x = 12.42 至 15.36，三跑 10、9、8 级 | 食堂二层平面，照片折点相差不到 0.2 m |
+| 34.60 走道 | 南侧接上食堂外墙，东端 3.4 m 补挡板；南排七根柱由食堂的墙和柱代替 | 平面、航拍 |
+| 食堂东侧 | 后勤台阶按平面移到墙外；坡道和下沉院补 1.10 m 栏杆 | 平面 |
+| 训练馆南端 | 凹廊下做成接南环路的土坡 | 南面全景 |
+
+- **推定。** 主席台高度和膜顶高度（误差约 0.4 m）；主席台南面不做台阶；土坡坡顶 27.50。
+- **没做。** 过街天桥、校园围栏、植物；走道东端接天桥处仍敞开。
+- **怎么改。** 主席台的数据在 `scripts/campus_0_5_0.py` 的 `stage`。构件前缀 `CC_主席台_`，共 8 个。
+
+操场其余部分见[旧版说明](PREVIOUS_VERSIONS.md#全校-042--球场改长跑道红边和高杆灯)。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_5_0.blend'
+& $blender -b @flags -P scripts/campus_0_5_0.py
+foreach ($k in 'ground','seam','stream','admin','walk','diff','keep','teaching','canteen','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_5_0.py -- $k }
+foreach ($k in 'mesh','faces','walk','rail') { & $blender -b $model @flags -P scripts/audit_canteen_0_1_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+& $blender -b $model @flags -P scripts/preview_campus_0_5_0.py -- previews/Campus_0_5_0 after
+python scripts/compare_campus_0_5_0.py
+```
+
+`$blender` 和 `$flags` 与上一节相同。构建读 `Zhonghua_Yuhua_0_4_2.blend` 和 `Canteen_0_1_0.blend`。
+
+## 全校 0.4.2 · 球场改长、跑道红边和高杆灯
+
+[全校](models/blender/Zhonghua_Yuhua_0_4_2.blend) · **[前后对照](previews/Campus_0_4_2/compare.html)** · [待核清单](previews/Campus_0_4_2/pending.csv) · [验收记录](previews/Campus_0_4_2/regression.txt) · [视频比对](previews/Campus_0_4_2/measure.csv)
+
+| 南三片球场，与航拍同机位 | 跑道外缘的红边和路缘 |
+| --- | --- |
+| ![从高处看南三片球场和起跑区](previews/Campus_0_4_2/after_DyCourts.jpg) | ![跑道西侧外缘](previews/Campus_0_4_2/after_EdgeWest.jpg) |
+
+从 0.4.1 增量构建。改 26 个构件、新增 1 个，重做 9 个操场地面，外面三个场地对象让出边角。STREAM、行政楼、教学楼和网球场没有改。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 六片篮球场 | 27.4 × 15.1 m，西端线不动，东端线 x = 13.4；线外红色塑胶到 x = 14.9 | 四帧航拍联合平差；用户同意 |
+| 篮球架、球场灯 | 东侧六副往东 2.7 m；十座灯按航拍改到两片球场的间隔里 | 航拍 |
+| 东南角 | 斜坡和南环路让出一角，矮挡墙最高 0.85 m | 航拍里此处有高差 |
+| 跑道 | 半径 48、直段 79.4 不变，整条往南 1.0 m；起跑区、排球和羽毛球场线、球网、沙坑跟着移 | 2025-06-05 卫星影像，四帧航拍 |
+| 跑道外缘 | 最外道线以外 1.1 m 红边，再加 0.15 m 浅色路缘 | 卫星影像和航拍 |
+| 高杆灯 | 西侧那座移到小花园西北角外（-128.0, -209.3），西北角（-107.1, -67.7）补一座，共四座 | 航拍，2025-11 照片的方位相符 |
+
+篮球架细部、小花园、器械区和步道沿用 0.4.1，见[旧版说明](#全校-041--篮球架小花园和操场四角)；其余见 [0.4.0](#全校-040--操场)。
+
+- **更正 0.4.1 的两条说法。** 球场改长不会越过食堂预留：预留从 x = 17.2 开始，还有 3.8 m。弯道半径没有偏大，是整条跑道的位置偏北。
+- **推定。** 北三片球场的尺寸；三分线离边线 0.9 m；路缘宽；跑道南移量误差约 0.4 m。
+- **没做。** 主席台、校园围栏、植物，球场东边的矮墙、绿篱和走道（等食堂一起做）。
+- **怎么改。** 变化的平面数据在 `scripts/field_plan_0_4_2.py`，其余仍在 0.4.1 和 0.4.0 的同名文件里。操场构件前缀 `CC_`，共 72 个。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_4_2.blend'
+& $blender -b @flags -P scripts/campus_0_4_2.py
+foreach ($k in 'ground','seam','stream','admin','walk','diff','keep','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_4_2.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+python scripts/photo_field_0_4_2.py
+& $blender -b $model @flags -P scripts/preview_campus_0_4_2.py -- previews/Campus_0_4_2 after
+python scripts/compare_campus_0_4_2.py
+```
+
+`$blender` 和 `$flags` 与上一节相同。构建读 `Zhonghua_Yuhua_0_4_1.blend`。
+
+## 全校 0.4.1 · 篮球架、小花园和操场四角
+
+[全校](models/blender/Zhonghua_Yuhua_0_4_1.blend) · **[前后对照](previews/Campus_0_4_1/compare.html)** · [待核清单](previews/Campus_0_4_1/pending.csv) · [验收记录](previews/Campus_0_4_1/regression.txt) · [视频比对](previews/Campus_0_4_1/measure.csv)
+
+| 东侧鹅颈式篮球架 | 小花园，与航拍同机位 |
+| --- | --- |
+| ![东侧篮球架侧面](previews/Campus_0_4_1/after_HoopEastSide.jpg) | ![从东北高处看小花园和全场](previews/Campus_0_4_1/after_DyGarden.jpg) |
+
+从 0.4.0 增量构建。改 25 个构件、新增 13 个，重做 6 个操场地面。STREAM、行政楼、教学楼、足球场、网球场、篮球场地面没有改。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 东侧六副篮球架 | 鹅颈式：箱形底座、斜立柱、折臂、两根后拉杆，底座前沿贴着端线 | 2024-12-15 两张照片，航拍；用户确认六副相同 |
+| 西侧六副篮球架 | 方柱高 3.87 m，一根粗下臂，上面交叉弯管 | 同上；位置沿用 0.4.0 |
+| 篮板 | 透明板、白框、白色内框，下沿包深绿软垫 | 同上 |
+| 球场灯 | 下段加绿色软垫，高 2.25 m | 航拍 |
+| 小花园 | 低 1.5 m。轮廓、两个种植池、三色弧带、两个圆形树池、白边、南边矮墙；台阶 10 级；北端小路接上西侧步道 | 2024-01-01 卫星影像，航拍，用户说明 |
+| 器械区 | 黄、浅蓝、中蓝、深蓝地面，紫色步道，七组器械，两片肋木，两段坐凳墙 | 航拍反算，误差约 0.3 m |
+| 西侧步道 | 重描，加两段坐凳墙、三盏步道灯 | 航拍；接花园一段被树遮住，按影像 |
+| 东南角起跑区 | 八条直道画到南端，端线、两条起跑线、道次 1–8，浅色路缘 | 航拍反算，误差约 0.3 m |
+
+操场其余内容沿用 0.4.0，做法和依据见[旧版说明](#全校-040--操场)。
+
+- **推定。** 台阶级数、踏面和石材分缝；矮墙和白边的高度；步道接花园一段的坡度；器械横梁粗细。
+- **没做。** 主席台、校园围栏、植物（两棵树只留树池），柱上看不清的字。
+- **发现但没改，等用户决定。** 篮球场实际长约 27 m，模型是 24.7 m；跑道外侧还有约 1.1 m 宽的红边；高杆灯少一座，西侧一座位置差二十多米；跑道弯道半径可能偏大。见待核 G37、G41 至 G43。
+- **怎么改。** 变化的平面数据在 `scripts/field_plan_0_4_1.py`，其余仍在 `scripts/field_plan_0_4_0.py`。
+- **命名。** 操场构件前缀 `CC_`，共 71 个；这一版新增的在集合 `操场_小花园`、`操场_步道`、`操场_器械区` 里。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_4_1.blend'
+& $blender -b @flags -P scripts/campus_0_4_1.py
+foreach ($k in 'ground','seam','stream','admin','walk','diff','keep','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_4_1.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+python scripts/photo_field_0_4_1.py
+& $blender -b $model @flags -P scripts/preview_campus_0_4_1.py -- previews/Campus_0_4_1 after
+python scripts/compare_campus_0_4_1.py
+```
+
+`$blender` 和 `$flags` 与上一节相同。构建读 `Zhonghua_Yuhua_0_4_0.blend`。
+
+## 全校 0.4.0 · 操场
+
+[全校](models/blender/Zhonghua_Yuhua_0_4_0.blend) · **[前后对照](previews/Campus_0_4_0/compare.html)** · [待核清单](previews/Campus_0_4_0/pending.csv) · [验收记录](previews/Campus_0_4_0/regression.txt) · [照片比对](previews/Campus_0_4_0/measure.csv)
+
+| 从西南看全场 | 平台往西南，与照片同机位 |
+| --- | --- |
+| ![从西南俯看操场](previews/Campus_0_4_0/after_Aerial.jpg) | ![从平台往西南看草坪和球网](previews/Campus_0_4_0/after_PhotoStairsWest.jpg) |
+
+从 0.3.5 增量构建，操场直接建在全校里，没有单体。STREAM、行政楼、教学楼没有改。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 跑道 | 8 道，每道 1.22 m，外圈半径 48.0 m，内侧排水缝，沙坑 | 总平面；外圈和东直道由照片核对 |
+| 足球场 | 人造草 73.6 × 97.2 m，场线 93.8 × 68 m，23 条深浅带；南端大门一副，东西两侧小门各两副 | 2025-06 卫星影像，2025 至 2026 年照片 |
+| 网球场 | 标准场地，顶棚 37.6 × 18.4 m、檐高 6.0 m，围网高 4 m，两只蓝色储物箱 | 照片反算；脊高、榀数、门洞为推定 |
+| 篮球场 | 六片对齐，端线 x = -14.0 和 10.7；篮球架 12 个，球场灯 10 根 | 总平面，照片核对 |
+| 球网 | 北半圆排球网两副、羽毛球网两副，另画四片羽毛球场线 | 照片反算，误差约 1 m |
+| 灯 | 高杆灯三座，高 20 m；西南角园林高杆灯一座 | 照片，部分柱脚被挡 |
+| 器械区、步道 | 西北角天梯、肋木、高低杠、说明牌；跑道西侧步道 | 影像定位置，照片定样式 |
+| 小花园 | **粗略。** 低 1.5 m，只有铺地、种植池土面、坡道和高差 | 影像和用户说明，没有地面照片 |
+
+- **没做。** 主席台的膜顶、看台和旗杆（用户定这一版不做），校园围栏，植物，垫子和锥桶，跑道起终点标记，足球场上横向小场地的细线。
+- **与图纸不同。** 总平面的足球场长 105 m，西南角是两片网球场，都已按实景改。
+- **怎么改。** 平面数据都在 `scripts/field_plan_0_4_0.py`，改完再重建。画线是地面的分区，不是另叠一层，所以没有闪面。
+- **命名。** 地面是 `场地_操场_…`，共 10 个；立着的构件是 `CC_…`，共 58 个，在集合 `操场` 里。同类构件共用网格。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_4_0.blend'
+& $blender -b @flags -P scripts/campus_0_4_0.py
+foreach ($k in 'ground','seam','stream','admin','walk','diff','keep','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_4_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+python scripts/photo_field_0_4_0.py
+& $blender -b $model @flags -P scripts/preview_campus_0_4_0.py -- previews/Campus_0_4_0 after
+python scripts/compare_campus_0_4_0.py
+```
+
+`$blender` 和 `$flags` 与上一节相同。
 
 ## 全校 0.3.5 · 换入教学楼 0.2.4
 

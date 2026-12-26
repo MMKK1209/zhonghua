@@ -1,8 +1,8 @@
 # 植被资产包
 
-[Vegetation_Assets.blend](Vegetation_Assets.blend) · [预览](../../previews/Vegetation_Assets/) · 组合示意 [院子](../../previews/Vegetation_Assets/Scene_Bed.jpg)、[步道](../../previews/Vegetation_Assets/Scene_Path.jpg)、[花园](../../previews/Vegetation_Assets/Scene_Garden.jpg) · [全部一览](../../previews/Vegetation_Assets/Overview.jpg) · [检查记录](../../previews/Vegetation_Assets/check.txt)
+[Vegetation_Assets.blend](Vegetation_Assets.blend) · [预览](../../previews/Vegetation_Assets/) · 组合示意 [院子](../../previews/Vegetation_Assets/Scene_Bed.jpg)、[步道](../../previews/Vegetation_Assets/Scene_Path.jpg)、[花园](../../previews/Vegetation_Assets/Scene_Garden.jpg)、[草坪](../../previews/Vegetation_Assets/Scene_Lawns.jpg) · [全部一览](../../previews/Vegetation_Assets/Overview.jpg) · [检查记录](../../previews/Vegetation_Assets/check.txt)
 
-51 项植被和配件，每项有近景 LOD0 和远景 LOD1。2026-12-25 先做 20 项，12-26 从操场、食堂和 STREAM 北花园的照片补了 18 项，同一天重看全部照片又补了 13 种。原有各项的模型没有改，只更正了“地被 黄花1m”的依据。只是资产，还没有摆进单体和全校模型。树和观赏草用 [PolyPlant](https://github.com/henry-luo/polyplant) 生成（MIT，版本固定在 `3eb0eff`，许可在 [licenses](licenses/)），其余由脚本自建。
+57 项植被和配件，每项有近景 LOD0 和远景 LOD1。2026-12-25 先做 20 项，12-26 从操场、食堂和 STREAM 北花园的照片补了 18 项，同一天重看全部照片又补了 13 种，12-27 加了 6 种草坪。原有各项的模型没有改，只更正了“地被 黄花1m”的依据。只是资产，还没有摆进单体和全校模型。树和观赏草用 [PolyPlant](https://github.com/henry-luo/polyplant) 生成（MIT，版本固定在 `3eb0eff`，许可在 [licenses](licenses/)），其余由脚本自建。
 
 **树种都没有核实。** 名称按照片里的样子起，“广场树”按榉树、“羽叶树”按黄连木、“粉花树”按樱花生成。银杏、香樟、芭蕉是照片里比较像的，也没有近照确认。高度和直径按照片目测，没有实测。
 
@@ -46,6 +46,12 @@
 | [灌木 圆冠多干](../../previews/Vegetation_Assets/Shrub_Round_MultiStem.jpg) | 自建 | 2.8 × 2.7 × 3.15 | 14,452 / 4,440 | jx02 南院窗前圆冠常绿树 | 像桂花，没有核实 |
 | [乔木 造型松](../../previews/Vegetation_Assets/Tree_CloudPine.jpg) | 自建 | 3.0 × 2.5 × 3.16 | 19,888 / 3,438 | jx24 北院造型松 | 云片数量和位置为推定 |
 | [草坪 1m](../../previews/Vegetation_Assets/Lawn_1m.jpg) | 自建 | 1.0 × 1.0 × 0.04 | 1,202 / 2 | jx02 南院草坪 | 草种没有核实 |
+| [草坪 长草1m](../../previews/Vegetation_Assets/Lawn_Long_1m.jpg) | 自建 | 1.1 × 1.1 × 0.13 | 1,922 / 2 | jx34 南院水池边（2024-12）、xhs_07 步道左侧（2025-05）没修剪的草 | 草种没有核实；草高 7–13 cm 为目测 |
+| [草坪 半黄1m](../../previews/Vegetation_Assets/Lawn_Yellowing_1m.jpg) | 自建 | 1.0 × 1.0 × 0.04 | 1,202 / 2 | dy01、dy02、dy04 器械区和跑道西侧草地（2024-12） | 只有航拍，黄绿比例为目测 |
+| [草坪 稀疏1m](../../previews/Vegetation_Assets/Lawn_Worn_1m.jpg) | 自建 | 1.0 × 1.1 × 0.04 | 958 / 2 | xhs_07 操场西南树下（2025-05）、stream_40 北花园（2022）露土的草地 | 露土的位置和大小为推定；和普通草坪混铺 |
+| [草坪 落叶1m](../../previews/Vegetation_Assets/Lawn_Leaves_1m.jpg) | 自建 | 1.0 × 1.1 × 0.07 | 1,306 / 2 | jx34、jx20 南院草坪上的零星落叶（2024-12） | 落叶数量为目测；和普通草坪混铺 |
+| [草坪 厚落叶1m](../../previews/Vegetation_Assets/Lawn_Litter_1m.jpg) | 自建 | 1.1 × 1.1 × 0.07 | 1,162 / 2 | dy02、dy04 器械区和步道边树下的落叶层（2024-12） | 只有航拍，叶形和厚度为推定 |
+| [草坪 圆叶1m](../../previews/Vegetation_Assets/Lawn_Broadleaf_1m.jpg) | 自建 | 1.1 × 1.1 × 0.10 | 1,402 / 2 | jx03 国际部院子汀步两侧的矮草皮（2026-11） | 像马蹄金或白三叶，没有近照确认 |
 | [地被 红叶1m](../../previews/Vegetation_Assets/Cover_Red.jpg) | 自建 | 1.1 × 1.1 × 0.47 | 4,946 / 1,366 | 560B 连桥下道路左侧紫红色矮灌木、dy01 器械区 | 像红花檵木，没有核实；高度 0.4 m 为推定 |
 | [地被 黄花1m](../../previews/Vegetation_Assets/Cover_YellowFlower.jpg) | 自建 | 1.2 × 1.2 × 0.45 | 2,962 / 930 | 原按 jx34、cc12、xhs_07 做；放大后 jx34 改用大吴风草，后两处更像金黄色叶子 | 现在没有照片能对上这一项，摆放前要先核实 |
 | [灌木 红叶丛](../../previews/Vegetation_Assets/Shrub_Red.jpg) | 自建 | 1.2 × 1.2 × 0.98 | 4,696 / 1,440 | dy01、dy04、dy10 器械区和步道边红褐色灌木 | 只有航拍，叶形看不清 |
@@ -76,14 +82,15 @@
 - **刷白。** 两版银杏和两种操场绿荫树的刷白是单独的对象，名字以“刷白”结尾，藏起来就是没刷白的树。
 - **挂在墙上的。** 垂枝花槽的原点在花槽外沿，X 沿墙，−Y 朝外，枝条垂到原点以下约 0.9 m；爬藤的墙面是 Y = 0，−Y 朝外，原点在藤根。
 - **树撑和绑带。** 和树放在同一个原点。绑带按香樟的主干做，套别的树先缩放。
-- **草坪和屋顶。** LOD0 每平方米约 1,200 面，只铺在近处；大面积用 LOD1（2 面）。
+- **草坪混铺。** 稀疏、落叶两种的边缘和“草坪 1m”一样，掺着铺，再随机转 90 度，才不会看出重复。长草、半黄、厚落叶、圆叶各自成片铺。
+- **草坪和屋顶。** LOD0 每平方米约 900 到 1,900 面，只铺在近处；大面积用 LOD1（2 面）。
 - **观赏草 LOD1** 是三片交叉卡片，正反各一层，明暗已烘进贴图。
 
 ## 没做
 
 - 像丝兰的一丛和宽叶成片的地被（dy01 器械区跑道边）只有模糊航拍，没有做。
 - “地被 黄花1m”现在没有照片能对上，摆放前要先核实。
-- 源文件约 97 MB，GitHub 单个文件上限是 100 MiB。再加新植物前要先拆成两个文件。
+- 源文件约 102 MB，GitHub 单个文件上限是 100 MiB（约 104.9 MB）。再加新植物前要先拆成两个文件。
 - 南院几棵树的刷白没有补，第一批资产保持原样。
 - 爬藤在照片（dy02）里是从墙上垂下来的一小片，资产做成从地面往上爬的一片，摆放时按实景裁剪或改形。
 - 银杏的叶子比 2022 年照片密，那时刚种下。

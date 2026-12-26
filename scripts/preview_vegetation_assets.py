@@ -121,10 +121,24 @@ def garden():
     shoot('Scene_Garden.jpg', (-.3, -5.4, 1.9), (0, 4, 2.2), 25, 1440, 960); clear()
 
 
+LAWNS = ('草坪_1m', '草坪_长草1m', '草坪_半黄1m', '草坪_圆叶1m', '草坪_稀疏1m', '草坪_落叶1m', '草坪_厚落叶1m')
+
+
+def lawns():
+    """3 x 3 m of each lawn side by side; the worn and leafy ones are mixed into plain lawn as they would be used."""
+    r = V.rng('草坪组合')
+    for i, name in enumerate(LAWNS):
+        for x in range(3):
+            for y in range(3):
+                mixed = name in ('草坪_稀疏1m', '草坪_落叶1m') and (x+2*y) % 3 == 1
+                put(('草坪_1m' if mixed else name)+'_LOD0', ((i % 4)*3.4-5.1+(i//4)*1.7+x-1, (i//4)*3.6+y, 0), math.pi/2*r.integers(4))
+    shoot('Scene_Lawns.jpg', (0, -8.6, 5.6), (0, 1.9, 0), 27, 1440, 560); clear()
+
+
 if __name__ == '__main__':
     names = [c.name[3:-5] for c in bpy.data.collections if c.name.startswith('ZB_') and c.name.endswith('_LOD0')]
     # "1/2" and "2/2" split the work between two Blenders.
     if only and '/' in only[0]:
-        k, n = map(int, only[0].split('/')); only = names[k-1::n]+(['组合', '步道', '院子'] if k == n else [])
-    for name in only or names+['组合', '步道', '院子']:
-        {'组合': bed, '步道': path, '院子': garden}.get(name, lambda: pair(name))()
+        k, n = map(int, only[0].split('/')); only = names[k-1::n]+(['组合', '步道', '院子', '草坪们'] if k == n else [])
+    for name in only or names+['组合', '步道', '院子', '草坪们']:
+        {'组合': bed, '步道': path, '院子': garden, '草坪们': lawns}.get(name, lambda: pair(name))()

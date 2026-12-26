@@ -53,6 +53,12 @@ OWN = {
     '地被_金叶1m': ('Cover_GoldLeaf', 'cc12 训练馆西侧台阶旁矮墙上（2026-05）、xhs_07 步道边（2025-05）', '外形中，树种低', '像金森女贞一类的金叶灌木，没有核实；高度 0.45 m 为推定'),
     '地被_窄叶常绿1m': ('Cover_NarrowLeaf', 'stream_40 STREAM 北花园石板路边（2022）', '外形中，树种低', '2022 年照片，现在还在不在没有核实；高度约 0.6 m 为推定'),
     '地被_草花1m': ('Cover_Bedding', 'IMG_7453 校门景石前紫、粉色花坛（日期未查）', '颜色中，花种低', '时令草花，可能已经换过；花种和高度没有核实'),
+    '草坪_长草1m': ('Lawn_Long_1m', 'jx34 南院水池边（2024-12）、xhs_07 步道左侧（2025-05）没修剪的草', '外形中', '草种没有核实；草高 7–13 cm 为目测'),
+    '草坪_半黄1m': ('Lawn_Yellowing_1m', 'dy01、dy02、dy04 器械区和跑道西侧草地（2024-12）', '颜色中', '只有航拍，黄绿比例为目测'),
+    '草坪_稀疏1m': ('Lawn_Worn_1m', 'xhs_07 操场西南树下（2025-05）、stream_40 北花园（2022）露土的草地', '外形中', '露土的位置和大小为推定；和普通草坪混铺'),
+    '草坪_落叶1m': ('Lawn_Leaves_1m', 'jx34、jx20 南院草坪上的零星落叶（2024-12）', '外形中', '落叶数量为目测；和普通草坪混铺'),
+    '草坪_厚落叶1m': ('Lawn_Litter_1m', 'dy02、dy04 器械区和步道边树下的落叶层（2024-12）', '颜色中，外形低', '只有航拍，叶形和厚度为推定'),
+    '草坪_圆叶1m': ('Lawn_Broadleaf_1m', 'jx03 国际部院子汀步两侧的矮草皮（2026-11）', '颜色中，草种低', '像马蹄金或白三叶，没有近照确认'),
     '配件_树干绑带': ('Trunk_Wrap', '560B、ex08、stream_40 树干上的蓝绿色绑带', '外形高', '上下半径 0.118 和 0.145 m，按香樟做，套别的树要缩放'),
 }
 EVIDENCE = {
@@ -295,6 +301,60 @@ def lawn_textures(key='草坪', base='#3f4d22', greens=('#5f7a30', '#6f8a3a', '#
         c = hexlin(blades[r.integers(3)])
         tuft.leaf(.5+r.uniform(-.38, .38), 0, math.pi/2+r.uniform(-.35, .35), r.uniform(.5, .97), .045, c, power=.45)
     return cv.image(f'ZB_{key}_地面', False), tuft.image(f'ZB_{key}_草叶')
+
+
+LITTER = ('#c98a2a', '#d9a83a', '#a8652c', '#8a5a34', '#b5742e')
+BARE = ((-.14, .12, .25, .17), (.2, -.17, .17, .12), (-.2, -.27, .1, .08))      # x, y and half sizes of worn spots, clear of the tile edge
+
+
+def worn(x, y):
+    """Above 0 inside a bare spot, with a ragged outline."""
+    return np.max([1-np.hypot((x-a)/w, (y-b)/h)+.16*np.sin(23*x+7*b)*np.sin(19*y+5*a)+.1*np.sin(61*x)*np.sin(53*y) for a, b, w, h in BARE], 0)
+
+
+def turf_ground(key, base, greens, yellow=None, bare=False, litter=0, clover=0):
+    """A tiling square metre at 512 px. Edges stay plain grass, so tiles can be turned and mixed."""
+    r = rng(key); n = 512; cv = Canvas(n, True); cv.rgb[:] = hexlin(base); cv.a[:] = 1; k = .5 if DRAFT else 1
+    for i in range(int(15000*k) if not clover else 0):
+        x, y = r.random(2); pal = greens
+        if yellow and .5+.3*math.sin(TAU*(x+.6*math.sin(TAU*y)/TAU))*math.cos(TAU*(2*y+.1))+.2*math.sin(TAU*(3*x+y)) > r.random()*1.15:
+            pal = yellow
+        cv.leaf(x, y, r.uniform(0, TAU), r.uniform(.02, .045), .005, hexlin(pal[r.integers(len(pal))])*r.uniform(.8, 1.1), power=.4)
+    if bare:
+        X, Y = np.meshgrid((np.arange(n)+.5)/n-.5, (np.arange(n)+.5)/n-.5); f = np.fft.fftfreq(n)*n; z = np.fft.ifft2(np.fft.fft2(r.normal(size=(n, n)))/(8+np.hypot(f[None], f[:, None]))).real; z = z/np.abs(z).max()
+        fine = r.normal(size=(n, n)); fine = (fine+np.roll(fine, 1, 0)+np.roll(fine, 1, 1)+np.roll(fine, 2, 0))/2
+        m = np.clip(worn(X, Y)*2.2+1.5*z*(worn(X, Y) > -.7)+.28*fine-.1, 0, 1)[..., None]*.9; cv.rgb = cv.rgb*(1-m)+m*np.clip(hexlin('#7f6a44')*(1+.5*z[..., None]+.12*fine[..., None]), 0, 1)
+        for i in range(int(2600*k)):
+            x, y = r.random(2); cv.leaf(x, y, r.uniform(0, TAU), r.uniform(.02, .05), .005, hexlin(('#8f8350', '#a39460', '#6f7a3a')[r.integers(3)])*r.uniform(.8, 1.1), power=.4)
+    for i in range(int(clover*k)):
+        x, y = r.random(2); a = r.uniform(0, TAU); c = hexlin(greens[r.integers(len(greens))])*r.uniform(.8, 1.12)*(.55+.45*i/(clover*k)); L = r.uniform(.013, .02)
+        for j in range(3):
+            cv.leaf(x, y, a+TAU*j/3, L, L*1.05, c, power=.5)
+    for i in range(litter):
+        x, y = r.random(2); a = r.uniform(0, TAU); L = r.uniform(.035, .062); c = hexlin(LITTER[r.integers(5)])*r.uniform(.75, 1.08)
+        cv.leaf(x+.006, y-.006, a, L*1.05, L*.6, hexlin(base)*.5, power=.7); cv.leaf(x, y, a, L, L*.55, c, power=.7)
+    return cv.image(f'ZB_{key}_地面', False)[0]
+
+
+def tuft_texture(key, blades, count=34, wide=.045):
+    r = rng(key+'叶'); cv = Canvas(256)
+    for i in range(count):
+        cv.leaf(.5+r.uniform(-.4, .4), 0, math.pi/2+r.uniform(-.4, .4), r.uniform(.5, .97), wide, hexlin(blades[r.integers(len(blades))])*r.uniform(.88, 1.1), power=.45)
+    return cv.image(f'ZB_{key}_草叶')
+
+
+def single_leaf_texture():
+    """One dry leaf in pale tan; the mesh colours make it yellow, orange or brown."""
+    cv = Canvas(128); cv.leaf(.5, .02, math.pi/2, .96, .56, hexlin('#efe6d2'), power=.7); return cv.image('ZB_落叶_叶')
+
+
+def clover_texture():
+    r = rng('圆叶'); cv = Canvas(256)
+    for i in range(9):
+        a, d = 2.4*i, .33*math.sqrt((i+.4)/9); x, y, t = .5+d*math.cos(a), .5+d*math.sin(a), r.uniform(0, TAU); c = hexlin(('#4f8a2e', '#64a038', '#78b444')[r.integers(3)])*r.uniform(.8, 1.08)
+        for j in range(3):
+            cv.leaf(x, y, t+TAU*j/3, .145, .15, c, power=.5)
+    return cv.image('ZB_圆叶_叶簇')
 
 
 # ---------- materials ----------
@@ -628,6 +688,10 @@ def build_own(M):
     out['地被_金叶1m'] = [leafy('地被_金叶1m', *block(1, 1, .3), M['金叶'], k, .11, 2.2, tilt=.7, extra=tips_over(M, '金叶枝', '金叶枝位', (210, 90)[k], .28, .2, (.17, .24)[k])) for k in (0, 1)]
     out['地被_窄叶常绿1m'] = [leafy('地被_窄叶常绿1m', *block(1, 1, .46, .12), M['窄叶'], k, .2, 3.4, .1, tilt=.9, extra=whorls(M, k)) for k in (0, 1)]
     out['地被_草花1m'] = [leafy('地被_草花1m', *block(1, 1, .14, .05), M['绿篱'], k, .1, 1.8, .03, .02, tilt=.6, extra=flowers(M, '草花位置', (210, 100)[k], .17, .53, '草花', (.15, .2)[k])) for k in (0, 1)]
+    for name, key, more in (('草坪_长草1m', '长草', dict(n=480, wide=(.08, .13), high=(.07, .13), sway=.02)), ('草坪_半黄1m', '半黄', {}),
+                            ('草坪_稀疏1m', '稀疏', dict(bare=True)), ('草坪_落叶1m', '零星落叶', dict(extra=litter(M, 26, .045))),
+                            ('草坪_厚落叶1m', '厚落叶', dict(n=60, extra=litter(M, 230, .035))), ('草坪_圆叶1m', '圆叶皮', dict(n=20, high=(.02, .035), extra=clover(M)))):
+        out[name] = [lawn(M, k, name, (key+'叶', key+'地'), reach=.5, **more) for k in (0, 1)]
     for name in ('配件_树撑四脚', '配件_树撑三脚', '配件_树干绑带'):
         out[name] = [stake(M, name, k) for k in (0, 1)]
     return out
@@ -837,20 +901,41 @@ def cloud_pine(M, lod):
     return [s.object(f'ZB_{name}_LOD{lod}', [M['松针'], M['松皮'], M['松底']])]
 
 
-def lawn(M, lod, name='草坪_1m', mats=('草叶', '草地')):
+def litter(M, n, high):
+    """Loose dry leaves lying on the grass."""
+    def put(s):
+        r = rng(f'落叶{n}'); P = np.c_[r.uniform(-.5, .5, (n, 2)), r.uniform(.012, high, n)]
+        cards(s, P, np.tile([0, 0, 1.], (n, 1)), .062, r, 2, .4, .16, .6, (.8, 1.1)); part = s.parts[-1]
+        part[3] = part[3]*np.repeat(np.array([hexlin(c) for c in LITTER])[r.integers(5, size=n)]**2.2*1.35, 5, 0)      # vertex colours are linear
+        part[0][:, 2] = np.maximum(part[0][:, 2], .004)
+    put.mat = M['落叶']
+    return put
+
+
+def clover(M):
+    def put(s):
+        r = rng('圆叶位'); n = 330; P = np.c_[r.uniform(-.5, .5, (n, 2)), r.uniform(.012, .045, n)]
+        cards(s, P, np.tile([0, 0, 1.], (n, 1)), .085, r, 2, .3, .1, .8, (.8, 1.15)); s.parts[-1][0][:, 2] = np.maximum(s.parts[-1][0][:, 2], .003)
+    put.mat = M['圆叶丛']
+    return put
+
+
+def lawn(M, lod, name='草坪_1m', mats=('草叶', '草地'), n=300, wide=(.05, .08), high=(.02, .042), sway=.005, bare=False, extra=None, reach=.46):
     s = Soup(); r = rng(name)
     P = [(-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0)]
     s.add(P, [(0, 1, 2), (0, 2, 3)], [(x+.5, y+.5) for x, y, _ in P], np.ones((4, 3)), np.tile([0, 0, 1.], (4, 1)), 1)
     if not lod:
-        n = 300; c = r.uniform(-.46, .46, (n, 2)); a = r.uniform(0, math.pi, n); w = r.uniform(.05, .08, n); h = r.uniform(.02, .042, n)
-        co = np.zeros((n, 4, 3)); d = np.stack([np.cos(a), np.sin(a)], 1)*w[:, None]; lean = r.normal(0, .005, (n, 2))
+        c = r.uniform(-reach, reach, (n, 2)); a = r.uniform(0, math.pi, n); w = r.uniform(*wide, n); h = r.uniform(*high, n)
+        co = np.zeros((n, 4, 3)); d = np.stack([np.cos(a), np.sin(a)], 1)*w[:, None]; lean = r.normal(0, sway, (n, 2))
         co[:, 0, :2], co[:, 1, :2] = c-d/2, c+d/2; co[:, 2, :2], co[:, 3, :2] = c+d/2+lean, c-d/2+lean; co[:, 2:, 2] = h[:, None]
         tint = np.repeat(r.uniform(.8, 1.15, n), 4)[:, None]*np.ones((1, 3)); off = np.stack([d[:, 1], -d[:, 0], 0*a], 1)
         off *= .001/np.linalg.norm(off, axis=1)[:, None]
         for side, face in ((1, [(0, 1, 2), (0, 2, 3)]), (-1, [(0, 2, 1), (0, 3, 2)])):      # two skins, as in billboard()
-            tri = (np.array(face)[None]+4*np.arange(n)[:, None, None]).reshape(-1, 3)
+            tri = (np.array(face)[None]+4*(np.flatnonzero(worn(*c.T) < 0) if bare else np.arange(n))[:, None, None]).reshape(-1, 3)
             s.add((co+side*off[:, None]).reshape(-1, 3), tri, np.tile([(0, 0), (1, 0), (1, 1), (0, 1)], (n, 1)), tint, np.repeat(side*off*600+[0, 0, 1.], 4, 0), 0)
-    return [s.object(f'ZB_{name}_LOD{lod}', [M[k] for k in mats])]
+        if extra:
+            extra(s)
+    return [s.object(f'ZB_{name}_LOD{lod}', [M[k] for k in mats]+([extra.mat] if extra and not lod else []))]
 
 
 def own_materials():
@@ -880,6 +965,14 @@ def own_materials():
     for key, a, b, along in (('杉木杆', '#7a4c2e', '#a87850', 9), ('绑带', '#1f4a4a', '#356866', 0), ('陶盆', '#5a3226', '#7a4634', 0), ('盆土', '#2e2419', '#463828', 3), ('刷白', '#d9d6cc', '#f0eee6', 3), ('果皮', '#a39a12', '#cfae14', 0)):
         M[key] = plain(key, a, b, along)
     dark = Canvas(64, True); dark.rgb[:] = hexlin('#2c4028'); dark.a[:] = 1
+    plain_green = ('#5f7a30', '#6f8a3a', '#7d9444', '#8f9350', '#56702c'); M['零星落叶叶'] = M['稀疏叶'] = M['草叶']      # same colours as the plain lawn, to mix with it
+    fresh = ('#3f6a26', '#4f7a2a', '#5f8f30', '#6c9636', '#7aa63c'); dry = ('#a39a48', '#b0a055', '#8f8f3c', '#b8a45c')
+    for key, base, greens, more in (('长草', '#3d5c22', ('#4c7a2a', '#5c8a32', '#6a9638', '#78a544', '#437026'), {}), ('半黄', '#54521f', plain_green, dict(yellow=dry)), ('稀疏', '#3f4d22', plain_green, dict(bare=True)), ('零星落叶', '#3f4d22', plain_green, dict(litter=26)),
+                                    ('厚落叶', '#4a3a22', ('#6f6a34', '#7a6a3a', '#8a7440'), dict(litter=420)), ('圆叶皮', '#24401a', ('#4f8a2e', '#64a038', '#78b444', '#8abf4a'), dict(clover=5200))):
+        M[key+'地'] = material(f'草坪_{key}_地面', turf_ground('草坪_'+key, base, greens, **more), roughness=.92)
+    for key, blades, count, wide in (('长草', fresh, 26, .035), ('半黄', dry+plain_green[:3], 34, .045), ('厚落叶', ('#7a7a3a', '#94864a'), 20, .04), ('圆叶皮', ('#64a038', '#78b444'), 16, .05)):
+        M[key+'叶'] = material(f'草坪_{key}_草叶', *tuft_texture('草坪_'+key, blades, count, wide), mask=True, roughness=.75)
+    M['落叶'] = material('落叶_叶', *single_leaf_texture(), mask=True, roughness=.7); M['圆叶丛'] = material('圆叶_叶簇', *clover_texture(), mask=True, roughness=.5)
     M['松底'] = material('松针_底色', dark.image('ZB_松针_底色', False)[0], roughness=.9)
     M['松皮'] = polyplant_materials('材质_松树皮')[1]['wood']
     return M
