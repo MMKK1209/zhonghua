@@ -6,12 +6,14 @@
 - **照片和图纸来源仍然有效。** 建模前核对依据时，各节列出的网址和资料都要查。
 - **不要直接运行旧构建命令。** 它们会覆盖旧模型和旧报告。
 - **全校 0.4.2、0.4.1、0.4.0 和 0.3.5 的命令**里“上一节”指教学楼 0.2.4，仍在 README。
-- **全校 0.8.1、0.8.0、0.7.0、0.6.0 和 0.5.1 的命令**里 `$blender` 和 `$flags` 的取值见 README 的食堂体育馆 0.2.0 一节。
+- **全校 0.8.3、0.8.1、0.8.0、0.7.0、0.6.0 和 0.5.1 的命令**里 `$blender` 和 `$flags` 的取值见 README 的食堂体育馆一节。
 - **全校 0.1.1 的命令**用到 `$blender` 和 `$flags`，取值与下面全校 0.1.0 一节相同。
 - **新增内容放最上面。** README 写入新版本时，被取代的说明移到目录之后的第一节，并在目录顶部加一行。
 
 ## 目录
 
+- [全校 0.8.3 · 教学区内部道路](#全校-083--教学区内部道路)
+- [食堂体育馆 0.2.0 · 餐厅室内、楼梯和红色楼梯](#食堂体育馆-020--餐厅室内楼梯和红色楼梯)
 - [全校 0.8.2 · 西地库坡道四周的围墙](#全校-082--西地库坡道四周的围墙)
 - [全校 0.8.1 · 北门和食堂东车行口的门](#全校-081--北门和食堂东车行口的门)
 - [全校 0.8.0 · 西校区围墙](#全校-080--西校区围墙)
@@ -67,6 +69,91 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 全校 0.8.3 · 教学区内部道路
+
+[全校](models/blender/Zhonghua_Yuhua_0_8_3.blend) · **[前后对照](previews/Campus_0_8_3/compare.html)** · [待核清单](previews/Campus_0_8_3/pending.csv) · [照片比对](previews/Campus_0_8_3/measure.csv) · [验收记录](previews/Campus_0_8_3/regression.txt)
+
+| 从西门上方看 | 行政楼北面往东看 |
+| --- | --- |
+| ![环岛、地库坡道、植草砖和三条沥青路](previews/Campus_0_8_3/after_WestAir.jpg) | ![弯路两边是路缘石和花坛](previews/Campus_0_8_3/after_Road17.jpg) |
+
+从 0.8.2 增量构建，只做教学区（西校区）。新增 47 个对象，30 个地面对象让出路面或在边上多了顶点；建筑、围墙、道闸、坡道和各处小品一个没有变。路的编号见仓库外 `references/道路/标注_道路_图1_编号.jpg` 和图 5。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 路形 | 1–9、17–19 号路改成照片里的弯路，路面标高不变；17、18、19 由铺装和坡地改成沥青路 | 约 2022 年三张航拍、2025-06 卫星影像、两张胶片照片 |
+| 路缘石和平石 | 灰色花岗岩，宽 0.15 m，高出路面 0.12 m，每块 1 m，倒角；路边平石宽 0.25 m | 2026-03 近照；**尺寸为估计** |
+| 花坛和草地 | 只有土面，比路缘石顶低 2 cm。行政楼北面按影像做花坛和小路，没有画总平面上的 11 个车位 | 航拍、影像；4 号路靠 STREAM 一侧的花坛由用户说明 |
+| 植草砖 | 地库坡道东边一条，2.7 × 30 m，镂空砖 | 用户说明；**砖型为推定** |
+| 黄框 | 8 处，“消防车道 禁止占用” | 胶片照片认出“车道”“占用”；**其余四个字和另外七处为推定** |
+| 门外网格线 | 食堂东道闸外 3.4 × 8.0 m | 航拍；中间的字认不出，没有写 |
+| 井盖和篦子 | 四个井盖、一处雨水篦子、一道横截水沟，只做照片里看得到的 | 航拍、胶片照片 |
+| 教学楼西南角台阶 | 四个踏面，上到南廊 | 航拍；**级高 0.17 由标高推出** |
+
+- **与计划不同。** ① 黄框计划 7 处，胶片照片里 17 号路东头还有一处，做了 8 处。② 4 号路计划宽 5.8 m、花坛 2.4 m；拉正航拍后东边线定在 x = -4.55，连桥的四根柱又立在 x = -10.3，所以车道让到柱子东边，宽约 5.2 m，花坛约 1.4 m，柱子到教学楼墙根做成齐平铺地。③ 坡道加长和标线 0.8.2 已经做了，这一版没有动。
+- **推定。** 2、3、5、8 号路的路边做法，6 号路的位置（误差约 1.5 m），4 号路的西边，训练馆前的铺地范围。
+- **两处偏窄。** 4 号和 17 号路交接处净宽约 2.9 m；8 号路西头要绕开东南高杆灯，约 3.1 m。都已列入待核。
+- **没做。** 东校区道路、马路和人行道、路灯、植物、停着的车和白色帐篷。沥青是程序纹理，导入引擎前要烘焙。
+- **怎么改。** 边线、标高和尺寸都在 `scripts/road_plan_0_8_3.py`，改完重跑构建，约半分钟。新零件前缀 `CC_道路_`，在集合 `场地_校内道路` 里；路面在 `场地_西区_` 开头的地面对象里。
+
+照片来源见 `D:\zhzx\references\道路\来源索引.md`。西地库坡道四周的围墙见 [0.8.2 的说明](#全校-082--西地库坡道四周的围墙)，北门和食堂东的门、道闸怎么打开，见 [0.8.1 的说明](#全校-081--北门和食堂东车行口的门)。围墙见 [0.8.0 的说明](#全校-080--西校区围墙)，西大门见 [0.7.0 的说明](#全校-070--西大门)，劳劳亭花园见 [0.6.0 的说明](#全校-060--劳劳亭花园)，食堂西北角电梯、红色楼梯见 [0.5.1 的说明](#全校-051--新电梯和红色楼梯脚下)，主席台见 [0.5.0 的说明](#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](#全校-042--球场改长跑道红边和高杆灯)。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_8_3.blend'
+& $blender -b @flags -P scripts/campus_0_8_3.py
+foreach ($k in 'keep','stone','surface','route','mark','clash','wall','way','link','parts','open','pass','ring','paint','fence_shape','fence_sit','fence_clash','ground','seam','stream','admin','walk','diff','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_8_3.py -- $k }
+foreach ($k in 'mesh','faces','walk','rail','indoor') { & $blender -b $model @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+python scripts/measure_road_0_8_3.py
+& $blender -b $model @flags -P scripts/preview_campus_0_8_3.py -- previews/Campus_0_8_3 after
+& $blender -b $model @flags -P scripts/photo_cameras_road_0_8_3.py -- previews/Campus_0_8_3 after
+python scripts/compare_campus_0_8_3.py
+```
+
+`$blender` 和 `$flags` 的取值同上面食堂体育馆一节。
+
+## 食堂体育馆 0.2.0 · 餐厅室内、楼梯和红色楼梯
+
+[单体](models/blender/Canteen_0_2_0.blend) · **[前后对照](previews/Canteen_0_2_0/compare.html)** · [待核清单](previews/Canteen_0_2_0/pending.csv) · [验收记录](previews/Canteen_0_2_0/regression.txt) · [照片比对](previews/Canteen_0_2_0/measure.csv)
+
+| 一层餐厅 | 打饭窗口 |
+| --- | --- |
+| ![红椅为主，北边几排灰椅](previews/Canteen_0_2_0/after_Hall1South.jpg) | ![号牌、点餐机和菜单屏](previews/Canteen_0_2_0/after_Serve1.jpg) |
+
+从 0.1.0 增量构建。外观、屋面和走道的做法没有变，见 [0.1.0 的说明](#食堂体育馆-010--外观屋面和西侧走道)。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 桌椅 | 每层 237 组、948 座，与平面上“可容纳 948 人”相符；一层红椅为主、北边六排灰椅，二层全灰 | 二层平面，2026-09 至 10 的照片 |
+| 餐厅 | 木纹地砖，柱和墙下截灰砖、上截白，东西向条形格栅吊顶，条形灯、四向风口、电视 | 照片 |
+| 打饭窗口 | 每层 28 个：石材台面、深棕窗框、号牌、点餐机，上面是菜单屏和竖格片；窗内有工作台 | 照片，位置按平面 |
+| 隔墙和门 | 厨房、库房、卫生间、机房、教师餐厅按平面，门都关着 | 平面，用户定的范围 |
+| 室内楼梯 | 西北、西南、东北三部从一层到三层，后勤一部到二层；级高 0.15 m | 平面，用户说明 |
+| 一层西门 | 北边第二跨由窗改成门；南门往北移约 2 m | 用户说明，2022 和 2026-05 照片 |
+| 红色楼梯 | 走道南端，冲孔网栏板和围挡、不锈钢扶手、上段 14 级、平台、下段 4 级 | 2026-05-09 正面照 |
+
+- **推定。** 一层布局照二层；二层椅子颜色只有一张照片；两层窗口做成一样；净高约 3.3 m 由窗顶推得；灯、风口、电视的数量；四部室内楼梯的样式；三层两处楼梯间的墙和门。
+- **按用户说明没有做。** 两处餐具回收（现实没有，并入餐厅，空着）、灯笼。
+- **没做。** 厨房、卫生间、机房、教师餐厅的内部陈设，训练馆和风雨操场室内，植物。
+- **红色楼梯的尺寸。** 照片反算的结果比图上标高大约 9%，原因没有查清，已按标高差收回，水平误差约 0.4 m。
+- **怎么改。** 室内数据在 `scripts/canteen_rooms_0_2_0.py`，外观数据仍在 `scripts/canteen_plan.py`。新对象在集合 `SG_室内` 里，前缀 `SG_1F_`、`SG_2F_`、`SG_3F_`、`SG_楼梯_`。桌椅共用两份网格，单独改某一组前先设为单一用户。
+
+照片来源见仓库外的 `D:\zhzx\references\食堂体育馆\来源索引.md`，机位在 [photo_cameras_canteen_0_2_0.py](scripts/photo_cameras_canteen_0_2_0.py)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$canteen = 'models/blender/Canteen_0_2_0.blend'
+& $blender -b @flags -P scripts/canteen_0_2_0.py
+foreach ($k in 'mesh','faces','indoor','room','diff') { & $blender -b $canteen @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+python scripts/measure_canteen_0_2_0.py
+python scripts/pending_canteen_0_2_0.py
+& $blender -b $canteen @flags -P scripts/preview_canteen_0_2_0.py -- previews/Canteen_0_2_0 after
+python scripts/compare_canteen_0_2_0.py
+```
+
+构建读 `Canteen_0_1_0.blend`，另从 `Teaching_0_2_4.blend` 和 `STREAM_V6_9_4.blend` 取材质。
 
 ## 全校 0.8.2 · 西地库坡道四周的围墙
 
