@@ -6,11 +6,16 @@
 - **照片和图纸来源仍然有效。** 建模前核对依据时，各节列出的网址和资料都要查。
 - **不要直接运行旧构建命令。** 它们会覆盖旧模型和旧报告。
 - **全校 0.4.2、0.4.1、0.4.0 和 0.3.5 的命令**里“上一节”指教学楼 0.2.4，仍在 README。
+- **全校 0.8.0、0.7.0、0.6.0 和 0.5.1 的命令**里 `$blender` 和 `$flags` 的取值见 README 的食堂体育馆 0.2.0 一节。
 - **全校 0.1.1 的命令**用到 `$blender` 和 `$flags`，取值与下面全校 0.1.0 一节相同。
 - **新增内容放最上面。** README 写入新版本时，被取代的说明移到目录之后的第一节，并在目录顶部加一行。
 
 ## 目录
 
+- [全校 0.8.0 · 西校区围墙](#全校-080--西校区围墙)
+- [全校 0.7.0 · 西大门](#全校-070--西大门)
+- [全校 0.6.0 · 劳劳亭花园](#全校-060--劳劳亭花园)
+- [全校 0.5.1 · 新电梯和红色楼梯脚下](#全校-051--新电梯和红色楼梯脚下)
 - [食堂体育馆 0.1.0 · 外观、屋面和西侧走道](#食堂体育馆-010--外观屋面和西侧走道)
 - [全校 0.5.0 · 食堂体育馆和主席台](#全校-050--食堂体育馆和主席台)
 - [全校 0.4.2 · 球场改长、跑道红边和高杆灯](#全校-042--球场改长跑道红边和高杆灯)
@@ -60,6 +65,168 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 全校 0.8.0 · 西校区围墙
+
+[全校](models/blender/Zhonghua_Yuhua_0_8_0.blend) · **[前后对照](previews/Campus_0_8_0/compare.html)** · [待核清单](previews/Campus_0_8_0/pending.csv) · [照片比对](previews/Campus_0_8_0/measure.csv) · [柱位表](previews/Campus_0_8_0/columns.csv) · [验收记录](previews/Campus_0_8_0/regression.txt)
+
+| 育群路 | 西南角 |
+| --- | --- |
+| ![从育群路看操场西侧围墙](previews/Campus_0_8_0/after_StreetWest.jpg) | ![龙翔路和育群路转角的围墙](previews/Campus_0_8_0/after_CornerSW.jpg) |
+
+从 0.7.0 增量构建，沿西校区一圈铺围墙，约 1050 m、210 跨、214 根柱。零件是 [Fence_Set.blend](models/blender/Fence_Set.md) 的四种，全部共用网格。原有对象里只改了两块坡地（`场地_操场_坡地`、`场地_西区_坡地`），其余都没有变。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 柱距 | 柱中距 5.0 m，每 5 跨一根宽柱 | 2024-12 航拍 dy04、dy05、dy07、dy09，2024-10 照片 jx05，约 2022 年航拍 ref_00，各处量到的宽柱间隔一致 |
+| 圆徽 | 拍到的照照片，其余每根宽柱旁挂一块，共 37 块 | dy01、dy05、dy07、jx05；**其余为推定**（用户 2026-12-27 同意） |
+| 离红线 | 育群路 1.3 m，龙翔路 0.4 m，经九路南段 0.4 m、中段 1.8 m、北段 1.2 m；西北角按量到的柱位 | 照片反算；经九路北段**没有近照** |
+| 墙底标高 | 操场西侧、南侧与红线外人行道齐平，高差由基座挡住；其余各段按墙外侧地面 | 用户 2026-12-27 |
+| 墙外地面 | 操场西侧红线到围墙之间削平到人行道标高，原来高出 6 至 51 cm；墙内没有动 | 用户 2026-12-27 |
+| 顺坡 | 每跨水平，在柱子处错台，最大 0.25 m | **推定**，照片看不清 |
+| 开口 | 西门两柱之间约 17.6 m（往里到停车场围墙最窄 13.1 m）、北门约 9.9 m、食堂东车行口约 9.3 m，只留空 | 总平面和照片；不做门是用户决定 |
+
+- **花园外。** 劳劳亭花园的叠石有五块伸到红线上或红线外，石头没有动，围墙从外侧绕过，最多出红线约 1.1 m，见待核 G76。
+- **推定。** 门卫北侧照南墩一侧对称做；天桥下一段按直线接；非标准跨只增减竖杆根数，间距不变。
+- **没做。** 东校区围墙，三个开口的门和道闸，电子围栏和报警灯（用户决定），过街天桥，植物。
+- **怎么改。** 柱位和顺序在 `scripts/fence_plan_0_8_0.py`，改完重跑构建。对象前缀 `CC_围墙_`，在集合 `场地_围墙` 里分四条线，序号按顺时针；对象属性“段”写明在哪条路。
+
+照片来源见仓库外的 `D:\zhzx\references\围墙\来源索引.md`，机位在 [photo_cameras_fence_0_8_0.py](scripts/photo_cameras_fence_0_8_0.py)。西大门见 [0.7.0 的说明](#全校-070--西大门)，劳劳亭花园见 [0.6.0 的说明](#全校-060--劳劳亭花园)，食堂西北角电梯、红色楼梯见 [0.5.1 的说明](#全校-051--新电梯和红色楼梯脚下)，主席台见 [0.5.0 的说明](#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](#全校-042--球场改长跑道红边和高杆灯)。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_8_0.blend'
+& $blender -b @flags -P scripts/campus_0_8_0.py
+foreach ($k in 'keep','shape','sit','clash','route','ground','seam','stream','admin','walk','diff','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_8_0.py -- $k }
+foreach ($k in 'mesh','faces','walk','rail','indoor') { & $blender -b $model @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+python scripts/measure_fence_0_8_0.py
+& $blender -b $model @flags -P scripts/preview_campus_0_8_0.py -- previews/Campus_0_8_0 after
+& $blender -b $model @flags -P scripts/photo_cameras_fence_0_8_0.py -- previews/Campus_0_8_0 after
+python scripts/compare_campus_0_8_0.py
+```
+
+`$blender` 和 `$flags` 的取值同上面食堂体育馆一节。
+
+## 全校 0.7.0 · 西大门
+
+[全校](models/blender/Zhonghua_Yuhua_0_7_0.blend) · **[前后对照](previews/Campus_0_7_0/compare.html)** · [待核清单](previews/Campus_0_7_0/pending.csv) · [照片比对](previews/Campus_0_7_0/measure.csv) · [验收记录](previews/Campus_0_7_0/regression.txt)
+
+| 正面 | 顶面 |
+| --- | --- |
+| ![从街对面看西大门](previews/Campus_0_7_0/after_GateFront.jpg) | ![往中间凹的顶面和谷底排水缝](previews/Campus_0_7_0/after_Roof.jpg) |
+
+从 0.6.0 增量构建，大门直接做进全校，不出单体（用户 2026-12-27）。原有对象里只改了 `场地_西区_育德路人行入口`，去掉 `预留_西大门`，其余都没有变。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 顶盖 | 长 28.9、进深 6.5、高 7.8 m，倒三角断面，中缝下净高约 5.8 m；底面 93 根格栅，间距 0.228 m；顶面往中间凹 0.36 m，谷底一道排水缝 | 总平面，全校剖面，四张照片联合反算，航拍 `ref_00.jpg` |
+| 两墩 | 浅灰石材，一皮 0.60 m，斜面四列；外角有金属竖槽 | 照片 |
+| 校徽、校名、背面红字 | 照放大照片描笔画，做成立体字。北墩背面是“敬德 修业 博物 明理” | 照片；红字只看得清“物”“理”，**其余六个字为推定** |
+| 门卫 | 街面斜墙和横窗，朝校内玻璃门和窄雨棚；室内只有白墙、地面、平顶和灯 | 总平面，照片 |
+| 景石、花池、矮墙 | 景石长约 10.8、高约 2.4 m；花池只有石边和土面；矮墙是伸缩门的收纳仓 | 照片 |
+| 伸缩门、闸机、防撞柱 | 两道门关着；四根闸机立柱三条通道，都能走；防撞柱 23 根，间距 1.26 m | 照片；防撞柱**只拍到南边 9 根** |
+| 门前地面 | 石板 0.9 × 0.3 m 通缝；窄红带、浅灰石条、红色慢行道、路缘石共约 2.3 m 宽 | 照片拉正后量得，误差约 0.3 m |
+
+- **进深。** 总平面量得 6.1 m，照片反算 6.8 m，取 6.5 m，见待核 G62。
+- **慢行道。** 只做门前 47.5 m，两头停在两座天桥的位置，用 4.4 m 放坡接回原标高。它是压在原路面上的薄板，路面没有改，也没有标线。
+- **推定。** 南墩、矮墙和景石的背面，门卫的东面和北面，防撞柱总数，排水缝的深度。校徽一圈小字用行楷字体代替。灯带做成实体，不发光。
+- **没做。** 南墩背面的红字（内容不明），两侧围栏，过街天桥，东大门，红色雕塑，植物；拦车架、遮阳棚、花箱、横幅、塑料栅栏按用户意见不做。
+- **怎么改。** 尺寸和笔画在 `scripts/gate_plan_0_7_0.py`，材质和构件在 `scripts/gate_parts_0_7_0.py`。构件前缀 `CC_西大门_`，共 17 个，在集合 `场地_西大门` 里。两道伸缩门是单独的对象，以后可以改成打开。景石纹理用物体坐标，导入引擎前要烘焙。
+
+照片来源见仓库外的 `D:\zhzx\references\西大门\来源索引.md`，机位在 [photo_cameras_gate_0_7_0.py](scripts/photo_cameras_gate_0_7_0.py)。劳劳亭花园见 [0.6.0 的说明](#全校-060--劳劳亭花园)，食堂西北角电梯、红色楼梯见 [0.5.1 的说明](#全校-051--新电梯和红色楼梯脚下)，主席台见 [0.5.0 的说明](#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](#全校-042--球场改长跑道红边和高杆灯)。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_7_0.blend'
+& $blender -b @flags -P scripts/campus_0_7_0.py
+foreach ($k in 'keep','shape','land','route','ground','seam','stream','admin','walk','diff','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_7_0.py -- $k }
+foreach ($k in 'mesh','faces','walk','rail','indoor') { & $blender -b $model @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+python scripts/measure_gate_0_7_0.py
+& $blender -b $model @flags -P scripts/preview_campus_0_7_0.py -- previews/Campus_0_7_0 after
+& $blender -b $model @flags -P scripts/photo_cameras_gate_0_7_0.py -- previews/Campus_0_7_0 after GFront GTop GSouth GNorthEye GAir
+python scripts/compare_campus_0_7_0.py
+```
+
+`$blender` 和 `$flags` 的取值同上面食堂体育馆一节。
+
+## 全校 0.6.0 · 劳劳亭花园
+
+[全校](models/blender/Zhonghua_Yuhua_0_6_0.blend) · **[前后对照](previews/Campus_0_6_0/compare.html)** · [待核清单](previews/Campus_0_6_0/pending.csv) · [照片比对](previews/Campus_0_6_0/measure.csv) · [验收记录](previews/Campus_0_6_0/regression.txt)
+
+| 花园俯看 | 亭子和跌水 |
+| --- | --- |
+| ![水池、木桥、三处平台、小路和亭子](previews/Campus_0_6_0/after_GardenTop.jpg) | ![劳劳亭、石台和跌水](previews/Campus_0_6_0/after_Falls.jpg) |
+
+从 0.5.1 增量构建，花园直接做进全校，不出单体（用户 2026-12-27）。原有对象里只有 `场地_西区_坡地` 让出了花园范围，其余都没有变。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 布局 | 大池、跌水池、岸线、小路 | Esri 影像 2025-06-05，教学楼五层阳台的俯拍帧，误差约 1 m |
+| 水面 | 28.70，水泥池边加卵石带 | 2026-03 照片；标高由挑窗倒影和桥桩落点两种办法得出 |
+| 劳劳亭 | 柱距 3.0 m，四角攒尖筒瓦顶，匾、楹联、挂落、美人靠；石台面 32.95，转 25° | 2025-11 至 2026-09 的照片，四张与 STREAM 东北体块一起平差 |
+| 跌水和叠石 | 六层层状石、静止水帘；看得清的大石逐块对位，其余用 12 种石块排 | 2025-11 照片，2024 年截帧 |
+| 上亭踏步 | 西北 21 级、东南 20 级，自然石 | 两处缺口看得到，**级数为推定** |
+| 木桥 | 折线三段，桥面 29.40；主柱约 3 m 一根，每跨两块回纹花板 | 2026-03 照片。2024 年还是玻璃栏板 |
+| 三处平台 | 北岸、西侧是木平台；桥头那处是小方石铺地加木桩铁链 | 照片 |
+| 周边 | 人防工程出入口、架空层木地板露台和一组桌椅、STREAM 北侧车道的路缘石 | 照片；人防口位置误差约 2 m |
+
+- **推定。** 踏步级数和样子，两池高差 0.20 m，水深 0.55 m，被树遮住的小路，草地范围，散石的排布，人防口的长宽，露台的范围。
+- **没做。** 植物只留草地和土面；临竹苑路的围栏、地库坡道顶棚、STREAM 东北角草地、鸭舍、天鹅和喷雾按用户意见不做；喷泉、睡莲和鱼也没有做。
+- **字。** 匾和楹联用系统字库的隶书、楷书代替，不是原来的书法，落款和印章没有做。
+- **发现的问题。** 花园照片量出 STREAM 北面的藕红挑窗高约 7.1 m，模型是 5.1 m；架空层圆柱现在是红底白花纹。都没有改，等用户决定，见待核 G58、G59。
+- **怎么改。** 平面和标高在 `scripts/laolao_plan_0_6_0.py`，亭子、石头和材质在 `scripts/laolao_parts_0_6_0.py`。构件前缀 `CC_劳劳亭_`，在集合 `场地_劳劳亭花园` 里；石头和卵石共用网格，单独改某一块前先设为单一用户。地面是 `场地_西区_劳劳亭花园`。
+
+照片来源见仓库外的 `D:\zhzx\references\劳劳亭花园\来源索引.md`，机位在 [photo_cameras_garden_0_6_0.py](scripts/photo_cameras_garden_0_6_0.py)。食堂西北角电梯、红色楼梯见 [0.5.1 的说明](#全校-051--新电梯和红色楼梯脚下)，主席台见 [0.5.0 的说明](#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](#全校-042--球场改长跑道红边和高杆灯)。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_6_0.blend'
+& $blender -b @flags -P scripts/campus_0_6_0.py
+foreach ($k in 'keep','shape','land','route','ground','seam','stream','admin','walk','diff','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_6_0.py -- $k }
+foreach ($k in 'mesh','faces','walk','rail','indoor') { & $blender -b $model @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+python scripts/measure_garden_0_6_0.py
+& $blender -b $model @flags -P scripts/preview_campus_0_6_0.py -- previews/Campus_0_6_0 after
+& $blender -b $model @flags -P scripts/photo_cameras_garden_0_6_0.py -- previews/Campus_0_6_0 after GAir GNorth GWest GPond GFront
+python scripts/compare_campus_0_6_0.py
+```
+
+`$blender` 和 `$flags` 的取值同上面食堂体育馆一节。
+
+## 全校 0.5.1 · 新电梯和红色楼梯脚下
+
+[全校](models/blender/Zhonghua_Yuhua_0_5_1.blend) · **[前后对照](previews/Campus_0_5_1/compare.html)** · [待核清单](previews/Campus_0_5_1/pending.csv) · [验收记录](previews/Campus_0_5_1/regression.txt)
+
+| 食堂西北角的新电梯 | 走道南端的红色楼梯 |
+| --- | --- |
+| ![蓝色玻璃井道](previews/Campus_0_5_1/after_LiftSW.jpg) | ![冲孔网栏板、石台和毛石挡墙](previews/Campus_0_5_1/after_RedFoot.jpg) |
+
+从 0.5.0 增量构建，换入食堂 0.2.0。STREAM、行政楼、教学楼、操场构件和主席台没有改。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 新电梯 | 在 34.60 走道南侧，西面宽 2.06 m，玻璃顶 38.02，顶帽 39.19；停 25.60、29.60、34.60 三层，门朝北 | 2026-11-26 跑操视频反算，误差约 0.3 m；停层和朝向是用户说明 |
+| 二层小平台 | 5.2 × 3.2 m，接 29.60 平台 | 推定，照片里被树挡住 |
+| 三层门口 | 走道南侧花槽断开 2.7 m，加横条雨棚 | 视频看得到横条，尺寸为推定 |
+| 楼梯脚下 | 高 0.31 m 的石台、西边三小级，毛石挡墙和花坛土面，花不建 | 2026-05-09 正面照 |
+| 食堂楼体里的坡地 | 0.5.0 里东墙以内约 0.8 m 和后勤楼梯间还留着外面的坡地，沿墙厚切开，降到 25.60 | 改正 |
+
+- **推定。** 电梯东西向按看得到的 3.2 m 做；2 m 以下、东面和北面没有照片。
+- **STREAM 的四个核图线对象**（`ST_*F_图示_外缘剖切线`）没有跟着平移，正好落在食堂一层，在全校里把它们的集合隐藏了，对象没有动。
+- **没做。** 过街天桥、校园围栏、植物，楼梯南边的一段矮墙。
+- **怎么改。** 数据在 `scripts/campus_0_5_1.py` 开头。新构件前缀 `CC_电梯_食堂西北_`、`CC_红色楼梯_`，共 6 个。
+
+主席台见 [0.5.0 的说明](PREVIOUS_VERSIONS.md#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](PREVIOUS_VERSIONS.md#全校-042--球场改长跑道红边和高杆灯)。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_5_1.blend'
+& $blender -b @flags -P scripts/campus_0_5_1.py
+foreach ($k in 'ground','seam','stream','admin','walk','diff','keep','teaching','canteen','mesh','field','lift') { & $blender -b $model @flags -P scripts/audit_campus_0_5_1.py -- $k }
+foreach ($k in 'mesh','faces','walk','rail','indoor') { & $blender -b $model @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+& $blender -b $model @flags -P scripts/preview_campus_0_5_1.py -- previews/Campus_0_5_1 after
+& $blender -b $model @flags -P scripts/photo_cameras_canteen_0_2_0.py -- previews/Campus_0_5_1 after
+python scripts/compare_campus_0_5_1.py
+```
 
 ## 食堂体育馆 0.1.0 · 外观、屋面和西侧走道
 

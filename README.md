@@ -4,7 +4,7 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。全校模型从 0.1.0 起独立编号，引用最新的 STREAM 单体；没有改动 STREAM 时不出新单体。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.1，教学楼单体是 0.2.4，食堂体育馆单体是 0.2.0，全校是 0.5.1。STREAM 四层和通用资产已完成，教学楼 65 间教室都有内饰，南北两个院子已建好。全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场、食堂前走道、食堂体育馆外观和一、二层餐厅室内、食堂西北角的新电梯、主席台和操场（小花园没有地面照片）。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.1，教学楼单体是 0.2.4，食堂体育馆单体是 0.2.0，全校是 0.8.1。STREAM 四层和通用资产已完成，教学楼 65 间教室都有内饰，南北两个院子已建好。全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场、食堂前走道、食堂体育馆外观和一、二层餐厅室内、食堂西北角的新电梯、主席台、操场（小花园没有地面照片）、STREAM 北面的劳劳亭花园、西大门、西校区围墙，以及北门和食堂东车行口的道闸铁门（西门还空着，植物都没有建）。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
 
 本文件只写现行版本。以前版本的改动、照片和图纸来源、构建命令见 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)。
 
@@ -16,8 +16,9 @@
 | 单体模型 | [行政楼](models/blender/Admin_0_2_1.blend) | 0.2.1 |
 | 单体模型 | [教学楼](models/blender/Teaching_0_2_4.blend) | 0.2.4 |
 | 单体模型 | [食堂体育馆](models/blender/Canteen_0_2_0.blend) | 0.2.0 |
-| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_5_1.blend) | 0.5.1 |
+| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_8_1.blend) | 0.8.1 |
 | 引用的资产 | [教室资产包](models/blender/Classroom_Assets.blend)、[通用课桌椅](models/blender/Classroom_Set.blend) | 不编号 |
+| 引用的资产 | [围墙零件](models/blender/Fence_Set.md)，四种，0.8.0 起已铺进全校 | 不编号 |
 | 植被资产 | [植被资产包](models/vegetation/README.md)，57 项，还没有摆进模型 | 不编号 |
 | 配套资产 | [构件库](models/blender/STREAM_Modules_V6_9.blend)、[glTF](models/export/V6_9/index.json)、[摆放表](models/export/V6_9/placements.csv) | V6.9 |
 | 配套资产 | [引擎贴图清单](models/textures/V6_9_2/materials.json)，部分贴图指向 `V6_9` 和 `V6_9_1` | V6.9.2 |
@@ -105,41 +106,48 @@ python scripts/compare_canteen_0_2_0.py
 
 构建读 `Canteen_0_1_0.blend`，另从 `Teaching_0_2_4.blend` 和 `STREAM_V6_9_4.blend` 取材质。
 
-## 全校 0.5.1 · 新电梯和红色楼梯脚下
+## 全校 0.8.1 · 北门和食堂东车行口的门
 
-[全校](models/blender/Zhonghua_Yuhua_0_5_1.blend) · **[前后对照](previews/Campus_0_5_1/compare.html)** · [待核清单](previews/Campus_0_5_1/pending.csv) · [验收记录](previews/Campus_0_5_1/regression.txt)
+[全校](models/blender/Zhonghua_Yuhua_0_8_1.blend) · **[前后对照](previews/Campus_0_8_1/compare.html)** · [待核清单](previews/Campus_0_8_1/pending.csv) · [照片比对](previews/Campus_0_8_1/measure.csv) · [验收记录](previews/Campus_0_8_1/regression.txt)
 
-| 食堂西北角的新电梯 | 走道南端的红色楼梯 |
+| 食堂东车行口 | 北门 |
 | --- | --- |
-| ![蓝色玻璃井道](previews/Campus_0_5_1/after_LiftSW.jpg) | ![冲孔网栏板、石台和毛石挡墙](previews/Campus_0_5_1/after_RedFoot.jpg) |
+| ![两副白色栅栏道闸在中间相接](previews/Campus_0_8_1/after_CanteenBarrier.jpg) | ![北门坡道口的道闸、截水沟和标线](previews/Campus_0_8_1/after_NorthBarrier.jpg) |
 
-从 0.5.0 增量构建，换入食堂 0.2.0。STREAM、行政楼、教学楼、操场构件和主席台没有改。
+从 0.8.0 增量构建，只新增 35 个对象，原有对象一个没有变。**西门仍只留开口**，没有现状照片，等用户提供。
 
 | 内容 | 做法 | 依据 |
 | --- | --- | --- |
-| 新电梯 | 在 34.60 走道南侧，西面宽 2.06 m，玻璃顶 38.02，顶帽 39.19；停 25.60、29.60、34.60 三层，门朝北 | 2026-11-26 跑操视频反算，误差约 0.3 m；停层和朝向是用户说明 |
-| 二层小平台 | 5.2 × 3.2 m，接 29.60 平台 | 推定，照片里被树挡住 |
-| 三层门口 | 走道南侧花槽断开 2.7 m，加横条雨棚 | 视频看得到横条，尺寸为推定 |
-| 楼梯脚下 | 高 0.31 m 的石台、西边三小级，毛石挡墙和花坛土面，花不建 | 2026-05-09 正面照 |
-| 食堂楼体里的坡地 | 0.5.0 里东墙以内约 0.8 m 和后勤楼梯间还留着外面的坡地，沿墙厚切开，降到 25.60 | 改正 |
+| 食堂东道闸 | 两台机箱对开，两根白色栅栏闸杆各长约 3.7 m，在中间相接，下杆有红白条；北端有识别立柱和一小段矮栏杆 | 约 2022 年航拍放大反算 |
+| 食堂东院内铁门 | 南北各一道，垂直于围墙，两扇各宽约 1.9 m、高 1.9 m，门柱高 2.45 m | 同上；南侧东头被挡住，按北侧推定 |
+| 北门道闸 | 与食堂东同款两副，各长约 3.6 m | 东边照片清楚；西边看得到抬起的闸杆，机箱按对称推定（用户同意） |
+| 坡口截水沟 | 宽 0.3 m，贴地 | 照片里一道深色横条，2025-06 卫星影像上还在；**样式为推定** |
+| 北门坡道围墙 | 把坡道所在的矩形地块整个围起来，南面沿 STREAM 北面车道，只有坡口开着；补 8 根柱、9 跨，与校园围墙同款 | 用户 2026-12-27 指定；东侧到坡道拐弯处有 2022-04 航拍，**其余柱位为推定** |
+| 北门地库坡道标线 | 绿色地面，黄色斜纹横贯全宽、间距约 1 m，靠东墙一段往南斜，中间一道细黄线 | 2022-04 航拍，约 2022 年夏的照片核对东半幅 |
+| 西地库坡道标线 | 绿色地面，东侧斜纹间距 0.53 m，一白两黄三道纵线，坡口一道横线 | 同上；照片量得坡道比模型窄，标线按比例放 |
 
-- **推定。** 电梯东西向按看得到的 3.2 m 做；2 m 以下、东面和北面没有照片。
-- **STREAM 的四个核图线对象**（`ST_*F_图示_外缘剖切线`）没有跟着平移，正好落在食堂一层，在全校里把它们的集合隐藏了，对象没有动。
-- **没做。** 过街天桥、校园围栏、植物，楼梯南边的一段矮墙。
-- **怎么改。** 数据在 `scripts/campus_0_5_1.py` 开头。新构件前缀 `CC_电梯_食堂西北_`、`CC_红色楼梯_`，共 6 个。
+- **打开道闸和铁门。** 默认都关着。选中同名的 `闸机` 或 `门柱`，把属性“开度”从 0 调到 1。道闸抬起 85 度，上下杆合拢，竖杆保持竖直；铁门每扇开 90 度。
+- **更正。** 以前待核项写的“地库坡道顶棚”是看错了照片，坡道上是地面标线。旧版说明里的这个说法作废。
+- **推定。** 机箱细部、杆件粗细、红白条宽度、铁门开向、颜色。照片约 2022 年，后来有没有换过没有核实。
+- **没做。** 西门、东大门和东校区围墙、食堂东路面的黄色网格线、院内花坛（铁门旁边因此留空，人能绕过去）、南侧铁门前的一根高杆、植物。
+- **怎么改。** 尺寸在 `scripts/entrance_plan_0_8_1.py`，改完重跑构建。对象前缀 `CC_入口_`，在集合 `场地_校门入口` 里；坡道四周补的围墙前缀 `CC_围墙_北门坡道_`，在集合 `场地_围墙_北门坡道` 里。
 
-主席台见 [0.5.0 的说明](PREVIOUS_VERSIONS.md#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](PREVIOUS_VERSIONS.md#全校-042--球场改长跑道红边和高杆灯)。
+照片来源见仓库外的 `D:\zhzx\references\校门入口\来源索引.md`。围墙见 [0.8.0 的说明](PREVIOUS_VERSIONS.md#全校-080--西校区围墙)，西大门见 [0.7.0 的说明](PREVIOUS_VERSIONS.md#全校-070--西大门)，劳劳亭花园见 [0.6.0 的说明](PREVIOUS_VERSIONS.md#全校-060--劳劳亭花园)，食堂西北角电梯、红色楼梯见 [0.5.1 的说明](PREVIOUS_VERSIONS.md#全校-051--新电梯和红色楼梯脚下)，主席台见 [0.5.0 的说明](PREVIOUS_VERSIONS.md#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](PREVIOUS_VERSIONS.md#全校-042--球场改长跑道红边和高杆灯)。
 
 ```powershell
-$model = 'models/blender/Zhonghua_Yuhua_0_5_1.blend'
-& $blender -b @flags -P scripts/campus_0_5_1.py
-foreach ($k in 'ground','seam','stream','admin','walk','diff','keep','teaching','canteen','mesh','field','lift') { & $blender -b $model @flags -P scripts/audit_campus_0_5_1.py -- $k }
+$model = 'models/blender/Zhonghua_Yuhua_0_8_1.blend'
+& $blender -b @flags -P scripts/campus_0_8_1.py
+foreach ($k in 'keep','parts','open','pass','paint','ring','fence_shape','fence_sit','fence_clash','ground','seam','stream','admin','walk','diff','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_8_1.py -- $k }
 foreach ($k in 'mesh','faces','walk','rail','indoor') { & $blender -b $model @flags -P scripts/audit_canteen_0_2_0.py -- $k }
 foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
-& $blender -b $model @flags -P scripts/preview_campus_0_5_1.py -- previews/Campus_0_5_1 after
-& $blender -b $model @flags -P scripts/photo_cameras_canteen_0_2_0.py -- previews/Campus_0_5_1 after
-python scripts/compare_campus_0_5_1.py
+python scripts/measure_entrance_0_8_1.py
+& $blender -b $model @flags -P scripts/preview_campus_0_8_1.py -- previews/Campus_0_8_1 after CanteenGate CanteenBarrier CanteenAir CanteenGateS CanteenGateN Case GateNorth NorthAir NorthBarrier RampNorth RampWest WestAir Drain RingAir RingSouth RingWest
+& $blender -b $model @flags -P scripts/preview_campus_0_8_1.py -- previews/Campus_0_8_1 after CanteenOpen BarrierOpen NorthOpen
+& $blender -b $model @flags -P scripts/photo_cameras_entrance_0_8_1.py -- previews/Campus_0_8_1 after
+python scripts/compare_campus_0_8_1.py
 ```
+
+`$blender` 和 `$flags` 的取值同上面食堂体育馆一节。
 
 ## STREAM V6.9.4 · 西山墙五处连桥门
 
