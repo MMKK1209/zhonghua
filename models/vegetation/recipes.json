@@ -27,6 +27,10 @@
     "灌木_杜鹃": {"file": "Shrub_Azalea", "smallMaps": true, "woodFrom": "灌木_大叶丛", "id": 105, "fit": 0.65, "flowers": 0.3, "levels": [[2, 1], 2], "set": {"density": 1.35, "leafSize": 0.17, "seed": 9, "height": 0.65, "leaf": "#3d6a30", "tips": "#e8457f"}},
     "灌木_苏铁": {"file": "Shrub_Cycad", "smallMaps": true, "id": 5067, "fit": 1.0, "levels": [1, 2], "set": {"seed": 3, "height": 1.0, "radius": 0.1, "leaf": "#3f6b3a", "tips": "#6f9450"}},
     "灌木_散枝丛": {"file": "Shrub_OpenStems", "smallMaps": true, "woodFrom": "乔木_操场绿荫树", "id": 1059, "fit": 2.0, "levels": [1, 2], "set": {"radius": 0.028, "seed": 7, "height": 2.0, "spread": 0.45, "lift": 0.95, "leafSize": 0.14, "density": 0.7, "leaf": "#5d7a34", "tips": "#93a94e"}},
+    "乔木_紫荆": {"file": "Tree_Redbud", "extra": true, "smallMaps": true, "id": 851, "fit": 4.6, "levels": [[1, 0], [2, 1]], "set": {"tipRadius": 0.05, "seed": 12, "height": 4.6, "radius": 0.07, "start": 0.1, "spread": 0.4, "lift": 1.05, "branches": 11, "forks": 6, "leafSize": 0.2, "density": 0.4, "flare": 0.3, "leaf": "#5f8a3a", "tips": "#a3bf5c"}},
+    "乔木_桃": {"file": "Tree_Peach", "extra": true, "smallMaps": true, "id": 514, "fit": 2.6, "levels": [[1, 0], [2, 1]], "set": {"tipRadius": 0.06, "seed": 17, "height": 2.6, "radius": 0.034, "start": 0.03, "spread": 0.55, "lift": 1.05, "branches": 12, "forks": 6, "leafSize": 0.16, "density": 0.5, "flare": 0.3, "leaf": "#547632", "tips": "#8fae4c"}},
+    "乔木_水杉": {"file": "Tree_DawnRedwood", "extra": true, "smallMaps": true, "id": 165, "fit": 7.5, "levels": [[1, 0], [2, 1]], "set": {"tipRadius": 0.045, "irregularity": 0.25, "seed": 21, "height": 7.5, "radius": 0.08, "start": 0.12, "spread": 0.13, "lift": 0.42, "branches": 28, "forks": 5, "leafSize": 0.12, "density": 0.24, "flare": 0.5, "leaf": "#7a9f4e", "tips": "#b4c96e"}},
+    "水生_睡莲": {"file": "Aquatic_WaterLily", "extra": true, "id": 1314, "levels": [1, 2], "set": {"seed": 7, "height": 0.2, "leaf": "#7fb53c", "tips": "#d68fd0"}},
     "材质_松树皮": {"file": "Bark_Pine", "id": 40, "levels": [2], "set": {"seed": 1, "height": 4}, "mapsOnly": true}
   }
 }

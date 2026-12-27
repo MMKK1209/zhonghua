@@ -1,7 +1,9 @@
-"""Build models/vegetation/Vegetation_Assets.blend and its GLBs.
+"""Build the first 57 plants: one .blend per plant in models/vegetation/plants, plus GLBs. The other 15 are in vegetation_extra.py.
 
     node scripts/vegetation_polyplant.mjs <polyplant checkout> <raw folder>
-    blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/vegetation_assets.py -- <raw folder> [draft]
+    blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/vegetation_assets.py -- <raw folder> [draft] [name ...]
+
+Everything is rebuilt in memory; with names given only those plants are written.
 
 Trees and ornamental grasses are PolyPlant meshes read from the raw folder.
 Hedges, clipped shrubs, ground covers, the cloud pine and the lawn are made here: a dark shell
@@ -584,7 +586,7 @@ def polyplant(name, meta, mats, lod):
         turn = lambda a: np.stack([a[:, 0], -a[:, 2], a[:, 1]], 1)
         uv = get('uvs', 2).astype(float); uv[:, 1] = 1-uv[:, 1]
         co, nr, tri = turn(get('positions', 3)), turn(get('normals', 3)), get('indices', 3, np.uint32).astype(int)
-        if g['kind'] == 'foliage' or 'woodFrom' in RECIPES['plants'][name]:          # a leaf or thin far twig wound against its normal would render black
+        if g['kind'] == 'foliage' or RECIPES['plants'][name].keys() & {'woodFrom', 'extra'}:          # a leaf or thin far twig wound against its normal would render black
             back = (np.cross(co[tri[:, 1]]-co[tri[:, 0]], co[tri[:, 2]]-co[tri[:, 0]])*nr[tri].sum(1)).sum(1) < 0
             tri[back] = tri[back][:, ::-1]
         if g['kind'] == 'foliage' and 'flowers' in RECIPES['plants'][name]:      # flowers use the lower half of the atlas: turn most back into leaves
@@ -1001,7 +1003,7 @@ def build():
     assets = bpy.data.collections.new('资产'); sc.collection.children.link(assets)
     made = {}
     for name, r in RECIPES['plants'].items():
-        if r.get('mapsOnly'):
+        if r.get('mapsOnly') or r.get('extra'):
             continue
         meta, mats = polyplant_materials(name)
         lods = [polyplant(name, meta, mats, i) for i in range(len(meta['lods']))]
@@ -1021,6 +1023,11 @@ def build():
     M['枝干'] = bpy.data.materials['ZB_乔木_羽叶树_枝干']
     for name, lods in build_own(M).items():
         file, *ev = OWN[name]; made[name] = (file, lods, *ev, '自建，scripts/vegetation_assets.py')
+    return register(made, assets)
+
+
+def register(made, assets):
+    """Put finished objects into marked asset collections and describe them for index.json."""
     index = []
     for name, (file, lods, basis, trust, open_, origin) in made.items():
         row = {'name': name, 'file': file, 'origin': origin, 'basis': basis, 'confidence': trust, 'unverified': open_, 'lods': []}
@@ -1039,13 +1046,13 @@ def build():
     return index
 
 
-CATALOG = {k: f'7c1f0e5a-0000-4000-8000-{i:012d}' for i, k in enumerate(('乔木', '灌木', '绿篱', '地被', '观赏草', '草坪', '垂枝', '爬藤', '盆栽', '屋顶', '配件'), 1)}
+CATALOG = {k: f'7c1f0e5a-0000-4000-8000-{i:012d}' for i, k in enumerate(('乔木', '灌木', '绿篱', '地被', '观赏草', '草坪', '垂枝', '爬藤', '盆栽', '屋顶', '配件', '水生'), 1)}
 
 
 def layout():
     """Show every LOD0 in rows; the asset collections themselves stay at the origin."""
     sc = bpy.context.scene; show = bpy.data.collections.new('陈列'); sc.collection.children.link(show)
-    names = [n for n in RECIPES['plants'] if n in EVIDENCE]+list(OWN); small = ('垂枝', '爬藤', '盆栽', '屋顶', '配件')
+    names = [n for n in (*RECIPES['plants'], *OWN) if f'ZB_{n}_LOD0' in bpy.data.collections]; small = ('垂枝', '爬藤', '盆栽', '屋顶', '配件')
     rows = [[n for n in names if n.startswith('乔木')], [n for n in names if n[:2] in ('灌木', '绿篱')], [n for n in names if n.split('_')[0] in ('地被', '观赏草', '草坪')], [n for n in names if n[:2] in small]]
     for y, (row, step) in enumerate(zip(rows, (7.5, 3.6, 2.4, 3.))):
         for x, n in enumerate(row):
@@ -1067,13 +1074,21 @@ def export(index):
     bpy.data.scenes.remove(tmp)
 
 
+def publish(index, only=()):
+    """Write the GLBs, one .blend per plant and the matching rows of index.json."""
+    import vegetation_files as F
+    index = [r for r in index if not only or r['name'] in only]; export(index)
+    whole = RAW/'whole.blend'; bpy.ops.wm.save_as_mainfile(filepath=str(whole))
+    path = PACK/'index.json'; rows = {r['name']: r for r in json.loads(path.read_text(encoding='utf-8'))}; rows.update({r['name']: r for r in index})
+    for r in index:
+        F.save(r['name'], whole, F.PLANTS/f"{r['file']}.blend")
+    path.write_text(json.dumps(list(rows.values()), ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    (PACK/'blender_assets.cats.txt').write_text('VERSION 1\n\n'+''.join(f'{i}:植被/{n}:植被-{n}\n' for n, i in CATALOG.items()), encoding='utf-8')
+
+
 if __name__ == '__main__':
     index = build(); layout()
     if DRAFT:
         bpy.ops.wm.save_as_mainfile(filepath=str(RAW/'draft.blend'))
     else:
-        export(index)
-        (PACK/'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-        names = {v: k for k, v in CATALOG.items()}
-        (PACK/'blender_assets.cats.txt').write_text('VERSION 1\n\n'+''.join(f'{i}:植被/{n}:植被-{n}\n' for i, n in names.items()), encoding='utf-8')
-        bpy.ops.wm.save_as_mainfile(filepath=str(PACK/'Vegetation_Assets.blend'), compress=True)
+        publish(index, [a for a in ARGS[1:] if a != 'draft'])

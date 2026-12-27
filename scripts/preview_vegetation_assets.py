@@ -1,4 +1,5 @@
-"""Render the vegetation pack. blender -b <blend> ... -P this -- <output folder> [samples] [name ...]"""
+"""Render the vegetation pack from models/vegetation/plants. blender -b --factory-startup ... -P this -- <output folder> [samples] [name ...]"""
+import json
 import math
 from pathlib import Path
 import sys
@@ -8,6 +9,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import vegetation_assets as V
+import vegetation_files as F
 
 args = sys.argv[sys.argv.index('--')+1:]
 out = Path(args[0]).resolve(); out.mkdir(parents=True, exist_ok=True)
@@ -27,8 +29,16 @@ sc.collection.objects.link(bpy.data.objects.new('地面', me))
 cam = bpy.data.objects.new('相机', bpy.data.cameras.new('相机')); sc.collection.objects.link(cam); sc.camera = cam
 
 
+FILES = {r['name']: r['file'] for r in json.loads((F.PACK/'index.json').read_text(encoding='utf-8'))}
+
+
+def plant(name):
+    """The asset collection, read from its own file the first time it is needed."""
+    return bpy.data.collections.get('ZB_'+name) or F.load(F.PLANTS/f'{FILES[name[:-5]]}.blend', ['ZB_'+name])[0]
+
+
 def put(name, loc, turn=0., scale=1.):
-    e = bpy.data.objects.new('摆_'+name, None); e.instance_type = 'COLLECTION'; e.instance_collection = bpy.data.collections['ZB_'+name]
+    e = bpy.data.objects.new('摆_'+name, None); e.instance_type = 'COLLECTION'; e.instance_collection = plant(name)
     e.location = loc; e.rotation_euler.z = turn; e.scale = (scale,)*3; sc.collection.objects.link(e); return e
 
 
@@ -44,7 +54,7 @@ def clear():
 
 def pair(name):
     """LOD0 on the left, LOD1 on the right, from eye level."""
-    cols = [bpy.data.collections[f'ZB_{name}_LOD{i}'] for i in (0, 1)]
+    cols = [plant(f'{name}_LOD{i}') for i in (0, 1)]
     pts = [v.co for o in cols[0].objects for v in o.data.vertices]
     w = max(max(abs(p.x), abs(p.y)) for p in pts)*2; h = max(p.z for p in pts)
     d = max(w*1.12, .9); lift = 1.3 if name.startswith('垂枝') else 0; h += lift
@@ -55,7 +65,7 @@ def pair(name):
     for i in (0, 1):
         put(f'{name}_LOD{i}', ((i-.5)*d, 0, lift), 0 if wall else .35)
     r = max(2*d, h*1.55)*1.12
-    shoot(f'{V.OWN[name][0] if name in V.OWN else V.RECIPES["plants"][name]["file"]}.jpg', (r*.12, -r*1.5, max(1.2, h*.45+r*.18)), (0, 0, h*.47), 50, 960, 620); clear()
+    shoot(f'{FILES[name]}.jpg', (r*.12, -r*1.5, max(1.2, h*.45+r*.18)), (0, 0, h*.47), 50, 960, 620); clear()
 
 
 def bed():
@@ -136,7 +146,7 @@ def lawns():
 
 
 if __name__ == '__main__':
-    names = [c.name[3:-5] for c in bpy.data.collections if c.name.startswith('ZB_') and c.name.endswith('_LOD0')]
+    names = list(FILES)
     # "1/2" and "2/2" split the work between two Blenders.
     if only and '/' in only[0]:
         k, n = map(int, only[0].split('/')); only = names[k-1::n]+(['组合', '步道', '院子', '草坪们'] if k == n else [])

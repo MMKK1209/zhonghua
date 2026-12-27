@@ -1594,5 +1594,425 @@
         "glb": "glb/Trunk_Wrap_LOD1.glb"
       }
     ]
+  },
+  {
+    "name": "乔木_紫荆",
+    "file": "Tree_Redbud",
+    "origin": "PolyPlant 3eb0eff，Cercis siliquastrum，MIT；花自建",
+    "basis": "劳劳亭花园/照片 A05 花园北侧小路（图10 的 2 号）",
+    "confidence": "花色高，花种中",
+    "unverified": "像紫荆，没有近照确认；树高按照片目测；叶子没有拍到，按紫荆属生成",
+    "lods": [
+      {
+        "triangles": 26681,
+        "size": [
+          3.634,
+          4.361,
+          4.6
+        ],
+        "glb": "glb/Tree_Redbud_LOD0.glb"
+      },
+      {
+        "triangles": 5495,
+        "size": [
+          3.599,
+          4.226,
+          4.654
+        ],
+        "glb": "glb/Tree_Redbud_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_桃",
+    "file": "Tree_Peach",
+    "origin": "PolyPlant 3eb0eff，Prunus persica，MIT；花自建",
+    "basis": "劳劳亭花园/照片 A01、A05、A06 花园池边（图10、图11 的 3 号）",
+    "confidence": "花色高，花种中",
+    "unverified": "像桃，没有核实；高度按照片目测；叶子没有拍全",
+    "lods": [
+      {
+        "triangles": 20882,
+        "size": [
+          2.971,
+          2.714,
+          2.62
+        ],
+        "glb": "glb/Tree_Peach_LOD0.glb"
+      },
+      {
+        "triangles": 4010,
+        "size": [
+          2.993,
+          2.676,
+          2.629
+        ],
+        "glb": "glb/Tree_Peach_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "乔木_水杉",
+    "file": "Tree_DawnRedwood",
+    "origin": "PolyPlant 3eb0eff，Metasequoia glyptostroboides，MIT",
+    "basis": "劳劳亭花园/照片 C02 亭子后面（图16 的 11 号）",
+    "confidence": "外形中，树种低",
+    "unverified": "像水杉或落羽杉一类，只看到树的上半截；树高为推定",
+    "lods": [
+      {
+        "triangles": 15077,
+        "size": [
+          5.156,
+          4.682,
+          7.5
+        ],
+        "glb": "glb/Tree_DawnRedwood_LOD0.glb"
+      },
+      {
+        "triangles": 2498,
+        "size": [
+          5.176,
+          4.537,
+          7.632
+        ],
+        "glb": "glb/Tree_DawnRedwood_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "观赏草_蒲苇",
+    "file": "Grass_Pampas",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "劳劳亭花园/照片 B03、C02、C04 亭子跌水旁（图13、图16、图17 的 5 号）",
+    "confidence": "外形高，草种中",
+    "unverified": "像蒲苇，没有核实；高度按旁边的石头目测",
+    "lods": [
+      {
+        "triangles": 6928,
+        "size": [
+          2.403,
+          2.426,
+          2.357
+        ],
+        "glb": "glb/Grass_Pampas_LOD0.glb"
+      },
+      {
+        "triangles": 1232,
+        "size": [
+          2.296,
+          2.217,
+          2.354
+        ],
+        "glb": "glb/Grass_Pampas_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "水生_风车草",
+    "file": "Aquatic_UmbrellaSedge",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "劳劳亭花园/照片 B06 花园水边（图14 的 6 号）",
+    "confidence": "外形高，草种中",
+    "unverified": "像风车草，没有核实；高度目测",
+    "lods": [
+      {
+        "triangles": 5168,
+        "size": [
+          1.961,
+          1.979,
+          1.552
+        ],
+        "glb": "glb/Aquatic_UmbrellaSedge_LOD0.glb"
+      },
+      {
+        "triangles": 748,
+        "size": [
+          2.059,
+          1.855,
+          1.533
+        ],
+        "glb": "glb/Aquatic_UmbrellaSedge_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "水生_睡莲",
+    "file": "Aquatic_WaterLily",
+    "origin": "PolyPlant 3eb0eff，Nymphaea nouchali，MIT",
+    "basis": "劳劳亭花园/照片 B03 跌水池（图13 的 8 号）",
+    "confidence": "外形高，花种中",
+    "unverified": "像睡莲，没有核实；照片里种在水面下的方盆里，盆没有做",
+    "lods": [
+      {
+        "triangles": 4386,
+        "size": [
+          1.486,
+          1.389,
+          0.255
+        ],
+        "glb": "glb/Aquatic_WaterLily_LOD0.glb"
+      },
+      {
+        "triangles": 1914,
+        "size": [
+          1.486,
+          1.389,
+          0.232
+        ],
+        "glb": "glb/Aquatic_WaterLily_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_白花拱枝",
+    "file": "Shrub_WhiteArching",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "劳劳亭花园/照片 A03、A05、A06、A08 花园小路边和池边（图9 至 图11 的 1 号）",
+    "confidence": "外形高，花种中",
+    "unverified": "像喷雪花或雪柳，没有核实；高度目测",
+    "lods": [
+      {
+        "triangles": 13852,
+        "size": [
+          3.083,
+          2.987,
+          1.645
+        ],
+        "glb": "glb/Shrub_WhiteArching_LOD0.glb"
+      },
+      {
+        "triangles": 3244,
+        "size": [
+          2.898,
+          2.781,
+          1.696
+        ],
+        "glb": "glb/Shrub_WhiteArching_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_连翘",
+    "file": "Shrub_Forsythia",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "劳劳亭花园/照片 A04、A15 花园池边（图12 的 4 号）",
+    "confidence": "花色高，花种中",
+    "unverified": "像连翘或金钟花，没有核实；高度目测",
+    "lods": [
+      {
+        "triangles": 6592,
+        "size": [
+          1.763,
+          1.543,
+          2.09
+        ],
+        "glb": "glb/Shrub_Forsythia_LOD0.glb"
+      },
+      {
+        "triangles": 1568,
+        "size": [
+          1.929,
+          1.579,
+          2.018
+        ],
+        "glb": "glb/Shrub_Forsythia_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "观赏草_芦竹",
+    "file": "Grass_GiantReed",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "劳劳亭花园/照片 B06 花园水边（图14 的 7 号）",
+    "confidence": "外形高，草种中",
+    "unverified": "像芦竹，没有核实；高度目测",
+    "lods": [
+      {
+        "triangles": 8400,
+        "size": [
+          1.962,
+          2.237,
+          3.69
+        ],
+        "glb": "glb/Grass_GiantReed_LOD0.glb"
+      },
+      {
+        "triangles": 1200,
+        "size": [
+          1.988,
+          1.949,
+          3.731
+        ],
+        "glb": "glb/Grass_GiantReed_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_八角金盘",
+    "file": "Shrub_Fatsia",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "劳劳亭花园/照片 B01、B18 亭子下面石头旁（图15 的 9 号）",
+    "confidence": "外形高，树种中",
+    "unverified": "像八角金盘，没有核实；高度目测",
+    "lods": [
+      {
+        "triangles": 3900,
+        "size": [
+          1.505,
+          1.533,
+          0.972
+        ],
+        "glb": "glb/Shrub_Fatsia_LOD0.glb"
+      },
+      {
+        "triangles": 780,
+        "size": [
+          1.474,
+          1.597,
+          0.952
+        ],
+        "glb": "glb/Shrub_Fatsia_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_棕榈丛",
+    "file": "Shrub_FanPalm",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "劳劳亭花园/照片 C04 露台东侧（图17 的 10 号）",
+    "confidence": "外形中，树种低",
+    "unverified": "像棕竹或棕榈的幼株，没有核实；照片只拍到半丛",
+    "lods": [
+      {
+        "triangles": 2000,
+        "size": [
+          1.708,
+          1.655,
+          1.406
+        ],
+        "glb": "glb/Shrub_FanPalm_LOD0.glb"
+      },
+      {
+        "triangles": 400,
+        "size": [
+          1.859,
+          1.791,
+          1.461
+        ],
+        "glb": "glb/Shrub_FanPalm_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_宽叶1m",
+    "file": "Cover_BroadLeaf",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "操场 dy01 器械区步道和跑道之间（图18 的 12 号）",
+    "confidence": "颜色中，外形低",
+    "unverified": "只有模糊航拍，叶形、高度和植物种类都是推定",
+    "lods": [
+      {
+        "triangles": 2122,
+        "size": [
+          1.211,
+          1.2,
+          0.398
+        ],
+        "glb": "glb/Cover_BroadLeaf_LOD0.glb"
+      },
+      {
+        "triangles": 630,
+        "size": [
+          1.268,
+          1.291,
+          0.43
+        ],
+        "glb": "glb/Cover_BroadLeaf_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_丝兰",
+    "file": "Shrub_Yucca",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "操场 dy01 跑道边（图18 的 12b 号）",
+    "confidence": "外形低，树种低",
+    "unverified": "只有模糊航拍，看得到一丛放射的尖叶；大小和种类都是推定",
+    "lods": [
+      {
+        "triangles": 888,
+        "size": [
+          1.019,
+          0.972,
+          0.687
+        ],
+        "glb": "glb/Shrub_Yucca_LOD0.glb"
+      },
+      {
+        "triangles": 320,
+        "size": [
+          0.945,
+          0.921,
+          0.695
+        ],
+        "glb": "glb/Shrub_Yucca_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "灌木_紫花丛",
+    "file": "Shrub_PurpleFlower",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "劳劳亭花园/照片 C04 露台东侧石头上（图17 的 13 号）",
+    "confidence": "花色高，花种低",
+    "unverified": "看不清花形和叶形，像翠芦莉一类；叶形为推定",
+    "lods": [
+      {
+        "triangles": 7084,
+        "size": [
+          1.49,
+          1.587,
+          1.157
+        ],
+        "glb": "glb/Shrub_PurpleFlower_LOD0.glb"
+      },
+      {
+        "triangles": 1564,
+        "size": [
+          1.374,
+          1.603,
+          1.215
+        ],
+        "glb": "glb/Shrub_PurpleFlower_LOD1.glb"
+      }
+    ]
+  },
+  {
+    "name": "地被_一叶兰",
+    "file": "Cover_Aspidistra",
+    "origin": "自建，scripts/vegetation_extra.py",
+    "basis": "劳劳亭花园/照片 A06、B06 花园池边（图11、图14 的 14 号）",
+    "confidence": "外形中，花种低",
+    "unverified": "像一叶兰，没有核实；高度目测",
+    "lods": [
+      {
+        "triangles": 1248,
+        "size": [
+          0.992,
+          0.843,
+          0.689
+        ],
+        "glb": "glb/Cover_Aspidistra_LOD0.glb"
+      },
+      {
+        "triangles": 312,
+        "size": [
+          1.018,
+          0.897,
+          0.705
+        ],
+        "glb": "glb/Cover_Aspidistra_LOD1.glb"
+      }
+    ]
   }
 ]
