@@ -6,12 +6,14 @@
 - **照片和图纸来源仍然有效。** 建模前核对依据时，各节列出的网址和资料都要查。
 - **不要直接运行旧构建命令。** 它们会覆盖旧模型和旧报告。
 - **全校 0.4.2、0.4.1、0.4.0 和 0.3.5 的命令**里“上一节”指教学楼 0.2.4，仍在 README。
-- **全校 0.8.0、0.7.0、0.6.0 和 0.5.1 的命令**里 `$blender` 和 `$flags` 的取值见 README 的食堂体育馆 0.2.0 一节。
+- **全校 0.8.1、0.8.0、0.7.0、0.6.0 和 0.5.1 的命令**里 `$blender` 和 `$flags` 的取值见 README 的食堂体育馆 0.2.0 一节。
 - **全校 0.1.1 的命令**用到 `$blender` 和 `$flags`，取值与下面全校 0.1.0 一节相同。
 - **新增内容放最上面。** README 写入新版本时，被取代的说明移到目录之后的第一节，并在目录顶部加一行。
 
 ## 目录
 
+- [全校 0.8.2 · 西地库坡道四周的围墙](#全校-082--西地库坡道四周的围墙)
+- [全校 0.8.1 · 北门和食堂东车行口的门](#全校-081--北门和食堂东车行口的门)
 - [全校 0.8.0 · 西校区围墙](#全校-080--西校区围墙)
 - [全校 0.7.0 · 西大门](#全校-070--西大门)
 - [全校 0.6.0 · 劳劳亭花园](#全校-060--劳劳亭花园)
@@ -65,6 +67,91 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 全校 0.8.2 · 西地库坡道四周的围墙
+
+[全校](models/blender/Zhonghua_Yuhua_0_8_2.blend) · **[前后对照](previews/Campus_0_8_2/compare.html)** · [待核清单](previews/Campus_0_8_2/pending.csv) · [照片比对](previews/Campus_0_8_2/measure.csv) · [验收记录](previews/Campus_0_8_2/regression.txt)
+
+| 从育群路上方看 | 坡道西北角 |
+| --- | --- |
+| ![坡道三面有矮墙，东西两侧接上围墙](previews/Campus_0_8_2/after_StreetWest.jpg) | ![北墙、西墙、小屋和西侧围墙](previews/Campus_0_8_2/after_NorthWest.jpg) |
+
+从 0.8.1 增量构建，新增 16 个对象，改 4 个：坡道、坡道涂装、坡道周围的坡地和立面。其余不变。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 矮墙 | 西、北、东三面一圈，只有坡口开着；厚 0.4 m，墙顶水平，比北头地面高 1.4 m、比坡口地面高 1.9 m | 用户 2026-12-27 标出北墙和西墙，东墙照片可见；**墙高照片推得 1.2 至 1.9 m** |
+| 坡道 | 北头从 y = -12 延到 -8.1，坡度仍为 15%；净宽 6.9 m | 照片优先于总平面；**坡度为推定** |
+| 车库洞口 | 北墙下，净高约 2.9 m，里面 3.1 m 深，尽头封黑 | 洞口上沿由照片反算；**里面没有拍到** |
+| 东侧围墙 | 从停车场原有的柱往北接 4 根柱、4 跨，与校园围墙同款 | 柱位由照片反算 |
+| 西侧围墙 | 西墙外的柱到环路边的柱，一跨 5.3 m | 柱和基座照片可见，**栏杆为推定** |
+| 内部环路口 | 路两边各一根柱，中间约 4 m 留空，路西的柱用一小段矮基座接到育群路围墙 | 照片可见；有没有门待核，用户同意先留空 |
+| 小屋 | 约 1.4 × 2.7 m，平屋顶，南面高处一个洞口 | 照片可见；**用途没有核实，像通风井** |
+| 坡道标线 | 黄色斜纹横贯全宽，折成 W 形，间距 0.90 m，中间和东墙边各一道纵线 | 按坡面拉正的照片；y = -22 以南照片裁掉了，按同样间距排 |
+
+- **更正。** 0.8.1 记的“西地库坡道净宽约 5 m”是小图量错，高清航拍量得 6.9 m，与总平面一致。0.8.1 的一道白色纵线是地上的一根软管，已去掉。
+- **与计划不同。** 东侧围墙计划接到小屋，照片里最北一根柱到小屋约 3.1 m 没有栏杆，按照片留空。
+- **没做。** 北墙和东墙上的两块红色牌子（字看不清）、坡道边的绿色地面和沥青路、花坛和植物。西门、东大门和东校区围墙仍没有做。
+- **怎么改。** 尺寸在 `scripts/ramp_plan_0_8_2.py`，改完重跑构建。前缀 `CC_坡道_西地库_`，在集合 `场地_西地库坡道` 里；围墙前缀 `CC_围墙_西地库坡道_`，在集合 `场地_围墙_西地库坡道` 里。
+
+主要照片是 `D:\zhzx\references\微信图片_20261224174537_90_16.jpg`，标注图和来源见 `D:\zhzx\references\校门入口\`。北门和食堂东的门、道闸怎么打开，见 [0.8.1 的说明](#全校-081--北门和食堂东车行口的门)。围墙见 [0.8.0 的说明](#全校-080--西校区围墙)，西大门见 [0.7.0 的说明](#全校-070--西大门)，劳劳亭花园见 [0.6.0 的说明](#全校-060--劳劳亭花园)，食堂西北角电梯、红色楼梯见 [0.5.1 的说明](#全校-051--新电梯和红色楼梯脚下)，主席台见 [0.5.0 的说明](#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](#全校-042--球场改长跑道红边和高杆灯)。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_8_2.blend'
+& $blender -b @flags -P scripts/campus_0_8_2.py
+foreach ($k in 'keep','solid','wall','way','link','parts','open','pass','ring','paint','fence_shape','fence_sit','fence_clash','ground','seam','stream','admin','walk','diff','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_8_2.py -- $k }
+foreach ($k in 'mesh','faces','walk','rail','indoor') { & $blender -b $model @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+python scripts/measure_ramp_0_8_2.py
+& $blender -b $model @flags -P scripts/preview_campus_0_8_2.py -- previews/Campus_0_8_2 after
+& $blender -b $model @flags -P scripts/photo_cameras_ramp_0_8_2.py -- previews/Campus_0_8_2 after
+python scripts/compare_campus_0_8_2.py
+```
+
+`$blender` 和 `$flags` 的取值同上面食堂体育馆一节。
+
+## 全校 0.8.1 · 北门和食堂东车行口的门
+
+[全校](models/blender/Zhonghua_Yuhua_0_8_1.blend) · **[前后对照](previews/Campus_0_8_1/compare.html)** · [待核清单](previews/Campus_0_8_1/pending.csv) · [照片比对](previews/Campus_0_8_1/measure.csv) · [验收记录](previews/Campus_0_8_1/regression.txt)
+
+| 食堂东车行口 | 北门 |
+| --- | --- |
+| ![两副白色栅栏道闸在中间相接](previews/Campus_0_8_1/after_CanteenBarrier.jpg) | ![北门坡道口的道闸、截水沟和标线](previews/Campus_0_8_1/after_NorthBarrier.jpg) |
+
+从 0.8.0 增量构建，只新增 35 个对象，原有对象一个没有变。**西门仍只留开口**，没有现状照片，等用户提供。
+
+| 内容 | 做法 | 依据 |
+| --- | --- | --- |
+| 食堂东道闸 | 两台机箱对开，两根白色栅栏闸杆各长约 3.7 m，在中间相接，下杆有红白条；北端有识别立柱和一小段矮栏杆 | 约 2022 年航拍放大反算 |
+| 食堂东院内铁门 | 南北各一道，垂直于围墙，两扇各宽约 1.9 m、高 1.9 m，门柱高 2.45 m | 同上；南侧东头被挡住，按北侧推定 |
+| 北门道闸 | 与食堂东同款两副，各长约 3.6 m | 东边照片清楚；西边看得到抬起的闸杆，机箱按对称推定（用户同意） |
+| 坡口截水沟 | 宽 0.3 m，贴地 | 照片里一道深色横条，2025-06 卫星影像上还在；**样式为推定** |
+| 北门坡道围墙 | 把坡道所在的矩形地块整个围起来，南面沿 STREAM 北面车道，只有坡口开着；补 8 根柱、9 跨，与校园围墙同款 | 用户 2026-12-27 指定；东侧到坡道拐弯处有 2022-04 航拍，**其余柱位为推定** |
+| 北门地库坡道标线 | 绿色地面，黄色斜纹横贯全宽、间距约 1 m，靠东墙一段往南斜，中间一道细黄线 | 2022-04 航拍，约 2022 年夏的照片核对东半幅 |
+| 西地库坡道标线 | 绿色地面，东侧斜纹间距 0.53 m，一白两黄三道纵线，坡口一道横线 | 同上；照片量得坡道比模型窄，标线按比例放 |
+
+- **打开道闸和铁门。** 默认都关着。选中同名的 `闸机` 或 `门柱`，把属性“开度”从 0 调到 1。道闸抬起 85 度，上下杆合拢，竖杆保持竖直；铁门每扇开 90 度。
+- **更正。** 以前待核项写的“地库坡道顶棚”是看错了照片，坡道上是地面标线。旧版说明里的这个说法作废。
+- **推定。** 机箱细部、杆件粗细、红白条宽度、铁门开向、颜色。照片约 2022 年，后来有没有换过没有核实。
+- **没做。** 西门、东大门和东校区围墙、食堂东路面的黄色网格线、院内花坛（铁门旁边因此留空，人能绕过去）、南侧铁门前的一根高杆、植物。
+- **怎么改。** 尺寸在 `scripts/entrance_plan_0_8_1.py`，改完重跑构建。对象前缀 `CC_入口_`，在集合 `场地_校门入口` 里；坡道四周补的围墙前缀 `CC_围墙_北门坡道_`，在集合 `场地_围墙_北门坡道` 里。
+
+照片来源见仓库外的 `D:\zhzx\references\校门入口\来源索引.md`。围墙见 [0.8.0 的说明](#全校-080--西校区围墙)，西大门见 [0.7.0 的说明](#全校-070--西大门)，劳劳亭花园见 [0.6.0 的说明](#全校-060--劳劳亭花园)，食堂西北角电梯、红色楼梯见 [0.5.1 的说明](#全校-051--新电梯和红色楼梯脚下)，主席台见 [0.5.0 的说明](#全校-050--食堂体育馆和主席台)，操场其余部分见 [0.4.2 的说明](#全校-042--球场改长跑道红边和高杆灯)。
+
+```powershell
+$model = 'models/blender/Zhonghua_Yuhua_0_8_1.blend'
+& $blender -b @flags -P scripts/campus_0_8_1.py
+foreach ($k in 'keep','parts','open','pass','paint','ring','fence_shape','fence_sit','fence_clash','ground','seam','stream','admin','walk','diff','teaching','mesh','field') { & $blender -b $model @flags -P scripts/audit_campus_0_8_1.py -- $k }
+foreach ($k in 'mesh','faces','walk','rail','indoor') { & $blender -b $model @flags -P scripts/audit_canteen_0_2_0.py -- $k }
+foreach ($k in 'yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $model @flags -P scripts/audit_teaching_0_2_4.py -- $k }
+python scripts/measure_entrance_0_8_1.py
+& $blender -b $model @flags -P scripts/preview_campus_0_8_1.py -- previews/Campus_0_8_1 after CanteenGate CanteenBarrier CanteenAir CanteenGateS CanteenGateN Case GateNorth NorthAir NorthBarrier RampNorth RampWest WestAir Drain RingAir RingSouth RingWest
+& $blender -b $model @flags -P scripts/preview_campus_0_8_1.py -- previews/Campus_0_8_1 after CanteenOpen BarrierOpen NorthOpen
+& $blender -b $model @flags -P scripts/photo_cameras_entrance_0_8_1.py -- previews/Campus_0_8_1 after
+python scripts/compare_campus_0_8_1.py
+```
+
+`$blender` 和 `$flags` 的取值同上面食堂体育馆一节。
 
 ## 全校 0.8.0 · 西校区围墙
 
