@@ -2,7 +2,7 @@
 
 **每种植物的说明见 [plants/植物说明.md](plants/植物说明.md)**（尺寸、面数、照片依据、哪些没核实）· [预览](../../previews/Vegetation_Assets/) · [全部一览](../../previews/Vegetation_Assets/Overview.jpg) · 组合示意 [院子](../../previews/Vegetation_Assets/Scene_Bed.jpg)、[步道](../../previews/Vegetation_Assets/Scene_Path.jpg)、[花园](../../previews/Vegetation_Assets/Scene_Garden.jpg)、[草坪](../../previews/Vegetation_Assets/Scene_Lawns.jpg) · [检查记录](../../previews/Vegetation_Assets/check.txt)
 
-72 种植被和配件，一种一个 `.blend`，放在 [plants](plants/)，最大 5.4 MB，合计约 156 MB。每个文件有近景 LOD0 和远景 LOD1，贴图内嵌，可以单独拿走。2026-12-27 按用户要求从原来的一个大文件（102 MB）拆开，原有 57 种的模型、贴图和说明没有改；同时新做 15 种，照片里圈出的位置在仓库外 `references/植被/` 图 9 至图 18。西校区已用它们摆好，见 [Campus_Vegetation_0_3_0.blend](Campus_Vegetation_0_3_0.blend)，它链接这里的文件，改名或移动会断链。树和部分观赏草、水生植物用 [PolyPlant](https://github.com/henry-luo/polyplant) 生成（MIT，版本固定在 `3eb0eff`，许可在 [licenses](licenses/)），其余由脚本自建。
+72 种植被和配件，一种一个 `.blend`，放在 [plants](plants/)，最大 5.4 MB，合计约 156 MB。每个文件有近景 LOD0 和远景 LOD1，贴图内嵌，可以单独拿走。2026-12-27 按用户要求从原来的一个大文件（102 MB）拆开，原有 57 种的模型、贴图和说明没有改；同时新做 15 种，照片里圈出的位置在仓库外 `references/植被/` 图 9 至图 18。西校区已用它们摆好，见 [Campus_Vegetation_0_3_3.blend](Campus_Vegetation_0_3_3.blend)，它链接这里的文件，改名或移动会断链。树和部分观赏草、水生植物用 [PolyPlant](https://github.com/henry-luo/polyplant) 生成（MIT，版本固定在 `3eb0eff`，许可在 [licenses](licenses/)），其余由脚本自建。
 
 **树种都没有核实。** 名称按照片里的样子起，“广场树”按榉树、“羽叶树”按黄连木、“粉花树”按樱花生成。银杏、香樟、芭蕉是照片里比较像的，也没有近照确认。高度和直径按照片目测，没有实测。
 

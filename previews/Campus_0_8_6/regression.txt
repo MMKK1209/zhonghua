@@ -1,0 +1,13 @@
+全校 0.8.6 · 2026-12-28 · Blender 5.3.1
+命令见 README。未导入 CS2，没有引擎测试。
+
+都在最终保存的文件上运行（SHA-256 开头 e71081949361f675）。
+
+audit_campus_0_8_6.py，二十七项全部通过。
+keep    食堂以外 21772 个对象逐项不变；食堂 688 个对象与单体 0.3.0 相同。
+diff    与 0.8.5 比，地面没有任何变化。
+其余    hollow stone surface route mark clash wall way link parts open pass ring paint fence_shape fence_sit fence_clash ground seam stream admin walk teaching mesh field 沿用 0.8.5。
+
+audit_canteen_0_3_0.py，mesh faces walk rail indoor 五项全部通过。
+
+没有重跑：audit_teaching_0_2_4.py、audit_sculpture_0_1_0.py。keep 已确认教学楼和雕塑逐个对象不变。
