@@ -1,3 +1,10 @@
+*.blend[0-9]*
+/previews/*/draft_*.png
+__pycache__/
+/cs2/content/
+/cs2/logs/
+/cs2/previews/*.png
+
 # 旧版模型只保存在本地，不提交远端（出新版本时把被取代的文件加到这里）
 /models/blender/Admin_0_1_0.blend
 /models/blender/Admin_0_1_1.blend
