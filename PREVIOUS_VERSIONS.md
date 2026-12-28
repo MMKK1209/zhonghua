@@ -12,6 +12,8 @@
 
 ## 目录
 
+- [植被 0.2.0 · 西校区全部](#植被-020--西校区全部)
+- [植被 0.1.0 · 两个院子和劳劳亭花园](#植被-010--两个院子和劳劳亭花园)
 - [全校 0.8.3 · 教学区内部道路](#全校-083--教学区内部道路)
 - [食堂体育馆 0.2.0 · 餐厅室内、楼梯和红色楼梯](#食堂体育馆-020--餐厅室内楼梯和红色楼梯)
 - [全校 0.8.2 · 西地库坡道四周的围墙](#全校-082--西地库坡道四周的围墙)
@@ -69,6 +71,53 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 植被 0.2.0 · 西校区全部
+
+[模型](models/vegetation/Campus_Vegetation_0_2_0.blend) · [渲染图](previews/Campus_Vegetation_0_2_0/)、[第一批的渲染图](previews/Campus_Vegetation_0_1_0/) · [检查记录](previews/Campus_Vegetation_0_2_0/check.txt)
+
+植被单独存一个文件，不放进全校模型。打开它就能看到全校 0.8.4 加植被：全校和植物都是相对路径链接，`models/` 里的文件夹位置不能动。季节统一按 11 月下旬。0.2.0 在 0.1.0（教学楼两个院子、劳劳亭花园）上增量加了前广场、花槽、食堂西北、操场、道路花坛、西大门和训练馆西南，第一批的对象一个没动。
+
+- **单株 263 个点。** 对象名是 `ZB_V编号_植物`，属性里写依据、等级、可信度和未核实项。
+- **草坪和地被约 8,300 m²，花槽垂枝约 470 m，高绿篱约 140 m。** 屋面佛甲草沿用全校模型的草皮材质，没有另铺。
+- **集合。** 每区一个「植被_区名」，下面分单株、地被、草坪、草叶、推定。嫌卡就关掉「草叶」，地面贴图还在；「推定」可以一次隐藏；「底图_全校_0_8_4（链接）」关掉就只剩植被。操场西侧窄段的 8 棵单独在「植被_操场_西侧窄段树」。
+- **树种都没有核实。** 道路花坛和食堂东路大半是推定。
+
+### 怎么改
+
+- **直接拖。** 在 Blender 里选 `ZB_V编号_` 开头的对象，移动、旋转、缩放、删除都行，存盘即可。
+- **按编号改。** 写一个修改表，用 `scripts/vegetation_edit.py` 挪、转、缩放、换种、删、加，根部高度自动落地，结果存成新文件，改动记在场景属性「修改记录」里。格式见脚本开头。
+- **以后接着加。** 增量脚本只往底本上添，手工改过的都保留。不要重跑构建脚本覆盖改过的文件。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--disable-autoexec','--python-exit-code','1')
+& $blender -b --factory-startup @flags -P scripts/vegetation_edit.py -- models/vegetation/Campus_Vegetation_0_2_0.blend 修改.json models/vegetation/Campus_Vegetation_0_2_1.blend
+& $blender -b models/vegetation/Campus_Vegetation_0_2_0.blend @flags -P scripts/check_campus_vegetation_0_2_0.py -- "$env:TEMP/veg_check.txt"
+& $blender -b models/vegetation/Campus_Vegetation_0_2_0.blend @flags -P scripts/preview_campus_vegetation_0_2_0.py -- "$env:TEMP/veg_preview"
+& $blender -b --factory-startup @flags -P scripts/campus_vegetation_0_2_0.py -- models/vegetation/Campus_Vegetation_0_1_0.blend models/vegetation/Campus_Vegetation_rebuild.blend      # 从 0.1.0 重建，核对后删掉
+```
+
+## 植被 0.1.0 · 两个院子和劳劳亭花园
+
+[模型](models/vegetation/Campus_Vegetation_0_1_0.blend) · [渲染图](previews/Campus_Vegetation_0_1_0/) · [检查记录](previews/Campus_Vegetation_0_1_0/check.txt)
+
+植被单独存一个文件，不放进全校模型。打开它就能看到全校 0.8.4 加植被：全校和植物都是相对路径链接，`models/` 里的文件夹位置不能动。只看植被时，把集合「底图_全校_0_8_4（链接）」关掉。季节统一按 11 月下旬。只做了教学楼南院、北院和劳劳亭花园，其余各区还没摆。
+
+- **单株 92 个点。** 对象名是 `ZB_V编号_植物`，编号与摆放方案一致，属性里写依据、等级、可信度和未核实项。落叶树、桃、紫荆、连翘和白花灌木只留枝条，睡莲没有花。
+- **草坪和地被约 2,350 m²。** 边界按照片投到地面后描。草坪地面从全校土面裁出来，边线和路缘一致；边上的草叶逐根裁掉。
+- **推定的单独放。** 每个区都有一个「推定」集合，可以一次隐藏：北院大半草坪、花园约 515 m² 混合矮灌木、风车草、芦竹、水杉等。影像只见树冠的树放在「单株」里，属性写明种类是推定。
+- **树种都没有核实。**
+
+重建和检查：
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--disable-autoexec','--python-exit-code','1')
+& $blender -b --factory-startup @flags -P scripts/campus_vegetation_0_1_0.py -- models/vegetation/Campus_Vegetation_rebuild.blend      # 要和仓库同盘，核对后删掉
+& $blender -b models/vegetation/Campus_Vegetation_0_1_0.blend @flags -P scripts/check_campus_vegetation_0_1_0.py -- "$env:TEMP/veg_check.txt"
+& $blender -b models/vegetation/Campus_Vegetation_0_1_0.blend @flags -P scripts/preview_campus_vegetation_0_1_0.py -- "$env:TEMP/veg_preview"
+```
 
 ## 全校 0.8.3 · 教学区内部道路
 
