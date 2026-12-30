@@ -2,7 +2,7 @@
 
 [一览图](../../previews/Restroom_Set/Overview.jpg) · [示范间俯看](../../previews/Restroom_Set/Room_Top.jpg) · [隔间](../../previews/Restroom_Set/Room_Stalls.jpg) · [洗手台](../../previews/Restroom_Set/Room_Wash.jpg) · [检查记录](../../previews/Restroom_Set/check.txt)
 
-25 件，全校通用，一件一个 `.blend`，放在 [assets](assets/)。每个文件有近景 LOD0 和远景 LOD1，贴图内嵌，可以单独拿走。对应的 GLB 在 [glb](glb/)。[Restroom_Demo.blend](Restroom_Demo.blend) 是示范间，自包含。没有改动任何一栋楼的模型。
+25 件，全校通用，一件一个 `.blend`，放在 [assets](assets/)。每个文件有近景 LOD0 和远景 LOD1，贴图内嵌，可以单独拿走。对应的 GLB 在 [glb](glb/)。[Restroom_Demo.blend](Restroom_Demo.blend) 是示范间，自包含。教学楼 0.2.5 的五层厕所用同一套构造做成，布置见 `scripts/teaching_restroom_0_2_5.py`。
 
 ## 清单
 
@@ -62,7 +62,7 @@
 
 ## 没做
 
-淋浴、更衣柜、烘手机、碰撞体。没有摆进各楼，没有导入 UE5 或 CS2，也没有引擎测试。
+淋浴、更衣柜、烘手机、碰撞体。除教学楼外没有摆进其他楼，没有导入 UE5 或 CS2，也没有引擎测试。
 
 ## 重建
 
