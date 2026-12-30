@@ -135,7 +135,7 @@ class Build(S.Build):
             me.materials.append(mats[k])
         me.set_sharp_from_angle(angle=math.radians(38))
         for f in me.polygons:              # 上一步会清掉平直标记,所以放在它后面
-            if f.area > .01 and len(f.vertices) != 4 or f.area > .04:
+            if f.area > .012:
                 f.use_smooth = False       # 大平面不参与平滑,免得圆角把明暗带进来
         o = bpy.data.objects.new(name, me)
         col.objects.link(o)
@@ -225,7 +225,8 @@ def door(b):
     F += [tuple(at[a][i+q] if s == 0 else at[a+1][i+q] for s, q in ((0, 0), (0, 1), (1, 1), (1, 0))) for a in range(3) for i in range(m-1)]
     F.append(tuple(range(n)))              # 底
     F.append(tuple(range(n, 2*n))+tuple(a[-1] for a in at)+tuple(a[0] for a in at[::-1]))   # 顶,含压痕断面
-    F.append((0, n)+tuple(at[0])+(2*n-1, n-1))                              # 压痕外侧
+    h, o = m//2, at[0]                                                      # 压痕外侧分成右、下、左三块,免得一个大凹面
+    F += [(0, n, *o[:h]), (0, o[h-1], o[h], n-1), (n-1, *o[h:], 2*n-1)]
     F.append(tuple(at[3]))                                                  # 压痕内侧
     b.part('black', V, F)
 
@@ -270,6 +271,7 @@ def tray(b):
     # 前裙。圆角与盘一致,藏在盘底下。
     b.loft('steel', [(front(W/2, D_DOOR+.0015, D, r, k), Z_APRON), (front(W/2, D_DOOR+.0015, D, r, k), Z_STEP+.0002)])
     edge = [Vector((p.x, p.y)) for p in ring(lip-.0006, 0)]
+    edge = [p for p, q in zip(edge, edge[-1:]+edge[:-1]) if (p-q).length > .0008]       # 后角的小圆角不需要这么多点
     if b.low:
         b.loft('steel', [(edge, Z_PLATE-.003), (edge, Z_PLATE)])
         for q in slots(True):
@@ -303,10 +305,10 @@ def body(b):
     w, z0, z1 = SCREEN
     y = yy(D_HEAD)
     b.plate('gloss', C.rounded(-w-.003, w+.003, z0-.003, z1+.003, .007, b.n(4, 1)), y+.0005, y-.0010)
-    b.plate('screen', C.rounded(-w, w, z0, z1, .005, b.n(4, 1)), y-.0008, y-.0013)
+    b.plate('screen', C.rounded(-w, w, z0, z1, .005, b.n(4, 1)), y-.0008, y-.0020)
     w, z0, z1 = LABEL
     y = yy(D_WALL+t)
-    b.plate('label', C.rounded(-w, w, z0, z1, .005, b.n(3, 1)), y+.0003, y-.0004)
+    b.plate('label', C.rounded(-w, w, z0, z1, .005, b.n(3, 1)), y+.0003, y-.0010)       # 高出 1 mm,免得远看闪烁
     # 两个龙头。
     top = Z_HEAD-t+.0004
     q = top-Z_TIP
@@ -317,8 +319,8 @@ def body(b):
         y0, y1, z0, z1 = yy(.217), yy(.111), .777, .818
         def ring(i, x):
             return [Vector((s*x, p.x, p.y)) for p in C.rounded(y0+i, y1-i, z0+i, z1-i, max(.006-i, .002), b.n(3, 1))]
-        b.rings('rubber', [ring(0, HW-.0005), ring(0, HW+.0015), ring(.0008, HW+.0022), ring(.0035, HW+.0022), ring(.0045, HW+.0006)])
-        b.rings('dark', [ring(.0040, HW+.0001), ring(.0040, HW+.0010)])
+        b.rings('rubber', [ring(0, HW-.0005), ring(0, HW+.0015), ring(.0008, HW+.0022), ring(.0035, HW+.0022), ring(.0045, HW+.0003)])
+        b.rings('dark', [ring(.0040, HW+.0001), ring(.0040, HW+.0014)])
     # 机背接口。
     for (x, z), r in ((IN, .013), (DRAIN, .021)):
         b.lathe('steel' if r < .02 else 'rubber', (x, yy(-.0005+.001), z), Y, [(r+.006, 0), (r+.006, .004), (r, .005), (r, .017), (r-.001, .018)], b.n(16, 8))

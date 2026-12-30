@@ -4,13 +4,13 @@
 
 ![黑色机身，不锈钢接水处](../../previews/Drinking_Water/Hero.jpg)
 
-全校通用的一款立式直饮水机，照 A.O. 史密斯“黑金刚” BZR800-T6H 做。[WaterDispenser.blend](assets/WaterDispenser.blend) 里有近景 LOD0 和远景 LOD1，贴图内嵌，可以单独拿走。GLB 在 [glb](glb/)。还没有摆进任何一栋楼。
+全校通用的一款立式直饮水机，照 A.O. 史密斯“黑金刚” BZR800-T6H 做。[WaterDispenser.blend](assets/WaterDispenser.blend) 里有近景 LOD0 和远景 LOD1，贴图内嵌，可以单独拿走。GLB 在 [glb](glb/)。教学楼 0.2.6 用同一套构造放了 6 台，布置见 `scripts/teaching_water_0_2_6.py`，其他楼还没有摆。
 
 ## 部件
 
 | 对象 | 内容 | 面数（近景 / 远景三角面） |
 | --- | --- | --- |
-| `SM_饮水机` | 主机，503 × 495 × 1660 mm | 10412 / 2200 |
+| `SM_饮水机` | 主机，503 × 495 × 1660 mm | 10316 / 2184 |
 | `SM_饮水机_前置滤芯` | 挂墙滤瓶，在主机左侧 | 1176 / 440 |
 | `SM_饮水机_进水软管` | 墙上角阀到滤芯，再到机背 | 1488 / 492 |
 | `SM_饮水机_排水管` | 机背到主机右侧的地面接口 | 2328 / 284 |

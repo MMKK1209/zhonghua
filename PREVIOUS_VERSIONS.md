@@ -6,12 +6,15 @@
 - **照片和图纸来源仍然有效。** 建模前核对依据时，各节列出的网址和资料都要查。
 - **不要直接运行旧构建命令。** 它们会覆盖旧模型和旧报告。
 - **全校 0.4.2、0.4.1、0.4.0 和 0.3.5 的命令**里“上一节”指本文件的教学楼 0.2.4 一节。
-- **全校 0.8.7、0.8.6、0.8.5、0.8.4、0.8.3、0.8.1、0.8.0、0.7.0、0.6.0 和 0.5.1 的命令**里 `$blender` 和 `$flags` 的取值见 README 的食堂体育馆一节。
+- **全校 0.8.8、0.8.7、0.8.6、0.8.5、0.8.4、0.8.3、0.8.1、0.8.0、0.7.0、0.6.0 和 0.5.1 的命令**里 `$blender` 和 `$flags` 的取值见 README 的食堂体育馆一节。
 - **全校 0.1.1 的命令**用到 `$blender` 和 `$flags`，取值与下面全校 0.1.0 一节相同。
 - **新增内容放最上面。** README 写入新版本时，被取代的说明移到目录之后的第一节，并在目录顶部加一行。
 
 ## 目录
 
+- [教学楼 0.2.5 · 五层厕所](#教学楼-025--五层厕所)
+- [全校 0.8.8 · 换入教学楼 0.2.5](#全校-088--换入教学楼-025)
+- [植被 0.3.4 · 底图换成全校 0.8.8](#植被-034--底图换成全校-088)
 - [教学楼 0.2.4 · 南北两个院子](#教学楼-024--南北两个院子)
 - [全校 0.8.7 · 换入食堂体育馆 0.4.0](#全校-087--换入食堂体育馆-040)
 - [植被 0.3.3 · 底图换成全校 0.8.7](#植被-033--底图换成全校-087)
@@ -82,6 +85,87 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 教学楼 0.2.5 · 五层厕所
+
+[单体](models/blender/Teaching_0_2_5.blend) · **[前后对照](previews/Teaching_0_2_5/compare.html)** · [待核清单](previews/Teaching_0_2_5/pending.csv) · [验收记录](previews/Teaching_0_2_5/regression.txt)
+
+| 南楼男厕 | 南楼女厕 |
+| --- | --- |
+| ![小便器和灰色梯形隔板](previews/Teaching_0_2_5/after_SouthMen.jpg) | ![两排隔间，两级台阶](previews/Teaching_0_2_5/after_SouthWomen.jpg) |
+
+每层八间厕所、三间清洁间，五层布置相同。从 0.2.4 增量构建，用[厕所内饰资产包](models/restroom/README.md)的同一套构造按每间的宽度生成。
+
+| 每层 | 蹲位（女 + 男） | 小便器 | 洗手盆 | 依据 |
+| --- | --- | --- | --- | --- |
+| 南楼 | 10 + 5 | 7 | 8 | 一层平面 |
+| 中楼 | 8 + 4 | 5 | 8 | 一层平面 |
+| 北楼 | 6 + 3 | 4 | 6 | 没有平面，推定 |
+| 长廊 | 1 + 1 | 1 | 2 | 一层平面；女厕平面画两个，用户定为一个 |
+
+- **做法。** 蹲位两级台阶，第二级到门边；脚踏冲水；黑色石材台面、白盆；小便器之间灰色梯形隔板。都由用户说明，见资产包说明。
+- **隔间。** 深 1.20 m。南楼、北楼、长廊宽 0.90 m，中楼 0.87 至 0.94 m。中楼、北楼女厕靠北一排的末间旁边有柱子，加宽到 1.17 和 1.35 m。
+- **门。** 190 扇隔间门多数关着，51 扇半开。选中 `隔间门` 绕自身 Z 轴转负角为外开，旁边是墙的 8 扇每层只能开到约 90°。
+- **装修。** 白墙砖贴到吊顶，深灰地砖，白色平顶和筒灯。吊顶高 2.70 m，长廊一层因高窗较高取 3.00 m。清洁间只贴墙砖、放拖把池。
+- **男女。** 平面没有标，图上有小便器的一间做男厕。
+- **推定。** 二至五层照搬一层；北楼的布置；吊顶高度、灯位、标识牌和全部洁具尺寸。
+- **没做。** 饮水间和饮水机间的设备、检修口、管线、找坡。
+- **怎么改。** 位置都在 `scripts/teaching_restroom_0_2_5.py`，改完重建。洁具五层共用网格，只改一间前先把网格设为单一用户。
+- **命名。** `JX_层_厕所_房间_构件_编号`，在集合 `JX_厕所` 里，共 1,625 个。原有 11,259 个对象里只有 20 块灰色地砖换了厕所部分的材质。
+- **其余内容**与 0.2.4 相同：[院子](PREVIOUS_VERSIONS.md#教学楼-024--南北两个院子)、[教室](PREVIOUS_VERSIONS.md#教学楼-023--门窗上沿按实景64-间教室内饰)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$teach = 'models/blender/Teaching_0_2_5.blend'
+& $blender -b @flags -P scripts/teaching_0_2_5.py
+foreach ($k in 'toilet','swing','reach','diff','yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $teach @flags -P scripts/audit_teaching_0_2_5.py -- $k }
+python scripts/pending_teaching_0_2_5.py
+& $blender -b $teach @flags -P scripts/preview_teaching_0_2_5.py -- previews/Teaching_0_2_5 after
+& $blender -b $teach @flags -P scripts/preview_teaching_0_2_5.py -- previews/Teaching_0_2_5 after PlanSouth PlanMiddle PlanNorth PlanGallery
+python scripts/compare_teaching_0_2_5.py
+```
+
+构建是增量的，读 `Teaching_0_2_4.blend`。
+
+## 全校 0.8.8 · 换入教学楼 0.2.5
+
+[全校](models/blender/Zhonghua_Yuhua_0_8_8.blend) · [待核清单](previews/Campus_0_8_8/pending.csv) · [验收记录](previews/Campus_0_8_8/regression.txt)
+
+从 0.8.7 增量构建，只换教学楼，其余对象一个没动。和植物一起看，打开[植被 0.3.4](models/vegetation/Campus_Vegetation_0_3_4.blend)。
+
+```powershell
+$campus = 'models/blender/Zhonghua_Yuhua_0_8_8.blend'
+& $blender -b @flags -P scripts/campus_0_8_8.py
+foreach ($k in 'keep','hollow','stone','surface','route','mark','clash','wall','way','link','parts','open','pass','ring','paint','fence_shape','fence_sit','fence_clash','ground','seam','stream','admin','walk','diff','teaching','mesh','field') { & $blender -b $campus @flags -P scripts/audit_campus_0_8_8.py -- $k }
+foreach ($k in 'toilet','swing','reach','mesh','faces','walk','rail','doors') { & $blender -b $campus @flags -P scripts/audit_teaching_0_2_5.py -- $k }
+```
+
+## 植被 0.3.4 · 底图换成全校 0.8.8
+
+[模型](models/vegetation/Campus_Vegetation_0_3_4.blend) · 渲染图：[食堂体育馆](previews/Campus_Vegetation_0_3_3/)、[雕塑和前广场](previews/Campus_Vegetation_0_3_1/)、[屋面](previews/Campus_Vegetation_0_3_0/)、[前广场和操场等](previews/Campus_Vegetation_0_2_0/)、[院子和花园](previews/Campus_Vegetation_0_1_0/) · 检查记录：[本版](previews/Campus_Vegetation_0_3_4/check.txt)、[0.3.3](previews/Campus_Vegetation_0_3_3/check.txt)、[0.3.2](previews/Campus_Vegetation_0_3_2/check.txt)、[0.3.1](previews/Campus_Vegetation_0_3_1/check.txt)、[屋面](previews/Campus_Vegetation_0_3_0/check.txt)、[第二批](previews/Campus_Vegetation_0_2_0/check.txt)、[第一批](previews/Campus_Vegetation_0_1_0/check.txt)
+
+植被单独存一个文件，不放进全校模型。打开它就能看到全校 0.8.8 加植被，包括广场雕塑和食堂的场馆室内：全校和植物都是相对路径链接，`models/` 里的文件夹位置不能动。季节统一按 11 月下旬。0.3.4 只在 0.3.3 上换了底图，植物一棵没动。
+
+- **单株 263 个点。** 对象名是 `ZB_V编号_植物`，属性里写依据、等级、可信度和未核实项。
+- **草坪和地被约 8,300 m²，花槽垂枝约 470 m，高绿篱约 140 m。** 屋面佛甲草约 3,270 m²。
+- **集合。** 每区一个「植被_区名」，下面分单株、地被、草坪、草叶、推定。嫌卡就关掉「草叶」，地面贴图还在；「推定」可以一次隐藏；「底图_全校_0_8_8（链接）」关掉就只剩植被。操场西侧窄段的 8 棵单独在「植被_操场_西侧窄段树」。
+- **屋面。** 颜色分绿、黄绿、红褐，教学楼的分布取自 2025-06 卫星影像，行政楼的分布是推定。南楼西边约三分之二现在是温室，模型没有做温室，那一段单独在「植被_屋面_南楼温室位置」，关掉就是空出来的样子。
+- **树种都没有核实。** 道路花坛和食堂东路大半是推定。
+
+### 怎么改
+
+- **直接拖。** 在 Blender 里选 `ZB_V编号_` 开头的对象，移动、旋转、缩放、删除都行，存盘即可。
+- **按编号改。** 写一个修改表，用 `scripts/vegetation_edit.py` 挪、转、缩放、换种、删、加，根部高度自动落地，结果存成新文件，改动记在场景属性「修改记录」里。格式见脚本开头。
+- **以后接着加。** 增量脚本只往底本上添，手工改过的都保留。不要重跑构建脚本覆盖改过的文件。从头重建依次跑 `campus_vegetation_0_1_0.py`、`0_2_0.py`、`0_3_0.py`、`0_3_1.py`、`0_3_2.py`、`0_3_3.py`、`0_3_4.py`，每个都能在后面写底本和输出文件名。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--disable-autoexec','--python-exit-code','1')
+& $blender -b --factory-startup @flags -P scripts/vegetation_edit.py -- models/vegetation/Campus_Vegetation_0_3_4.blend 修改.json models/vegetation/Campus_Vegetation_0_3_5.blend
+& $blender -b models/vegetation/Campus_Vegetation_0_3_4.blend @flags -P scripts/check_campus_vegetation_0_3_4.py -- "$env:TEMP/veg_check.txt"
+& $blender -b models/vegetation/Campus_Vegetation_0_3_4.blend @flags -P scripts/preview_campus_vegetation_0_3_3.py -- "$env:TEMP/veg_preview"      # 后面加镜头名也能出前两批的图
+```
 
 ## 教学楼 0.2.4 · 南北两个院子
 

@@ -8,7 +8,20 @@
 
 接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件（README 只写现行版本，以前版本的说明在 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)），核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
 
-## 最新增量（教学楼 0.2.5 五层厕所，全校 0.8.8，植被 0.3.4，2026-12-30）
+## 最新增量（教学楼 0.2.6 饮水机，全校 0.8.9，植被 0.3.5，2026-12-30）
+
+[单体](models/blender/Teaching_0_2_6.blend) · [全校](models/blender/Zhonghua_Yuhua_0_8_9.blend) · [植被](models/vegetation/Campus_Vegetation_0_3_5.blend) · [前后对照](previews/Teaching_0_2_6/compare.html) · [待核](previews/Teaching_0_2_6/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_2_6/regression.txt)、[全校](previews/Campus_0_8_9/regression.txt)、[植被](previews/Campus_Vegetation_0_3_5/check.txt)
+
+- **用户决定（2026-12-30，看图 3）。** 长廊饮水机间每层一台，靠东墙居中；南楼一层饮水间一台，靠北墙正对门。房间照厕所装修，每台带滤芯和水管。
+- **内容。** 教学楼从 0.2.5 增量，新增 48 个对象，原有对象全部不变。全校只换教学楼，植被只换底图。做法见 [README](README.md)。
+- **依据。** 房间用途由用户说明，房间尺寸按现有模型。布置图是 `references/饮水机/标注_饮水机_图3_教学楼布置.png`，图上 1-B 是采用的摆法，2-A 画两台、实际按用户决定放一台。
+- **推定。** 墙砖、吊顶高度、筒灯和地漏；水管样式和走向；五层相同。没有这两类房间的照片。
+- **资产随之修改。** 饮水机的防烫标识、屏幕和扣手与底层拉开到 0.9 至 1.1 mm，门板的凹面拆成三块，去掉极小的面。外形尺寸不变，38 项检查重跑通过。
+- **检查。** 见验收记录。
+- **没做、没测。** 插座、检修口、找坡；没有同步到 UE5，没有导入 CS2，没有引擎测试。
+- **下一步。** 由用户定：其他楼要不要放饮水机，STREAM、行政楼、食堂的厕所先摆哪一栋，或同步到 UE5。
+
+## 上一增量（教学楼 0.2.5 五层厕所，全校 0.8.8，植被 0.3.4，2026-12-30）
 
 [单体](models/blender/Teaching_0_2_5.blend) · [全校](models/blender/Zhonghua_Yuhua_0_8_8.blend) · [植被](models/vegetation/Campus_Vegetation_0_3_4.blend) · [前后对照](previews/Teaching_0_2_5/compare.html) · [待核](previews/Teaching_0_2_5/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_2_5/regression.txt)、[全校](previews/Campus_0_8_8/regression.txt)、[植被](previews/Campus_Vegetation_0_3_4/check.txt)
 
@@ -32,7 +45,7 @@
 - **检查。** 38 项全部通过。过程中查出并改掉：接水盘两条孔几乎相连、远景脚轮没有着地、远景排水管起点歪、背板尖角露出上箱圆角、大平面的明暗不匀。
 - **没做、没测。** 碰撞体、柜门开合、电源线；没有导入 UE5 或 CS2，没有引擎测试。
 - **待核。** 本校机器的实测尺寸；放在哪些位置、每处几台；水管怎么接；背板到盘前沿模型是 193 mm，参数页“开档 183”没有说明量法。
-- **下一步。** 摆进教学楼每层长廊的饮水机间和南楼一层饮水间，摆前先问用户台数和靠哪面墙。
+- **下一步。** 教学楼 0.2.6 已摆好，见最上面一节。
 
 ## 厕所内饰资产包（2026-12-30）
 
