@@ -22,6 +22,7 @@
 | 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_8_8.blend) | 0.8.8 |
 | 引用的资产 | [教室资产包](models/blender/Classroom_Assets.blend)、[通用课桌椅](models/blender/Classroom_Set.blend) | 不编号 |
 | 室内资产 | [厕所内饰资产包](models/restroom/README.md)，25 件，一件一个文件，教学楼 0.2.5 已用上 | 不编号 |
+| 室内资产 | [饮水机](models/drinking_water/README.md)，一款，全校通用，还没有摆进各楼 | 不编号 |
 | 引用的资产 | [围墙零件](models/blender/Fence_Set.md)，四种，0.8.0 起已铺进全校 | 不编号 |
 | 植被资产 | [植被资产包](models/vegetation/README.md)，72 种，一种一个文件 | 不编号 |
 | 植被 | [西校区植被](models/vegetation/Campus_Vegetation_0_3_4.blend)，链接全校 0.8.8 和植被资产包 | 0.3.4 |
@@ -215,6 +216,14 @@ $flags = @('--disable-autoexec','--python-exit-code','1')
 25 件洁具、隔间和配件，一件一个 `.blend`，另有一间照教学楼平面布置的示范间。教学楼 0.2.5 已按它做好五层厕所，其他楼还没有摆。清单、用法、依据和重建方法在 [资产包说明](models/restroom/README.md)。
 
 ![厕所资产一览](previews/Restroom_Set/Overview.jpg)
+
+## 饮水机
+
+[说明](models/drinking_water/README.md) · [检查记录](previews/Drinking_Water/check.txt)
+
+![黑色机身，不锈钢接水处](previews/Drinking_Water/Hero.jpg)
+
+照 A.O. 史密斯 BZR800-T6H 做，503 × 495 × 1660 mm，一个常温龙头、一个热水龙头。机型由用户确认，外形尺寸来自厂家参数页，没有本校照片。前置滤芯、进水软管和排水管是单独的对象，可以隐藏，样式和走向为推定。还没有摆进各楼。
 
 ## 教室资产包
 

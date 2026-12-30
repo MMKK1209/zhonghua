@@ -21,6 +21,7 @@ Get-Content -Encoding UTF8 previews/V6_9/regression.txt
 
 ## 可选方向
 
+- **饮水机。** 资产已做好，在 `models/drinking_water/`，用法见 [说明](models/drinking_water/README.md)。还没有摆进教学楼的饮水机间和饮水间，摆放前先问用户台数和位置。
 - **厕所。** 通用资产包已做好，25 件，在 `models/restroom/`，一件一个文件，用法见 [说明](models/restroom/README.md)。教学楼 0.2.5 已摆好，其他楼还没有，摆放前先问用户。教学楼、行政楼、STREAM 的蹲位有两级台阶，教学楼和 STREAM 的台面是黑色石材。
 0. **植被。** 西校区地面两批和屋面都已摆好：`models/vegetation/Campus_Vegetation_0_3_4.blend`，链接全校 0.8.8。全校出新版后照 `scripts/campus_vegetation_0_3_4.py` 换底图。用户要求保留以后修改的余地：改动用 `scripts/vegetation_edit.py` 或直接在文件里改，存成新版本，不要重跑构建脚本覆盖。方案、分区图在仓库外 `references/植被/`，做法见交接计划“植被 0.3.0”和“植被 0.2.0”。
 1. **接着平台和广场往外做。** 行政楼一层隔墙和装修已在 0.2.0 做完，厕所设施和会议室椅子按用户要求先不做，二至四层缺图。食堂体育馆整栋室内已在 0.4.0 做完，厨卫设备、健身房和办公室陈设按用户要求留空。导入 CS2 前要给新材质烘焙贴图，并封住走道东端（等过街天桥）。
