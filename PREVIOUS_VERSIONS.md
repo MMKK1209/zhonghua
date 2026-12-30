@@ -12,6 +12,7 @@
 
 ## 目录
 
+- [教学楼 0.2.6 · 饮水机](#教学楼-026--饮水机)
 - [教学楼 0.2.5 · 五层厕所](#教学楼-025--五层厕所)
 - [全校 0.8.8 · 换入教学楼 0.2.5](#全校-088--换入教学楼-025)
 - [植被 0.3.4 · 底图换成全校 0.8.8](#植被-034--底图换成全校-088)
@@ -85,6 +86,41 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 教学楼 0.2.6 · 饮水机
+
+[单体](models/blender/Teaching_0_2_6.blend) · **[前后对照](previews/Teaching_0_2_6/compare.html)** · [待核清单](previews/Teaching_0_2_6/pending.csv) · [验收记录](previews/Teaching_0_2_6/regression.txt)
+
+| 长廊饮水机间 | 南楼一层饮水间 |
+| --- | --- |
+| ![靠东墙居中一台](previews/Teaching_0_2_6/after_Gallery.jpg) | ![靠北墙居中一台，正对门](previews/Teaching_0_2_6/after_South.jpg) |
+
+从 0.2.5 增量构建，放 6 台[饮水机](models/drinking_water/README.md)，新增 48 个对象，原有 12,884 个对象一个没动。
+
+| 房间 | 台数 | 位置 | 依据 |
+| --- | --- | --- | --- |
+| 长廊饮水机间，一至五层 | 每层 1 台 | 靠东墙居中，朝西 | 用户看图选定，没有照片 |
+| 南楼一层饮水间 | 1 台 | 靠北墙居中，正对门 | 用户看图选定，没有照片 |
+
+- **装修。** 照厕所做：白墙砖贴到吊顶，吊顶离地 2.70 m，圆形筒灯，一个地漏。用户同意，没有照片，为推定。灰色地砖、门和台阶没有动。
+- **水管。** 每台带前置滤芯、进水软管和排水管，是单独的子对象，可以隐藏。样式和走向为推定。
+- **怎么改。** 位置都在 `scripts/teaching_water_0_2_6.py`，改完重建。六台共用网格。
+- **命名。** `JX_层_饮水_房间_构件`，在集合 `JX_饮水` 里。房间名“廊饮”是长廊饮水机间，“南饮”是南楼一层饮水间。
+- **没做。** 插座、检修口、找坡，以及二至五层与南楼饮水间同位置的房间（用途不明）。
+- **其余内容**与以前相同：[厕所](PREVIOUS_VERSIONS.md#教学楼-025--五层厕所)、[院子](PREVIOUS_VERSIONS.md#教学楼-024--南北两个院子)、[教室](PREVIOUS_VERSIONS.md#教学楼-023--门窗上沿按实景64-间教室内饰)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$teach = 'models/blender/Teaching_0_2_6.blend'
+& $blender -b @flags -P scripts/teaching_0_2_6.py
+foreach ($k in 'water','diff','toilet','swing','reach','yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $teach @flags -P scripts/audit_teaching_0_2_6.py -- $k }
+python scripts/pending_teaching_0_2_6.py
+foreach ($k in 'Gallery','GalleryDoor','South','SouthDoor','PlanGallery','PlanSouth') { & $blender -b $teach @flags -P scripts/preview_teaching_0_2_6.py -- previews/Teaching_0_2_6 after $k }
+python scripts/compare_teaching_0_2_6.py
+```
+
+构建是增量的，读 `Teaching_0_2_5.blend`。
 
 ## 教学楼 0.2.5 · 五层厕所
 

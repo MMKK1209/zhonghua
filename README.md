@@ -4,7 +4,7 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。全校模型从 0.1.0 起独立编号，引用最新的 STREAM 单体；没有改动 STREAM 时不出新单体。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.1，教学楼单体是 0.2.6，食堂体育馆单体是 0.4.0，广场雕塑单体是 0.1.0，全校是 0.8.9。STREAM 四层和通用资产已完成，教学楼 65 间教室都有内饰，五层厕所、饮水机房间和南北两个院子已建好。全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场、食堂前走道、食堂体育馆外观和整栋室内、食堂一层北入口和走道、食堂西北角的新电梯、主席台、操场（小花园没有地面照片）、STREAM 北面的劳劳亭花园、西大门、西校区围墙，北门和食堂东车行口的道闸铁门，西地库坡道四周的围墙，教学区的内部道路，以及 STREAM 前广场上的雕塑“花开中华”（西门还空着；植物不在全校文件里，单独一个植被文件）。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.1，教学楼单体是 0.2.7，食堂体育馆单体是 0.4.0，广场雕塑单体是 0.1.0，全校是 0.8.9（里面的教学楼还是 0.2.6）。STREAM 四层和通用资产已完成，教学楼 65 间教室都有内饰，五层厕所、饮水机房间和南北两个院子已建好。全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场、食堂前走道、食堂体育馆外观和整栋室内、食堂一层北入口和走道、食堂西北角的新电梯、主席台、操场（小花园没有地面照片）、STREAM 北面的劳劳亭花园、西大门、西校区围墙，北门和食堂东车行口的道闸铁门，西地库坡道四周的围墙，教学区的内部道路，以及 STREAM 前广场上的雕塑“花开中华”（西门还空着；植物不在全校文件里，单独一个植被文件）。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
 
 远端只保存现行版本的模型。旧版 `.blend` 只在作者本地，文档里指向旧版模型的链接打不开，需要读上一版模型的构建和差异检查在新克隆里跑不了。
 
@@ -16,13 +16,14 @@
 | --- | --- | --- |
 | 单体模型 | [STREAM 学习中心](models/blender/STREAM_V6_9_4.blend) | V6.9.4 |
 | 单体模型 | [行政楼](models/blender/Admin_0_2_1.blend) | 0.2.1 |
-| 单体模型 | [教学楼](models/blender/Teaching_0_2_6.blend) | 0.2.6 |
+| 单体模型 | [教学楼](models/blender/Teaching_0_2_7.blend) | 0.2.7 |
 | 单体模型 | [食堂体育馆](models/blender/Canteen_0_4_0.blend) | 0.4.0 |
 | 单体模型 | [广场雕塑](models/blender/Sculpture_0_1_0.blend) | 0.1.0 |
 | 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_8_9.blend) | 0.8.9 |
 | 引用的资产 | [教室资产包](models/blender/Classroom_Assets.blend)、[通用课桌椅](models/blender/Classroom_Set.blend) | 不编号 |
 | 室内资产 | [厕所内饰资产包](models/restroom/README.md)，25 件，一件一个文件，教学楼已用上 | 不编号 |
 | 室内资产 | [饮水机](models/drinking_water/README.md)，一款，全校通用，教学楼已用上 6 台 | 不编号 |
+| 室内资产 | [储物柜](models/lockers/README.md)，两款：教学楼储物间的蓝白柜、体育馆外走道的白柜，还没有摆进各楼 | 不编号 |
 | 引用的资产 | [围墙零件](models/blender/Fence_Set.md)，四种，0.8.0 起已铺进全校 | 不编号 |
 | 植被资产 | [植被资产包](models/vegetation/README.md)，72 种，一种一个文件 | 不编号 |
 | 植被 | [西校区植被](models/vegetation/Campus_Vegetation_0_3_5.blend)，链接全校 0.8.9 和植被资产包 | 0.3.5 |
@@ -31,40 +32,45 @@
 
 除植被外，六个模型的贴图都已内嵌，不链接外部 `.blend`。配套资产没有更新的版本，仍在使用，制作说明见旧版文档的 [V6.9](PREVIOUS_VERSIONS.md#stream-v69--四层交界收尾实景陈设与通用资产) 和 [V6.9.2](PREVIOUS_VERSIONS.md#stream-v692--外立面校正与南门厅平顶) 两节。
 
-## 教学楼 0.2.6 · 饮水机
+## 教学楼 0.2.7 · 储物间打通和内饰，楼梯间北侧打开
 
-[单体](models/blender/Teaching_0_2_6.blend) · **[前后对照](previews/Teaching_0_2_6/compare.html)** · [待核清单](previews/Teaching_0_2_6/pending.csv) · [验收记录](previews/Teaching_0_2_6/regression.txt)
+[单体](models/blender/Teaching_0_2_7.blend) · **[前后对照](previews/Teaching_0_2_7/compare.html)** · [二层平面](previews/Teaching_0_2_7/plan_2F_0.2.7.png) · [待核清单](previews/Teaching_0_2_7/pending.csv) · [验收记录](previews/Teaching_0_2_7/regression.txt)
 
-| 长廊饮水机间 | 南楼一层饮水间 |
+| 储物间，南楼二层 | 楼梯间，从北面走廊看 |
 | --- | --- |
-| ![靠东墙居中一台](previews/Teaching_0_2_6/after_Gallery.jpg) | ![靠北墙居中一台，正对门](previews/Teaching_0_2_6/after_South.jpg) |
+| ![隔墙拆掉，照实景做内饰](previews/Teaching_0_2_7/after_Photo.jpg) | ![通北面走廊的门和墙打开](previews/Teaching_0_2_7/after_PassNorth.jpg) |
 
-从 0.2.5 增量构建，放 6 台[饮水机](models/drinking_water/README.md)，新增 48 个对象，原有 12,884 个对象一个没动。
+从 0.2.6 增量构建，删掉 36 个门的对象，改 42 个墙和顶的对象，新增 210 个储物间内饰的对象，其余 12,854 个没动。**全校 0.8.9 里还是教学楼 0.2.6**，用户决定等储物柜做完再换入。
 
-| 房间 | 台数 | 位置 | 依据 |
-| --- | --- | --- | --- |
-| 长廊饮水机间，一至五层 | 每层 1 台 | 靠东墙居中，朝西 | 用户看图选定，没有照片 |
-| 南楼一层饮水间 | 1 台 | 靠北墙居中，正对门 | 用户看图选定，没有照片 |
+| 部位 | 做法 | 依据 |
+| --- | --- | --- |
+| 两教室之间的储物间，每层 6 间，五层共 30 间 | 中间隔墙从楼面到板底整道拆掉，南北两头的门保留 | 用户说明后期改造，并在平面图上圈出；2024-11 实景（references/储物柜 cw01、cw02、cw09）证实隔墙整道拆除、门保留 |
+| 储物间地面 | 拆墙处一条水泥 0.34 m；两侧、门口和沿墙有 0.20 m 深色边带；中间水磨石，正中一条纵缝 | 同一组实景；**沿两侧墙的边带被柜子挡住，为推定** |
+| 储物间墙面和顶 | 灰墙砖高 1.30 m，砖 0.30 × 0.10 m，凸角白色圆条，以上刷白；白色平顶离地 3.03 m | 实景反算，误差约 0.05 m |
+| 储物间灯和空调 | 两盏 1.2 m 长条灯横放，灯底 2.75 m；两台壁挂空调分在原隔墙两侧，底边 2.32 m，带线槽和插座盒 | 实景；**南半的灯按对称推定，空调在西墙由用户选定** |
+| 教室 2、3 之间的楼梯，二至五层，三栋楼共 12 处 | 通北面走廊的双开门、两侧墙垛和门上的墙拆掉，通道南北直通 | 用户说明，看图选定；没有照片 |
 
-- **装修。** 照厕所做：白墙砖贴到吊顶，吊顶离地 2.70 m，圆形筒灯，一个地漏。用户同意，没有照片，为推定。灰色地砖、门和台阶没有动。
-- **水管。** 每台带前置滤芯、进水软管和排水管，是单独的子对象，可以隐藏。样式和走向为推定。
-- **怎么改。** 位置都在 `scripts/teaching_water_0_2_6.py`，改完重建。六台共用网格。
-- **命名。** `JX_层_饮水_房间_构件`，在集合 `JX_饮水` 里。房间名“廊饮”是长廊饮水机间，“南饮”是南楼一层饮水间。
-- **没做。** 插座、检修口、找坡，以及二至五层与南楼饮水间同位置的房间（用途不明）。
-- **其余内容**与以前相同：[厕所](PREVIOUS_VERSIONS.md#教学楼-025--五层厕所)、[院子](PREVIOUS_VERSIONS.md#教学楼-024--南北两个院子)、[教室](PREVIOUS_VERSIONS.md#教学楼-023--门窗上沿按实景64-间教室内饰)。
+- **没动的。** 一层楼梯间的门和墙（2024-12 照片拍到中楼一层南面那道墙），楼梯平台背后的外墙，通道和梯段之间的墙，两扇通往地下的门。
+- **楼梯间拆除处的面层。** 墙砖、涂料和吊顶照旁边原有的做法接平，为推定。
+- **只拍到一间。** 实景没写哪栋哪层，30 间按同一做法，由用户同意。
+- **没做。** 储物柜（下一步）、桌椅、杯架，平顶上的检修口，空调外机；门锁的样子与实景不同，没有改。
+- **怎么改。** 位置都在 `scripts/teaching_open_0_2_7.py`，改完重建。各层平面图用 `scripts/plan_teaching.py` 从模型剖切。
+- **其余内容**与以前相同：[饮水机](PREVIOUS_VERSIONS.md#教学楼-026--饮水机)、[厕所](PREVIOUS_VERSIONS.md#教学楼-025--五层厕所)、[院子](PREVIOUS_VERSIONS.md#教学楼-024--南北两个院子)、[教室](PREVIOUS_VERSIONS.md#教学楼-023--门窗上沿按实景64-间教室内饰)。
 
 ```powershell
 $blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
 $flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
-$teach = 'models/blender/Teaching_0_2_6.blend'
-& $blender -b @flags -P scripts/teaching_0_2_6.py
-foreach ($k in 'water','diff','toilet','swing','reach','yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $teach @flags -P scripts/audit_teaching_0_2_6.py -- $k }
-python scripts/pending_teaching_0_2_6.py
-foreach ($k in 'Gallery','GalleryDoor','South','SouthDoor','PlanGallery','PlanSouth') { & $blender -b $teach @flags -P scripts/preview_teaching_0_2_6.py -- previews/Teaching_0_2_6 after $k }
-python scripts/compare_teaching_0_2_6.py
+$teach = 'models/blender/Teaching_0_2_7.blend'
+& $blender -b @flags -P scripts/teaching_0_2_7.py
+foreach ($k in 'open','lining','diff','water','toilet','swing','reach','yard','props','room1','room2','copies','heads','steps','sight','floor','wet','board','mesh','walk','rail','doors','faces','spec') { & $blender -b $teach @flags -P scripts/audit_teaching_0_2_7.py -- $k }
+python scripts/pending_teaching_0_2_7.py
+& $blender -b $teach @flags -P scripts/preview_teaching_0_2_7.py -- previews/Teaching_0_2_7 after
+& $blender -b $teach @flags -P scripts/plan_teaching.py -- cut "$env:TEMP/teaching_plan.pkl"
+python scripts/plan_teaching.py draw "$env:TEMP/teaching_plan.pkl" previews/Teaching_0_2_7 0.2.7 0 1 2 3 4
+python scripts/compare_teaching_0_2_7.py
 ```
 
-构建是增量的，读 `Teaching_0_2_5.blend`。
+构建是增量的，读 `Teaching_0_2_6.blend`。
 
 ## 食堂体育馆 0.4.0 · 羽毛球馆改布置，整栋室内补完
 
@@ -209,6 +215,12 @@ $flags = @('--disable-autoexec','--python-exit-code','1')
 25 件洁具、隔间和配件，一件一个 `.blend`，另有一间照教学楼平面布置的示范间。教学楼 0.2.5 已按它做好五层厕所，其他楼还没有摆。清单、用法、依据和重建方法在 [资产包说明](models/restroom/README.md)。
 
 ![厕所资产一览](previews/Restroom_Set/Overview.jpg)
+
+## 储物柜
+
+[说明](models/lockers/README.md) · [检查记录](previews/Lockers/check.txt)
+
+两款：教学楼储物间的蓝白柜，3 列 2 层一组，两组叠成 4 层；体育馆外走道的两层白柜。照 2024-11 和 2026-05 的实拍做，尺寸由照片反算，柜门能打开，另有远景版。还没有摆进各楼。
 
 ## 饮水机
 
