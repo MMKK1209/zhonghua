@@ -1,0 +1,10 @@
+{
+ "base": "Teaching_0_2_8.blend",
+ "added": 0,
+ "removed": 0,
+ "moved": 0,
+ "material_changed": {
+  "ME_白板_希沃交互屏_LOD0": 65,
+  "ME_讲台_斜玻璃与内嵌屏_LOD0": 65
+ }
+}
