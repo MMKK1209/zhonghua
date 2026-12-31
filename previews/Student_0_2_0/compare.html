@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>秋装男生 · 写实版对照</title>
+<style>
+body{margin:0 auto;max-width:1180px;padding:2vw;font:16px/1.65 system-ui;color:#222e39;background:#f2f3f4}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(20px,3vw,30px)}
+select{padding:.6em;background:white;color:inherit;font:inherit;border-radius:6px;border:1px solid #bbc2c8}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1.2vw}figure{margin:0}img{display:block;width:100%;height:auto}
+figcaption{font-weight:600;margin-bottom:.5em}a{color:#8a1c3c}p{font-size:14px}
+</style>
+<header><h1>中华中学秋装男生</h1><select aria-label="切换角度">
+<option value="detail">上身近景</option><option value="front">自然站姿</option><option value="side">侧面</option><option value="back">背面</option><option value="bind">参考姿势</option><option value="test">屈肘抬腿</option></select></header>
+<main><figure><figcaption>原版　0.1.0</figcaption><img id="a" src="../Student_0_1_0/detail.png" alt="原版"></figure>
+<figure><figcaption>写实版　0.2.0</figcaption><img id="b" src="detail.png" alt="写实版"></figure></main>
+<p>两版采用同一机位。新版调整了灯光和曝光。<a href="portrait.png">查看新版面部特写</a>　<a href="check.txt">查看模型检查</a></p>
+<script>
+document.querySelector('select').onchange=function(){
+document.getElementById('a').src='../Student_0_1_0/'+this.value+'.png'
+document.getElementById('b').src=this.value+'.png'
+}
+</script></html>
