@@ -6,7 +6,7 @@
 
 地图模型在 `main` 分支上持续开发。该分支维护可供多个引擎复用的 Blender 源模型、贴图、预览和构建脚本。沿用米制、既有场地原点和楼层标高。全校模型从 0.1.0 起独立编号，引用最新的 STREAM 单体；没有改动 STREAM 时不出新单体。推测构件在对象属性中标注依据和未核实项。
 
-**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.2，教学楼单体是 0.3.1，食堂体育馆单体是 0.4.0，广场雕塑单体是 0.1.0，全校是 0.8.13。STREAM 四层和通用资产已完成，教学楼 65 间教室都有内饰，五层厕所、饮水机房间、储物间和南北两个院子已建好，三部电梯可以升降和开门，楼顶是菜地和温室。全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场、食堂前走道、食堂体育馆外观和整栋室内、食堂一层北入口和走道、食堂西北角的新电梯、主席台、操场（小花园没有地面照片）、STREAM 北面的劳劳亭花园、西大门、西校区围墙，北门和食堂东车行口的道闸铁门，西地库坡道四周的围墙，教学区的内部道路，以及 STREAM 前广场上的雕塑“花开中华”（西门还空着；植物不在全校文件里，单独一个植被文件）。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
+**当前进度**　STREAM 单体是 V6.9.4，行政楼单体是 0.2.2，教学楼单体是 0.3.2，食堂体育馆单体是 0.4.0，广场雕塑单体是 0.1.0，全校是 0.8.14。STREAM 四层和通用资产已完成，教学楼 65 间教室都有内饰，五层厕所、饮水机房间、储物间和南北两个院子已建好，三部电梯可以升降和开门，楼顶是菜地和温室，高三(4)班摆了书本和书包。全校已建好地面、教学楼、行政楼外观和一层室内、31.05 平台、STREAM 前广场、食堂前走道、食堂体育馆外观和整栋室内、食堂一层北入口和走道、食堂西北角的新电梯、主席台、操场（小花园没有地面照片）、STREAM 北面的劳劳亭花园、西大门、西校区围墙，北门和食堂东车行口的道闸铁门，西地库坡道四周的围墙，教学区的内部道路，以及 STREAM 前广场上的雕塑“花开中华”（西门还空着；植物不在全校文件里，单独一个植被文件）。STREAM 待核的 45 项见[待核清单](previews/V6_9_4/pending.csv)。下一步见 [进度与计划](AGENT_HANDOFF_PLAN.md) 和 [接力提示词](NEXT_AGENT_PROMPT.md)。
 
 远端只保存现行版本的模型。旧版 `.blend` 只在作者本地，文档里指向旧版模型的链接打不开，需要读上一版模型的构建和差异检查在新克隆里跑不了。
 
@@ -18,46 +18,49 @@
 | --- | --- | --- |
 | 单体模型 | [STREAM 学习中心](models/blender/STREAM_V6_9_4.blend) | V6.9.4 |
 | 单体模型 | [行政楼](models/blender/Admin_0_2_2.blend) | 0.2.2 |
-| 单体模型 | [教学楼](models/blender/Teaching_0_3_1.blend) | 0.3.1 |
+| 单体模型 | [教学楼](models/blender/Teaching_0_3_2.blend) | 0.3.2 |
 | 单体模型 | [食堂体育馆](models/blender/Canteen_0_4_0.blend) | 0.4.0 |
 | 单体模型 | [广场雕塑](models/blender/Sculpture_0_1_0.blend) | 0.1.0 |
-| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_8_13.blend) | 0.8.13 |
+| 整体模型 | [全校](models/blender/Zhonghua_Yuhua_0_8_14.blend) | 0.8.14 |
 | 引用的资产 | [教室资产包](models/blender/Classroom_Assets.blend)、[通用课桌椅](models/blender/Classroom_Set.blend) | 不编号 |
 | 室内资产 | [厕所内饰资产包](models/restroom/README.md)，25 件，一件一个文件，教学楼已用上 | 不编号 |
 | 室内资产 | [饮水机](models/drinking_water/README.md)，一款，全校通用，教学楼已用上 6 台 | 不编号 |
 | 室内资产 | [储物柜](models/lockers/README.md)，两款：教学楼储物间的蓝白柜、体育馆外走道的白柜；教学楼已用上蓝白柜 600 组，白柜还没有摆 | 不编号 |
-| 室内资产 | [书本](models/books/README.md)，8 种单本和 7 件成组的书，学生课桌上用，还没有摆 | 不编号 |
-| 室内资产 | [书包](models/bags/README.md)，10 款 26 个造型，能挂课桌侧钩和椅背，还没有摆 | 不编号 |
+| 室内资产 | [书本](models/books/README.md)，8 种单本和 7 件成组的书，学生课桌上用，教学楼高三(4)班已摆 | 不编号 |
+| 室内资产 | [书包](models/bags/README.md)，10 款 26 个造型，能挂课桌侧钩和椅背，教学楼高三(4)班已摆 20 个 | 不编号 |
 | 引用的资产 | [围墙零件](models/blender/Fence_Set.md)，四种，0.8.0 起已铺进全校 | 不编号 |
 | 植被资产 | [植被资产包](models/vegetation/README.md)，72 种，一种一个文件 | 不编号 |
 | 农场资产 | [农作物](models/crops/README.md)，16 件，黄瓜架、棉花、生菜、油菜花、草莓架等，其中六种和土垄已摆上教学楼楼顶 | 不编号 |
-| 农场资产 | [南楼屋顶温室](models/greenhouse/README.md)，48 × 8.6 m，里面摆满草莓架，已放进全校 0.8.13 | 0.1.1 |
-| 植被 | [西校区植被](models/vegetation/Campus_Vegetation_0_3_10.blend)，链接全校 0.8.13、植被资产包和农作物资产 | 0.3.10 |
+| 农场资产 | [南楼屋顶温室](models/greenhouse/README.md)，48 × 8.6 m，里面摆满草莓架，已放进全校 | 0.1.1 |
+| 植被 | [西校区植被](models/vegetation/Campus_Vegetation_0_3_11.blend)，链接全校 0.8.14、植被资产包和农作物资产 | 0.3.11 |
 | 配套资产 | [构件库](models/blender/STREAM_Modules_V6_9.blend)、[glTF](models/export/V6_9/index.json)、[摆放表](models/export/V6_9/placements.csv) | V6.9 |
 | 配套资产 | [引擎贴图清单](models/textures/V6_9_2/materials.json)，部分贴图指向 `V6_9` 和 `V6_9_1` | V6.9.2 |
 
 除植被外，六个模型的贴图都已内嵌，不链接外部 `.blend`。配套资产没有更新的版本，仍在使用，制作说明见旧版文档的 [V6.9](PREVIOUS_VERSIONS.md#stream-v69--四层交界收尾实景陈设与通用资产) 和 [V6.9.2](PREVIOUS_VERSIONS.md#stream-v692--外立面校正与南门厅平顶) 两节。
 
-## 教学楼 0.3.1 · 屋面改成教学农场
+## 教学楼 0.3.2 · 高三(4)班摆上书本和书包
 
-[单体](models/blender/Teaching_0_3_1.blend) · [待核清单](previews/Teaching_0_3_1/pending.csv) · [验收记录](previews/Teaching_0_3_1/regression.txt) · [屋面检查](previews/Teaching_0_3_1/check.txt)
+[单体](models/blender/Teaching_0_3_2.blend) · **[前后对照](previews/Teaching_0_3_2/compare.html)** · [待核清单](previews/Teaching_0_3_2/pending.csv) · [验收记录](previews/Teaching_0_3_2/regression.txt)
 
-从 0.3.0 增量构建，只换屋面一个对象：原来的草皮改成菜地的土面（约 1,700 m²）、红砖走道、垄间踏步砖和压边，南楼西段是温室下面的平地。其余 13,926 个对象没动。单体里没有作物和温室，**作物在植被文件里，温室在全校文件里**。
+![从讲台看高三(4)班](previews/Teaching_0_3_2/after_RoomFront.jpg)
 
-- **依据。** 楼顶航拍（现代快报 2025-03-20 报道），用八个楼角校正，误差 0.35 m 以内。平面数据在 `scripts/roof_farm_plan.py`。
-- **没做。** 太阳能板和空调外机，占地空着。
-- **电梯怎么动、其余内容** 见 [0.3.0 的说明](PREVIOUS_VERSIONS.md#教学楼-030--活动电梯和电梯厅墙面)。
+从 0.3.1 增量构建，只在南楼二层高三(4)班样板间新增 108 个对象，原有对象没动。状态是课间：人不在，各桌摆得不一样，有空桌。其余 64 间教室没有摆。
+
+- **书。** 48 张课桌里 12 张桌面是空的，17 张有一摞书堆，其余是一两本单书、摊开的书、散卷或竖放的一排；22 个桌斗里有书；讲桌没有设备的一半放三本书和一叠试卷。集合 `JX_书本`。
+- **书包。** 20 个：15 个挂在第 1 至 3 组靠南一列的课桌侧钩上，每条过道只挂一侧，过道最窄还有 0.60 m；5 个挂在第 6 排椅背上。集合 `JX_书包`。
+- **依据。** 书的样子和挂侧钩照本校高三视频（2025-03-19）；挂椅背是用户要求，没有照片。**每个座位放哪种书、哪款包是分配的。**
+- **改摆法。** 改 `scripts/teaching_room_0_3_2.py`，重建到新文件。
+- **楼顶农场见** [0.3.1 的说明](PREVIOUS_VERSIONS.md#教学楼-031--屋面改成教学农场)，**电梯怎么动见** [0.3.0 的说明](PREVIOUS_VERSIONS.md#教学楼-030--活动电梯和电梯厅墙面)。
 
 ```powershell
 $blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
 $flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
-$teach = 'models/blender/Teaching_0_3_1.blend'
-& $blender -b @flags -P scripts/teaching_0_3_1.py
-& $blender -b @flags -P scripts/check_roof_farm.py -- teaching previews/Teaching_0_3_1/check.txt
-foreach ($k in 'mesh','faces','level','rail','steps','walk','open','look','floor','doors') { & $blender -b $teach @flags -P scripts/audit_teaching_0_3_1.py -- $k }
+$teach = 'models/blender/Teaching_0_3_2.blend'
+& $blender -b @flags -P scripts/teaching_0_3_2.py
+foreach ($k in 'items','diff','mesh','faces','level','rail','steps','walk','open','look','floor','doors') { & $blender -b $teach @flags -P scripts/audit_teaching_0_3_2.py -- $k }
 ```
 
-构建读 `Teaching_0_3_0.blend`，成品已存在时会停下，不覆盖。
+构建读 `Teaching_0_3_1.blend`，成品已存在时会停下，不覆盖。
 
 ## 食堂体育馆 0.4.0 · 羽毛球馆改布置，整栋室内补完
 
@@ -99,17 +102,16 @@ python scripts/compare_canteen_0_4_0.py
 
 构建读 `Canteen_0_3_0.blend`。
 
-## 全校 0.8.13 · 换入教学楼 0.3.1，放上屋顶温室
+## 全校 0.8.14 · 换入教学楼 0.3.2
 
-[全校](models/blender/Zhonghua_Yuhua_0_8_13.blend) · [待核清单](previews/Campus_0_8_13/pending.csv) · [验收记录](previews/Campus_0_8_13/regression.txt)
+[全校](models/blender/Zhonghua_Yuhua_0_8_14.blend) · [待核清单](previews/Campus_0_8_14/pending.csv) · [验收记录](previews/Campus_0_8_14/regression.txt)
 
-从 0.8.12 增量构建：换入教学楼 0.3.1，南楼屋面西段放上[温室 0.1.1](models/greenhouse/README.md)，其余 25,163 个对象没动。温室在集合「屋顶农场_温室」里；近景草莓架关着，要走近看时打开「温室_草莓架_近景」，关掉远景。开门改 `WS_门_控制` 的“开度”。
+从 0.8.13 增量构建，只换教学楼。屋顶温室见 [0.8.13 的说明](PREVIOUS_VERSIONS.md#全校-0813--换入教学楼-031放上屋顶温室)。
 
 ```powershell
-$campus = 'models/blender/Zhonghua_Yuhua_0_8_13.blend'
-& $blender -b @flags -P scripts/campus_0_8_13.py
-& $blender -b @flags -P scripts/check_roof_farm.py -- campus previews/Campus_0_8_13/check.txt
-foreach ($k in 'keep','diff','mesh','clash','teaching') { & $blender -b $campus @flags -P scripts/audit_campus_0_8_13.py -- $k }
+$campus = 'models/blender/Zhonghua_Yuhua_0_8_14.blend'
+& $blender -b @flags -P scripts/campus_0_8_14.py
+foreach ($k in 'keep','diff','mesh','clash','teaching') { & $blender -b $campus @flags -P scripts/audit_campus_0_8_14.py -- $k }
 ```
 
 ## 广场雕塑 0.1.0 · “花开中华”
@@ -133,7 +135,7 @@ STREAM 前广场草坪上的红色雕塑。全校 0.8.5 起放入，28 个 `DS_`
 
 - **名称。** “花开中华”只有一处来源，是小红书“璀璨雨花”2025-03-27 的笔记。作者和材质没有查到。
 - **没做。** 顶部内侧的连接件、宽面中间的竖线、底座、射灯和铭牌，都没有看得清的照片。
-- **和植物一起看。** 打开植被 0.3.10。
+- **和植物一起看。** 打开植被 0.3.11。
 - **怎么改。** 形状和尺寸都在 `scripts/sculpture_plan_0_1_0.py`，总高只改 `HEIGHT`；四条共用网格，在 Blender 里改一片，四条一起变。改完重建单体，再重建全校。
 
 照片和来源见仓库外的 `D:\zhzx\references\广场雕塑\来源索引.md`。
@@ -191,11 +193,11 @@ foreach ($p in 'compare','faces','openings') { & $blender @flags -P scripts/audi
 python scripts/pending_admin_0_2_2.py
 ```
 
-## 植被 0.3.10 · 教学楼楼顶换成菜地
+## 植被 0.3.11 · 底图换成全校 0.8.14
 
-[模型](models/vegetation/Campus_Vegetation_0_3_10.blend) · 渲染图：[本版楼顶农场](previews/Campus_Vegetation_0_3_10/)、[行政楼北面](previews/Campus_Vegetation_0_3_9/)、[小路两侧](previews/Campus_Vegetation_0_3_8/)、[院子草坪](previews/Campus_Vegetation_0_3_7/)、[食堂体育馆](previews/Campus_Vegetation_0_3_3/)、[雕塑和前广场](previews/Campus_Vegetation_0_3_1/)、[屋面](previews/Campus_Vegetation_0_3_0/)、[前广场和操场等](previews/Campus_Vegetation_0_2_0/)、[院子和花园](previews/Campus_Vegetation_0_1_0/) · 检查记录：[本版](previews/Campus_Vegetation_0_3_9/check.txt)、[0.3.8](previews/Campus_Vegetation_0_3_8/check.txt)、[0.3.7](previews/Campus_Vegetation_0_3_7/check.txt)、[0.3.6](previews/Campus_Vegetation_0_3_6/check.txt)、[0.3.5](previews/Campus_Vegetation_0_3_5/check.txt)、[0.3.4](previews/Campus_Vegetation_0_3_4/check.txt)、[0.3.3](previews/Campus_Vegetation_0_3_3/check.txt)、[0.3.2](previews/Campus_Vegetation_0_3_2/check.txt)、[0.3.1](previews/Campus_Vegetation_0_3_1/check.txt)、[屋面](previews/Campus_Vegetation_0_3_0/check.txt)、[第二批](previews/Campus_Vegetation_0_2_0/check.txt)、[第一批](previews/Campus_Vegetation_0_1_0/check.txt)
+[模型](models/vegetation/Campus_Vegetation_0_3_11.blend) · 渲染图：[楼顶农场](previews/Campus_Vegetation_0_3_10/)、[行政楼北面](previews/Campus_Vegetation_0_3_9/)、[小路两侧](previews/Campus_Vegetation_0_3_8/)、[院子草坪](previews/Campus_Vegetation_0_3_7/)、[食堂体育馆](previews/Campus_Vegetation_0_3_3/)、[雕塑和前广场](previews/Campus_Vegetation_0_3_1/)、[屋面](previews/Campus_Vegetation_0_3_0/)、[前广场和操场等](previews/Campus_Vegetation_0_2_0/)、[院子和花园](previews/Campus_Vegetation_0_1_0/) · 检查记录：[本版](previews/Campus_Vegetation_0_3_11/check.txt)、[0.3.10](previews/Campus_Vegetation_0_3_10/check.txt)、[0.3.9](previews/Campus_Vegetation_0_3_9/check.txt)、[0.3.8](previews/Campus_Vegetation_0_3_8/check.txt)、[0.3.7](previews/Campus_Vegetation_0_3_7/check.txt)、[0.3.6](previews/Campus_Vegetation_0_3_6/check.txt)、[0.3.5](previews/Campus_Vegetation_0_3_5/check.txt)、[0.3.4](previews/Campus_Vegetation_0_3_4/check.txt)、[0.3.3](previews/Campus_Vegetation_0_3_3/check.txt)、[0.3.2](previews/Campus_Vegetation_0_3_2/check.txt)、[0.3.1](previews/Campus_Vegetation_0_3_1/check.txt)、[屋面](previews/Campus_Vegetation_0_3_0/check.txt)、[第二批](previews/Campus_Vegetation_0_2_0/check.txt)、[第一批](previews/Campus_Vegetation_0_1_0/check.txt)
 
-植被单独存一个文件，不放进全校模型。打开它就能看到全校 0.8.13 加植被，包括屋顶温室、广场雕塑和食堂的场馆室内：全校和植物都是相对路径链接，`models/` 里的文件夹位置不能动。季节统一按 11 月下旬。0.3.10 把教学楼屋面的佛甲草换成 66 垄菜地，底图换成全校 0.8.13，其余植物一棵没动。行政楼北面的树见 [0.3.9 的说明](PREVIOUS_VERSIONS.md#植被-039--照照片补行政楼北面的树地被去掉方格)。
+植被单独存一个文件，不放进全校模型。打开它就能看到全校 0.8.14 加植被，包括屋顶温室、广场雕塑和食堂的场馆室内：全校和植物都是相对路径链接，`models/` 里的文件夹位置不能动。季节统一按 11 月下旬。0.3.11 只把底图换成全校 0.8.14，植物一棵没动。0.3.10 把教学楼屋面换成 66 垄菜地。行政楼北面的树见 [0.3.9 的说明](PREVIOUS_VERSIONS.md#植被-039--照照片补行政楼北面的树地被去掉方格)。
 
 ![楼顶菜地](previews/Campus_Vegetation_0_3_10/MidRoof.jpg)
 
@@ -204,7 +206,7 @@ python scripts/pending_admin_0_2_2.py
 - **走近看。** 默认是远景版；打开「植被_屋顶农场_近景」，关掉其余几个子集合，就是近景版。
 - **单株 275 个点。** 对象名是 `ZB_V编号_植物`，属性里写依据、等级、可信度和未核实项。
 - **草坪和地被约 8,300 m²，花槽垂枝约 470 m，高绿篱约 140 m。** 行政楼屋面佛甲草约 630 m²。
-- **集合。** 每区一个「植被_区名」，下面分单株、地被、草坪、草叶、推定。嫌卡就关掉「草叶」，地面贴图还在；「推定」可以一次隐藏；「底图_全校_0_8_13（链接）」关掉就只剩植被。操场西侧窄段的 8 棵单独在「植被_操场_西侧窄段树」。
+- **集合。** 每区一个「植被_区名」，下面分单株、地被、草坪、草叶、推定。嫌卡就关掉「草叶」，地面贴图还在；「推定」可以一次隐藏；「底图_全校_0_8_14（链接）」关掉就只剩植被。操场西侧窄段的 8 棵单独在「植被_操场_西侧窄段树」。
 - **行政楼屋面** 还是佛甲草，颜色分布为推定，没有新资料。
 - **树种都没有核实。** 道路花坛和食堂东路大半是推定。
 
@@ -212,14 +214,14 @@ python scripts/pending_admin_0_2_2.py
 
 - **直接拖。** 在 Blender 里选 `ZB_V编号_` 开头的对象，移动、旋转、缩放、删除都行，存盘即可。
 - **按编号改。** 写一个修改表，用 `scripts/vegetation_edit.py` 挪、转、缩放、换种、删、加，根部高度自动落地，结果存成新文件，改动记在场景属性「修改记录」里。格式见脚本开头。
-- **以后接着加。** 增量脚本只往底本上添，手工改过的都保留。不要重跑构建脚本覆盖改过的文件。从头重建依次跑 `campus_vegetation_0_1_0.py`、`0_2_0.py`、`0_3_0.py`、`0_3_1.py`、`0_3_2.py`、`0_3_3.py`、`0_3_4.py`、`0_3_5.py`、`0_3_6.py`、`0_3_7.py`、`0_3_8.py`、`0_3_9.py`、`campus_vegetation_farm.py`（0.3.10），每个都能在后面写底本和输出文件名。
+- **以后接着加。** 增量脚本只往底本上添，手工改过的都保留。不要重跑构建脚本覆盖改过的文件。从头重建依次跑 `campus_vegetation_0_1_0.py`、`0_2_0.py`、`0_3_0.py`、`0_3_1.py`、`0_3_2.py`、`0_3_3.py`、`0_3_4.py`、`0_3_5.py`、`0_3_6.py`、`0_3_7.py`、`0_3_8.py`、`0_3_9.py`、`campus_vegetation_farm.py`（0.3.10）、`campus_vegetation_0_3_11.py`，每个都能在后面写底本和输出文件名。
 
 ```powershell
 $blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
 $flags = @('--disable-autoexec','--python-exit-code','1')
-& $blender -b --factory-startup @flags -P scripts/vegetation_edit.py -- models/vegetation/Campus_Vegetation_0_3_10.blend 修改.json models/vegetation/Campus_Vegetation_新版本.blend
+& $blender -b --factory-startup @flags -P scripts/vegetation_edit.py -- models/vegetation/Campus_Vegetation_0_3_11.blend 修改.json models/vegetation/Campus_Vegetation_新版本.blend
 & $blender -b --factory-startup @flags -P scripts/check_roof_farm.py -- veg "$env:TEMP/veg_check.txt"
-& $blender -b models/vegetation/Campus_Vegetation_0_3_10.blend @flags -P scripts/preview_roof_farm.py -- "$env:TEMP/veg_preview"      # 其他地方用 preview_campus_vegetation_0_3_7.py
+& $blender -b models/vegetation/Campus_Vegetation_0_3_11.blend @flags -P scripts/preview_roof_farm.py -- "$env:TEMP/veg_preview"      # 其他地方用 preview_campus_vegetation_0_3_7.py
 ```
 
 ## 植被资产包
@@ -252,7 +254,7 @@ $flags = @('--disable-autoexec','--python-exit-code','1')
 
 [说明](models/books/README.md) · [检查记录](previews/Books/check.txt)
 
-学生课桌上的书：课本、教辅、练习册、词典、练习本、试卷、文件袋和摊开的书，另有桌角、桌斗、竖放等 7 件成组的。照本校高三教室 2025-03 的实拍做，封面是自己设计的，尺寸为推定。每件有近景和远景两档，还没有摆进教学楼。
+学生课桌上的书：课本、教辅、练习册、词典、练习本、试卷、文件袋和摊开的书，另有桌角、桌斗、竖放等 7 件成组的。照本校高三教室 2025-03 的实拍做，封面是自己设计的，尺寸为推定。每件有近景和远景两档。教学楼 0.3.2 的高三(4)班用了近景版。
 
 ![课桌上的书](previews/Books/Desk.jpg)
 
@@ -260,7 +262,7 @@ $flags = @('--disable-autoexec','--python-exit-code','1')
 
 [说明](models/bags/README.md) · [检查记录](previews/Bags/check.txt)
 
-10 款、26 个造型、42 个配色：背包、斜挎包、手提袋和束口袋，有立着、软塌、挂课桌侧钩、挂椅背四种放法。外形参照常见学生书包和本校视频，没有品牌标志，尺寸为推定。每个造型有近景和远景两档，还没有摆进教学楼。
+10 款、26 个造型、42 个配色：背包、斜挎包、手提袋和束口袋，有立着、软塌、挂课桌侧钩、挂椅背四种放法。外形参照常见学生书包和本校视频，没有品牌标志，尺寸为推定。每个造型有近景和远景两档。教学楼 0.3.2 的高三(4)班挂了 20 个。
 
 ![课桌椅上的书包](previews/Bags/Room.jpg)
 

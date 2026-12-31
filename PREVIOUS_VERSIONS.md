@@ -12,6 +12,9 @@
 
 ## 目录
 
+- [教学楼 0.3.1 · 屋面改成教学农场](#教学楼-031--屋面改成教学农场)
+- [全校 0.8.13 · 换入教学楼 0.3.1，放上屋顶温室](#全校-0813--换入教学楼-031放上屋顶温室)
+- [植被 0.3.10 · 教学楼楼顶换成菜地](#植被-0310--教学楼楼顶换成菜地)
 - [植被 0.3.9 · 照照片补行政楼北面的树，地被去掉方格](#植被-039--照照片补行政楼北面的树地被去掉方格)
 - [教学楼 0.3.0 · 活动电梯和电梯厅墙面](#教学楼-030--活动电梯和电梯厅墙面)
 - [全校 0.8.12 · 换入教学楼 0.3.0](#全校-0812--换入教学楼-030)
@@ -100,6 +103,71 @@
 - [STREAM V6.1 · 首层中庭铺装与墙面](#stream-v61--首层中庭铺装与墙面)
 - [STREAM V6 · 中庭大阶梯](#stream-v6--中庭大阶梯)
 - [旧首页摘要与后续迭代](#旧首页摘要与后续迭代)
+
+## 教学楼 0.3.1 · 屋面改成教学农场
+
+[单体](models/blender/Teaching_0_3_1.blend) · [待核清单](previews/Teaching_0_3_1/pending.csv) · [验收记录](previews/Teaching_0_3_1/regression.txt) · [屋面检查](previews/Teaching_0_3_1/check.txt)
+
+从 0.3.0 增量构建，只换屋面一个对象：原来的草皮改成菜地的土面（约 1,700 m²）、红砖走道、垄间踏步砖和压边，南楼西段是温室下面的平地。其余 13,926 个对象没动。单体里没有作物和温室，**作物在植被文件里，温室在全校文件里**。
+
+- **依据。** 楼顶航拍（现代快报 2025-03-20 报道），用八个楼角校正，误差 0.35 m 以内。平面数据在 `scripts/roof_farm_plan.py`。
+- **没做。** 太阳能板和空调外机，占地空着。
+- **电梯怎么动、其余内容** 见 [0.3.0 的说明](PREVIOUS_VERSIONS.md#教学楼-030--活动电梯和电梯厅墙面)。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--factory-startup','--disable-autoexec','--python-exit-code','1')
+$teach = 'models/blender/Teaching_0_3_1.blend'
+& $blender -b @flags -P scripts/teaching_0_3_1.py
+& $blender -b @flags -P scripts/check_roof_farm.py -- teaching previews/Teaching_0_3_1/check.txt
+foreach ($k in 'mesh','faces','level','rail','steps','walk','open','look','floor','doors') { & $blender -b $teach @flags -P scripts/audit_teaching_0_3_1.py -- $k }
+```
+
+构建读 `Teaching_0_3_0.blend`，成品已存在时会停下，不覆盖。
+
+## 全校 0.8.13 · 换入教学楼 0.3.1，放上屋顶温室
+
+[全校](models/blender/Zhonghua_Yuhua_0_8_13.blend) · [待核清单](previews/Campus_0_8_13/pending.csv) · [验收记录](previews/Campus_0_8_13/regression.txt)
+
+从 0.8.12 增量构建：换入教学楼 0.3.1，南楼屋面西段放上[温室 0.1.1](models/greenhouse/README.md)，其余 25,163 个对象没动。温室在集合「屋顶农场_温室」里；近景草莓架关着，要走近看时打开「温室_草莓架_近景」，关掉远景。开门改 `WS_门_控制` 的“开度”。
+
+```powershell
+$campus = 'models/blender/Zhonghua_Yuhua_0_8_13.blend'
+& $blender -b @flags -P scripts/campus_0_8_13.py
+& $blender -b @flags -P scripts/check_roof_farm.py -- campus previews/Campus_0_8_13/check.txt
+foreach ($k in 'keep','diff','mesh','clash','teaching') { & $blender -b $campus @flags -P scripts/audit_campus_0_8_13.py -- $k }
+```
+
+## 植被 0.3.10 · 教学楼楼顶换成菜地
+
+[模型](models/vegetation/Campus_Vegetation_0_3_10.blend) · 渲染图：[本版楼顶农场](previews/Campus_Vegetation_0_3_10/)、[行政楼北面](previews/Campus_Vegetation_0_3_9/)、[小路两侧](previews/Campus_Vegetation_0_3_8/)、[院子草坪](previews/Campus_Vegetation_0_3_7/)、[食堂体育馆](previews/Campus_Vegetation_0_3_3/)、[雕塑和前广场](previews/Campus_Vegetation_0_3_1/)、[屋面](previews/Campus_Vegetation_0_3_0/)、[前广场和操场等](previews/Campus_Vegetation_0_2_0/)、[院子和花园](previews/Campus_Vegetation_0_1_0/) · 检查记录：[本版](previews/Campus_Vegetation_0_3_9/check.txt)、[0.3.8](previews/Campus_Vegetation_0_3_8/check.txt)、[0.3.7](previews/Campus_Vegetation_0_3_7/check.txt)、[0.3.6](previews/Campus_Vegetation_0_3_6/check.txt)、[0.3.5](previews/Campus_Vegetation_0_3_5/check.txt)、[0.3.4](previews/Campus_Vegetation_0_3_4/check.txt)、[0.3.3](previews/Campus_Vegetation_0_3_3/check.txt)、[0.3.2](previews/Campus_Vegetation_0_3_2/check.txt)、[0.3.1](previews/Campus_Vegetation_0_3_1/check.txt)、[屋面](previews/Campus_Vegetation_0_3_0/check.txt)、[第二批](previews/Campus_Vegetation_0_2_0/check.txt)、[第一批](previews/Campus_Vegetation_0_1_0/check.txt)
+
+植被单独存一个文件，不放进全校模型。打开它就能看到全校 0.8.13 加植被，包括屋顶温室、广场雕塑和食堂的场馆室内：全校和植物都是相对路径链接，`models/` 里的文件夹位置不能动。季节统一按 11 月下旬。0.3.10 把教学楼屋面的佛甲草换成 66 垄菜地，底图换成全校 0.8.13，其余植物一棵没动。行政楼北面的树见 [0.3.9 的说明](PREVIOUS_VERSIONS.md#植被-039--照照片补行政楼北面的树地被去掉方格)。
+
+![楼顶菜地](previews/Campus_Vegetation_0_3_10/MidRoof.jpg)
+
+- **楼顶农场。** 集合「植被_屋顶农场」，每垄一个对象，名字是 `NC_屋顶_垄号_作物`。49 垄种了生菜、紫叶生菜、青菜、甘蓝、小葱和菜苗，17 垄是翻好的空地。**垄的位置照航拍，11 月下旬种什么没有实景，是用户看图 2 定的。**
+- **换种。** 改 `scripts/roof_farm_plan.py` 的 `PLAN`，从 0.3.9 重跑 `campus_vegetation_farm.py`；只改一垄可以直接换那个对象修改器里的“植物”。
+- **走近看。** 默认是远景版；打开「植被_屋顶农场_近景」，关掉其余几个子集合，就是近景版。
+- **单株 275 个点。** 对象名是 `ZB_V编号_植物`，属性里写依据、等级、可信度和未核实项。
+- **草坪和地被约 8,300 m²，花槽垂枝约 470 m，高绿篱约 140 m。** 行政楼屋面佛甲草约 630 m²。
+- **集合。** 每区一个「植被_区名」，下面分单株、地被、草坪、草叶、推定。嫌卡就关掉「草叶」，地面贴图还在；「推定」可以一次隐藏；「底图_全校_0_8_13（链接）」关掉就只剩植被。操场西侧窄段的 8 棵单独在「植被_操场_西侧窄段树」。
+- **行政楼屋面** 还是佛甲草，颜色分布为推定，没有新资料。
+- **树种都没有核实。** 道路花坛和食堂东路大半是推定。
+
+### 怎么改
+
+- **直接拖。** 在 Blender 里选 `ZB_V编号_` 开头的对象，移动、旋转、缩放、删除都行，存盘即可。
+- **按编号改。** 写一个修改表，用 `scripts/vegetation_edit.py` 挪、转、缩放、换种、删、加，根部高度自动落地，结果存成新文件，改动记在场景属性「修改记录」里。格式见脚本开头。
+- **以后接着加。** 增量脚本只往底本上添，手工改过的都保留。不要重跑构建脚本覆盖改过的文件。从头重建依次跑 `campus_vegetation_0_1_0.py`、`0_2_0.py`、`0_3_0.py`、`0_3_1.py`、`0_3_2.py`、`0_3_3.py`、`0_3_4.py`、`0_3_5.py`、`0_3_6.py`、`0_3_7.py`、`0_3_8.py`、`0_3_9.py`、`campus_vegetation_farm.py`（0.3.10），每个都能在后面写底本和输出文件名。
+
+```powershell
+$blender = 'D:/SteamLibrary/steamapps/common/Blender/blender.exe'
+$flags = @('--disable-autoexec','--python-exit-code','1')
+& $blender -b --factory-startup @flags -P scripts/vegetation_edit.py -- models/vegetation/Campus_Vegetation_0_3_10.blend 修改.json models/vegetation/Campus_Vegetation_新版本.blend
+& $blender -b --factory-startup @flags -P scripts/check_roof_farm.py -- veg "$env:TEMP/veg_check.txt"
+& $blender -b models/vegetation/Campus_Vegetation_0_3_10.blend @flags -P scripts/preview_roof_farm.py -- "$env:TEMP/veg_preview"      # 其他地方用 preview_campus_vegetation_0_3_7.py
+```
 
 ## 植被 0.3.9 · 照照片补行政楼北面的树，地被去掉方格
 

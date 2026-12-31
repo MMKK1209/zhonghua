@@ -25,7 +25,20 @@
 
 接手时从 `D:\zhzx\CS2-Map` 开始，先读 [README](README.md) 和本文件（README 只写现行版本，以前版本的说明在 [PREVIOUS_VERSIONS.md](PREVIOUS_VERSIONS.md)），核对 `git status --short --branch`。工作区根目录 `D:\zhzx` 另有历史模型、草稿和参考资料。若已有比下表更新的提交，先核对下面的待办哪些已完成。V6.9 从 V6.8.9（`ccca487`）的单体和全校文件增量构建，构件库从 V6.8.1 增量构建。
 
-## 最新增量（教学楼楼顶农场：教学楼 0.3.1，全校 0.8.13，植被 0.3.10，2026-12-31）
+## 最新增量（高三(4)班样板间的书本和书包：教学楼 0.3.2，全校 0.8.14，植被 0.3.11，2026-12-31）
+
+[单体](models/blender/Teaching_0_3_2.blend) · [全校](models/blender/Zhonghua_Yuhua_0_8_14.blend) · [植被](models/vegetation/Campus_Vegetation_0_3_11.blend) · [前后对照](previews/Teaching_0_3_2/compare.html) · [待核](previews/Teaching_0_3_2/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_3_2/regression.txt)、[全校](previews/Campus_0_8_14/regression.txt)、[植被](previews/Campus_Vegetation_0_3_11/check.txt)
+
+- **用户决定（2026-12-31，看编号俯视图）。** 课间状态，48 座都在用；每桌桌角一摞，约三分之二桌斗有书，约四分之一竖放，约三分之一摊开或散卷；第 1 至 3 组靠南一列挂进过道①②③约 15 个；第 6 排椅背 5 个；讲桌放书和试卷；近景版；三个文件都出。做的过程中用户又改了两处：最后一排后面地上不放包；不要每桌放一样的，可以有空桌（原定 48 桌各一摞、桌斗 32、竖放 12、摊开和散卷 16）。
+- **内容。** 从 0.3.1 增量，只新增 108 个对象（书 88、书包 20），都以 `JX_2F_高三4班_` 开头，集合 `JX_书本`、`JX_书包`，约 59 万三角面。全校只换教学楼，植被只换底图。
+- **依据。** 本校高三教室视频（2025-03-19）的书堆、桌斗、竖放和挂侧钩；`references/书本/`、`references/书包/`。
+- **推定。** 每个座位放哪种书和哪款包、数量、角度；挂椅背没有照片。
+- **没做、没测。** 其余 64 间教室没有摆；没有同步 UE5，没有导入 CS2，没有碰撞体，没有测视口流畅度。
+- **待核。** 教学楼新增 J74、J75，共 75 项。
+- **检查。** 全部通过，过程中的失败写在验收记录里。书本资产有 5 份网格带 16 个极小面，是资产自带的，本版没改。
+- **下一步。** 用户同意后已提交推送，`Teaching_0_3_1`、`Zhonghua_Yuhua_0_8_13`、`Campus_Vegetation_0_3_10` 已从 git 里移出。由用户决定其余教室摆不摆、是否同步 UE5。
+
+## 上一增量（教学楼楼顶农场：教学楼 0.3.1，全校 0.8.13，植被 0.3.10，2026-12-31）
 
 [单体](models/blender/Teaching_0_3_1.blend) · [全校](models/blender/Zhonghua_Yuhua_0_8_13.blend) · [植被](models/vegetation/Campus_Vegetation_0_3_10.blend) · [渲染图](previews/Campus_Vegetation_0_3_10/) · [待核](previews/Teaching_0_3_1/pending.csv) · 验收记录 [教学楼](previews/Teaching_0_3_1/regression.txt)、[全校](previews/Campus_0_8_13/regression.txt)、[植被](previews/Campus_Vegetation_0_3_10/check.txt)
 
